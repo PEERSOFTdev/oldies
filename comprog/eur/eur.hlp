@@ -1,0 +1,510 @@
+ABORT
+ Zap¡n , vyp¡n  nebo oznamuje stav p©eru¨ov n¡ d vek.
+ Syntax: ABORT [0|1]
+ Nen¡-li parametr uveden, stav p©ep¡na‡e se vyp¡¨e.
+ Je-li parametrem 0, p©eru¨ov n¡ d vek se vypne. Do tohoto stavu je nastaven
+ p©ep¡na‡ na po‡ tku bˆhu Euru.
+ Je-li parametrem 1, p©eru¨ov n¡ d vek je povoleno. V tomto stavu je mo‘n‚
+ p©eru¨it pr vˆ bˆ‘¡c¡ d vku pouh˜m stiskem p©e©aƒova‡e.
+ABS
+ Vytvo©¡ absolutn¡ hodnotu pamˆti TOTAL.
+ADD
+ P©i‡te do pamˆti TOTAL ‡¡slo, kter‚ je uvedeno jako
+ parametr. Pokud parametr uveden nen¡, p©i‡te se 1.
+AND
+ Provede bitov‚ AND na pamˆti TOTAL a argumentu p©¡kazu. Obˆ
+ hodnoty mus¡ b˜t men¨¡ nebo rovny 32767.
+ASC
+ Do pamˆti TOTAL p©i‡te ASCII k¢d parametru.
+ATTR
+ Zmˆn¡ atributy souboru. Prvn¡ parametr mus¡ m¡t d‚lku 3
+ znaky a obsahovat znaky "+ nebo "-". Druh˜ parametr je jm‚no
+ souboru. Znam‚nka v prvn¡m parametru ozna‡uj¡ nastaven¡ nebo
+ zru¨en¡ atributu. Znam‚nko"+" nastavuje na prvn¡ pozici
+ parametru atribut "pouze ke ‡ten¡", na pozici 2 "syst‚mov˜" a na
+ t©et¡ pozici "archivn¡". Pov¨imnˆte si, ‘e v diskov˜ch funkc¡ch
+ je v p©¡ponˆ souboru nastaven˜ atribut ozna‡en zvukem pro velk‚
+ p¡smeno.
+ P©¡klad: "ATTR +-- PROG.COM" - chr n¡ soubor PROG.COM proti
+ z pisu.
+AUTO
+ P©¡kaz v m dovol¡ ‡i zak ‘e vstoupit do obrazovky. Parametr "0"
+ ud v , ‘e m–‘ete do obrazovky chodit, jedni‡ka zna‡¡ opak.
+BEEP
+ P©¡kaz zp–sob¡, ‘e Eureka kr tce p¡skne. Nezad te-li parametr,
+ Eureka p¡skne jednou, jinak tolikr t, kolik ur‡uje parametr.
+ Eureka m–‘e p¡sknout a‘ 255-kr t. P¡sk n¡ je prov dˆno,
+ vyslov¡-li Eureka znak ctrl G.
+CALL
+ Umo‘¤uje zavolat nˆkterou z vestavˆn˜ch funkc¡ Eureky. Nezad te-li
+ parametr, m–‘ete p©¡slu¨nou funkci zavolat stiskem funk‡n¡ kl vesy jako v
+ hlavn¡m menu. Ne v¨echny funk‡n¡ kl vesy jsou obsazeny. Stisknete-li
+ kombinaci kl ves p©e©aƒova‡ + mezern¡k (p©¡kaz "ahoj"), budete vr ceni ze
+ syst‚mu Eur do hlavn¡ho menu. Po stisku v¨ech ‡ty© kurzorov˜ch kl ves
+ nar z (p©¡kaz "konec") vypnete Eureku. A kone‡nˆ zad n¡m p¡smene "R" se
+ vr t¡te zpˆt do syst‚mu.
+ Tyto funkce m–‘ete volat i p©¡mo u‘it¡m n sleduj¡c¡ch kl¡‡ov˜ch slov
+ u‘it˜ch jako parametr:
+ CALC = kalkul tor
+ BASIC = p©eklada‡ bejziku
+ DIR = adres © disku
+ THERMOMETER = teplomˆr
+ VOLTMETER = voltmetr
+ DATABASE = datab ze
+ EXEC = spu¨tˆn¡ programu
+ GO = n vrat do hlavn¡ho menu
+ END = vypnut¡ Eureky
+CHKDSK
+ Kontroluje disk, kter˜ po v˜zvˆ programu vlo‘¡te. Tento
+ program, pokud chcete, oznamuje p©¡padnˆ ‡¡slo vadn‚ stopy a
+ sektoru. M–‘ete tak‚ dostat jm‚no souboru, kter˜ ve vadn‚m
+ sektoru le‘¡. Na z vˆr dostanete celkov‚ hodnocen¡ disku a pokud
+ byl nalezen vadn˜ soubor, program se po va¨em souhlasu pokus¡ o
+ jeho z chranu. Pokud bude prob¡hat dlouho ne£spˆ¨n‚ ‡ten¡ vadn‚
+ oblasti, zkuste napsat otazn¡k pro n povˆdu. Program ozn m¡
+ seznam pou‘iteln˜ch k¢d–.
+CHR
+ Do ©etˆzcov‚ pamˆti p©id  znak reprezentovan˜ hodnotou parametru v tabulce
+ ASCII.
+CLEAR
+ Vyma‘e obsah pamˆti TOTAL nebo ©etˆzcov‚ pamˆti. Pokud je
+ parametr ud n, v pamˆti se p©ep¡¨e star  hodnota novˆ
+ stanovenou. Pokud je p©¡kaz bez parametru, p©ema‘ou se obˆ
+ pamˆti.
+ Pozn mka: Pokud je parametr ‡¡seln˜, zap¡¨e se do pamˆti TOTAL,
+ jinak do ©etˆzcov‚ pamˆti. Po startu syst‚mu jsou obˆ pamˆti
+ nulov ny.
+ Novˆ lze s t¡mto p©¡kazem pou‘¡t tak‚ kl¡‡ov‚ slovo MSG.
+CLOSE
+ Uzav©e soubor pro z pis pamˆt¡, kter˜ byl vytvo©en p©¡kazem OPEN.
+CLS
+ P©¡kaz ma‘e obsah virtu ln¡ obrazovky.
+CONFIRM
+ Nastav¡ nebo ozn m¡ aktu ln¡ stav potvrzov n¡ ot zek v p©¡kazech
+ CREATE, JOIN, DEL, REN a FORMAT. Jako parametr m–‘ete uv‚st jedno z
+ n sleduj¡c¡ch kl¡‡ov˜ch slov:
+ DEFAULT - syst‚m je opatrn˜ a na v¨echny ot zky se pt . Tento
+ stav je implicitn¡.
+ YES - syst‚m p©edpokl d  odpovˆƒ "ano" na v¨echny dotazy.
+ NO - syst‚m p©edpokl d  odpovˆƒ "ne" na v¨echny dotazy.
+ Nen¡-li uveden parametr, syst‚m ozn m¡ aktu ln¡ stav.
+COPY
+ P©enese soubor z disku na disk. Vyskytne-li se chyba bˆhem
+ kop¡rov n¡, program to ozn m¡ a doposud zkop¡rovan  data ponech 
+ v souboru.
+COUNTER
+ Syst‚m nab¡z¡ pr ci s celo‡¡selnou pamˆt¡ COUNTER - ‡¡ta‡.
+ Pro pr ci s t¡mto ‡¡ta‡em jsou zapot©eb¡ n sleduj¡c¡ p©¡kazy:
+ INC  - zv˜¨en¡ ‡¡ta‡e o 1
+ DEC  - sn¡‘en¡ ‡¡ta‡e o 1
+ STR  - kopie ‡¡ta‡e do ©etˆzov‚ pamˆti
+ IF   - porovn v n¡ hodnoty ‡¡ta‡e s vlo‘enou hodnotou, syntax:
+ IF[L|G] [N] P©¡kaz
+ Pokud bude hodnota ‡¡ta‡e men¨¡ nebo rovna (IFL) nebo
+ vˆt¨¡ nebo rovna (IFG) hodnotˆ [N], vykon  se
+ p©¡kaz P©¡kaz. Pokud se nam¡sto [N] objev¡ p¡smeno L, je hodnotou
+ d‚lka ©etˆzce v ©etˆzcov‚ pamˆti.
+ N -   inicializace ‡¡ta‡e, kde N p©edstavuje novou hodnotu
+ SPEC - specifikace nov‚ hodnoty z kl vesnice.
+CREATE
+ Jeden z miniaturn¡ch z pisn¡k– je zde p©ipraven i s
+ nˆkolika p©¡kazy, kter‚ se vkl daj¡ jen na voln˜ © dek:
+ .b = back, posun o © dek v˜¨e, mo‘nost jeho editace
+ .r = read, p©e‡te p©edchoz¡ © dek
+ .w = wait, ‡ek , dokud nestisknete nˆjakou kl vesu. V˜hoda,
+ pokud pot©ebujete p©eru¨it pr ci na v¡ce jak pˆt minut.
+ Nechcete-li u‘ d le ps t, stisknˆte esc. tedy p©¡kaz "ahoj". Po
+ ulo‘en¡ obsahu pamˆti se syst‚m opt , chcete-li pokra‡ovat.
+ Nechcete-li, stisknˆte kteroukoli kl vesu mimo "y".
+DATE
+ Zobraz¡ aktu ln¡ datum.
+DEL
+ Vyma‘e zadan˜ soubor. V tomto ohledu je Eur opatrnˆj¨¡ ne‘ jin‚
+ syst‚my v‡etnˆ MS-DOSu. Kdy‘ bude soubor nalezen, na vymaz n¡ se
+ pro jistotu opt . Toto chov n¡ m–‘e v¨ak b˜t na obt¡‘ v d vkov˜ch
+ souborech. Proto jej m–‘ete zmˆnit p©¡kazem CONFIRM.
+DELETE
+ Viz DEL
+DISKFREE
+ Tento p©¡kaz zjist¡ a syst‚m ozn m¡, kolik KB je voln˜ch na
+ disku, kter˜ je zalo‘en v diskov‚ jednotce.
+DIV
+ Vydˆl¡ hodnotu ulo‘enou v pamˆti TOTAL hodnotou parametru.
+ Nen¡-li parametr specifikov n, bere se 2.
+ECHO
+ Vyp¡n  a zap¡n  oznamov n¡ hl ¨ek. P©i "ECHO on" se ka‘d 
+ hl ¨ka zobraz¡, po "OFF" se nic nevyslov¡.
+EOF
+ Toto kl¡‡ov‚ slovo se uv d¡ nam¡sto koment ©e do z vorek v
+  p©¡kazu IF. Podm¡nka je splnˆna, pokud jsme ji‘ na konci souboru.
+EXEBATCH
+ Spust¡ d vkov˜ soubor.
+ Co to je d vkov˜ soubor?
+ D vkov˜ soubor - batch file, se skl d  z p©¡kaz– pou‘¡van˜ch
+ v syst‚mu. Je mo‘n‚ jej vytvo©it zde v syst‚mu a pak modifikovat
+ textov˜m procesorem. Ka‘d˜ p©¡kaz, kter˜ nap¡¨ete
+ nebude vykon n, ale zaps n do souboru. Zap¡¨¡ se i ty © dky,
+ kter‚ v Euru nic neznamenaj¡, tak‘e i norm ln¡ text. Nˆkter‚
+ p©¡kazy se pou‘¡vaj¡ jen v d vkov˜ch souborech a syst‚m nedovol¡
+ pou‘¡t je jinak, nap©. GOTO. D vkov‚ soubory mohou m¡t libovoln‚ jm‚no.
+ P©¡pona .BAT je v¨ak povinn .
+ Pozn mka: je-li p©eru¨ov n¡ d vek zapnuto, lze pomoc¡ p©e©aƒova‡e kdykoliv
+ ukon‡it pr vˆ bˆ‘¡c¡ d vku.
+EXIT
+ Opust¡ syst‚m a vr t¡ se do hlavn¡ho menu.
+FILENAME
+ Toto kl¡‡ov‚ slovo se d  pou‘¡t v p©¡kazech, kter‚ o‡ek vaj¡ jako parametr
+ jm‚no souboru. Zad n¡ tohoto slova nam¡sto ‘ dan‚ho jm‚na zp–sob¡, ‘e
+ syst‚m se na jm‚no souboru zept  a po jeho zaps n¡ z kl vesnice jej vlo‘¡
+ na m¡sto kl¡‡ov‚ho slova FILENAME.
+ Tento parametr lze tedy pou‘¡t v n sleduj¡c¡ch p©¡kazech:
+ ATTR CREATE DEL DELETE ERA ERASE EXEBATCH JOIN LIST OPEN PRINT SEARCH
+ SIZEOF TRANSLATE WRITE
+ Pozn mka: pokud m¡sto zad n¡ jm‚na nap¡¨ete pouze otazn¡k, vyvol  se funkce
+ "adres © disku" a vy si m–‘ete kurzorov˜mi ¨ipkami a n sledn˜m stiskem F8
+ vybrat po‘adovan˜ soubor. Obsahuje-li zadan‚ jm‚no znaky otazn¡k nebo
+ hvˆzdi‡ka, vyvol  se funkce "adres © disku" a zadan‚ jm‚no se j¡ p©ed 
+ jako maska. Zad te-li tedy nap©. "*.com", m–‘ete si vybrat ze seznamu
+ program–.
+FOR
+ Provede zadan˜ p©¡kaz tolikr t, kolikr t chcete. syntax je:
+ FOR LOOPS=[N] do [P©¡kaz]
+ kde [N] ozna‡uje po‡et cykl– a [P©¡kaz] vykon van˜ p©¡kaz.
+FORMAT
+ Naform tuje disketu pro pou‘it¡ s Eurekou.
+GET
+ Na‡te jeden © dek z otev©en‚ho souboru do ©etˆzcov‚ pamˆti. Pokud
+ je ud n parametr "APPEND", na‡ten˜ ©etˆzec se do ©etˆzcov‚
+     pamˆti p©id , jinak se j¡m ©etˆzcov  pamˆŸ p©ep¡¨e.
+GETKEY
+ Umo‘¤uje vlo‘it z kl vesnice nˆkolik znak–, kter‚ jsou vlo‘eny
+ do ©etˆzcov‚ pamˆti. Nen¡-li zad n parametr, bere se 1. Jedin 
+ nev˜hoda tohoto p©¡kazu je, ‘e nem–‘ete znaky opravovat.
+ Maxim ln¡ po‡et znak– je 255. M–‘e se st t, ‘e nebude pot©eba
+ vkl dat tolik znak–, kolik ur‡¡te. Proto m–‘ete vkl d n¡
+ p©ed‡asnˆ ukon‡it stiskem kl vesy "nov˜ © dek".
+GETYN
+ Pokud je uveden jako parametr textov˜ ©etˆzec, je nejprve
+ vysloven. V ka‘d‚m p©¡padˆ v m ale syst‚m polo‘¡ ot zku "ano nebo
+ ne?" a ‡ek  na vstup z kl vesnice. Nap¡¨ete-li otazn¡k, ot zka se
+ opakuje cel . Nap¡¨ete-li "Y" nebo "y", znamen  to "ano". V¨echny
+ ostatn¡ kl vesy znamenaj¡ "ne". V˜sledek je ulo‘en do
+ ©etˆzcov‚ pamˆti. Pokud odpov¡te "ne", vyslov¡ se je¨tˆ hl ¨en¡
+ "p©¡kaz zru¨en" a do ©etˆzcov‚ pamˆti se zap¡¨e 0, jinak zde bude 1.
+GOTO
+ Odsko‡¡ na n vˆ¨t¡ ozna‡uj¡c¡ ‡ st d vkov‚ho souboru, kter  m 
+ b˜t vykon na.
+ Syntax: GOTO n vˆ¨t¡
+ N vˆ¨t¡ je jak˜koliv ©etˆzec znak– v‡etnˆ mezery. Mus¡ za‡¡nat
+ znakem dvojte‡ka (":"). Dvojte‡ku ale nesm¡me ps t po p©¡kazu
+ GOTO. Ta je zde jen pro identifikaci.
+HELP
+ Spust¡ program EUR_HLP.EXE, kter˜ umo‘¤uje ‡¡st n povˆdu k p©¡kaz–m
+ syst‚mu. Pokud vyvol te n povˆdu p©¡kazem HELP, syst‚m nab¡dne seznam
+ dostupn˜ch p©¡kaz–. V tomto seznamu se pohybujete kurzorov˜mi ¨ipkami,
+ n povˆdu p©e‡tete po stisku kl vesy "nov˜ © dek". Seznam p©¡kaz– opust¡te
+ p©¡kazem "ahoj".
+ Druh  mo‘nost, jak vyvolat n povˆdu, je naps n¡ jm‚na p©¡kazu na © dce
+ syst‚mu a zaps n¡ znak– lom¡tko a otazn¡k bezprost©ednˆ za jm‚no p©¡kazu,
+ tak‘e nap©. pro p©¡kaz IF z¡sk te n povˆdu zad n¡m p©¡kazu "IF/?".
+ N povˆda je ulo‘ena v souboru EUR.HLP. Tento soubor obsahuje prost˜ text,
+ m–‘ete jej tedy libovolnˆ upravovat. Mus¡te pouze dodr‘ovat n sleduj¡c¡
+ z sady:
+ 1. Jm‚na p©¡kaz– mus¡ b˜t ps na velk˜mi p¡smeny. ž dek, na kter‚m je jm‚no
+ p©¡kazu uvedeno, nesm¡ obsahovat nic ne‘ toto jm‚no.
+ 2. Text n povˆdy za‡¡n  na dal¨¡ © dce pod jm‚nem p©¡kazu. Ka‘d  © dka
+ tohoto textu mus¡ za‡¡nat jednou mezerou a nesm¡ b˜t del¨¡ ne‘ 80 znak–.
+ Pozn mka: pokud se v m p©i £prav ch tohoto souboru stane, ‘e zmˆn¡te po‡et
+ © dek textu n povˆdy u kter‚hokoliv p©¡kazu, po ulo‘en¡ souboru n povˆdy
+ mus¡te z diskety smazat indexov˜ soubor EUR_HLP.INX. Program EUR_HLP.EXE
+ si p©i sv‚m p©¡¨t¡m spu¨tˆn¡ vytvo©¡ index znovu.
+IF
+ P©¡kaz pro tvorbu podm¡nek lze pou‘¡t i v samotn‚m Euru. Syntax je:
+ IF (koment ©) THEN p©¡kaz
+ Koment © ozna‡uje hl ¨ku nebo jej¡ £ryvek, jen‘ eur p©edt¡m
+ vyslovil a uv d¡ se v kulat˜ch z vork ch. Po nˆm n sleduje slovo
+ "then" - pak, kter‚ mus¡ n sledovat p©¡kaz. Kl¡‡ov‚ slovo if,
+ koment ©, kl¡‡ov‚ slovo "THEN" a p©¡kaz mus¡ b˜t navz jem
+ oddˆleny jednou mezerou. M–‘ete vyu‘¡t i oper tor "not", kter˜
+ podm¡nku neguje. Uv d¡ se mezi "IF" a koment ©em a je z obou
+ stran oddˆlen jednou mezerou.
+ vezmˆme nap©¡klad na vˆdom¡, ‘e bychom
+ chtˆli vymazat soubor eureka.bas. Napsali bychom: erase
+ eureka.bas
+ a kdyby pak Eur ozn mil, ‘e soubor neexistuje, napsali bychom
+ tuto podm¡nku: if (soubor nenalezen) then call
+ Pokud by eur opravdu zjistil, ‘e tuto hl ¨ku pronesl jako
+ posledn¡, vykonal by p©¡kaz CALL a my bychom se mohli pod¡vat do
+ adres ©e disku, jestli soubor opravdu neexistuje, anebo jestli
+ jsme se jen upsali.
+INPUT
+ Toto kl¡‡ov‚ slovo se pou‘¡v  nikoli jako p©¡kaz, ale jako
+ kl¡‡ov‚ slovo ozna‡uj¡c¡ druh souboru v p©¡kazu OPEN.
+INT
+ Zaokrouhl¡ hodnotu v pamˆti TOTAL na cel‚ ‡¡slo.
+INTMSG
+ Vyslov¡ jedno hl ¨en¡ syst‚mu Eur. V¨echna hl ¨en¡ syst‚mu jsou zaps na v
+ souboru EUR.MSG a parametr ud v  po©adov‚ ‡¡slo © dku s po‘adovan˜m
+ hl ¨en¡m v tomto souboru.
+ Soubor EUR.MSG je oby‡ejn˜ textov˜ soubor, m–‘ete jej tedy upravovat.
+ ’ dn˜ © dek v¨ak nesm¡ b˜t p©id n ani smaz n a d‚lka © dk– nesm¡ p©ekro‡it
+ 65 znak–.
+JOIN
+ Spoj¡ nˆkolik soubor– do jednoho velk‚ho. Pokud po v˜zvˆ
+ vymazat vstupn¡ soubory nap¡¨ete "y" jako ano, ka‘d˜ p©ipojovan˜
+ soubor se z disku vyma‘e.
+ Nechcete-li dal¨¡ soubor p©ipojovat, po v˜zvˆ "vlo‘ jm‚no
+ souboru" stisknˆte esc. nebo enter.
+KEYB
+ Umo‘¤uje zmˆnit typ kl vesnice:
+ po‡¡ta‡ov‚ bodov‚ p¡smo = computer
+ liter rn¡ plnopis = literary
+ stejnˆ jako re‘im + F5.
+LABEL
+ Umo‘¤uje p©idˆlit aktu ln¡mu vlo‘en‚mu disku jm‚no. V
+ Diskov˜ch funkc¡ch jej uvid¡te jako prvn¡ soubor, proto‘e za‡¡n 
+ znakem vyk©i‡n¡k ("!").
+LEN
+ P©¡kaz zjist¡, kolik znak– je ulo‘eno v ©etˆzcov‚ pamˆti.
+ Je-li p©¡kaz zad n bez parametru, syst‚m d‚lku ©ekne.
+ U‘it¡ parametru v m dovol¡ ur‡it, do kter‚ pamˆti m  b˜t d‚lka
+ ulo‘ena:
+ 1 = ©etˆzcov  pamˆŸ, 2 = numerick  pamˆŸ TOTAL, 3 = ‡¡ta‡ Counter.
+ Pozn mka: nen¡-li parametr ud n, d‚lka bude vy©knuta, nikoli
+ zaznamenan  do pamˆti.
+LIST
+ P©¡kaz vytiskne text dan‚ho souboru na ‡ernotiskovou tisk rnu.
+ M te mo‘nost zvolit titulek a‘ 50 znak–. Titulek bude na
+ tisk rnˆ vycentrov n. Po ka‘d‚ vyti¨tˆn‚ str nce Eur po‡k , a‘
+ vymˆn¡te pap¡r, tedy "Pauza na konci strany.": stisknete-li
+ enter, tisk bude pokra‡ovat, po stisku ESC se tisk p©eru¨¡.
+LN
+ Vytvo©¡ p©irozen˜ logaritmus argumentu.
+LOADSTATE
+ Zavede soubor se jm‚nem EUR.SAV, kter˜ obsahuje
+ nejd–le‘itˆj¨¡ £daje, jako nap©. kopie ©etˆzcov˜ch a numerick˜ch
+ pamˆt¡, typ kl vesnice, diskovou jednotku, nap©. A:, nastaven¡
+ £pravy p©¡kazov‚ © dky atd. Toto nastaven¡ se ukl d  p©¡kazem
+ SAVESTATE.
+LOCATE
+ P©em¡st¡ kurzor na pozici ulo‘enou v pamˆti TOTAL.
+ Celo‡¡seln  ‡ st hodnoty p©edstavuje ‡¡slo sloupce od 1 do 80,
+ desetinn  ‡ st ‡¡slo © dku 1 a‘ 24.
+ P©¡klad: Chceme p©em¡stit kurzor na dvac t˜ sloupec, prvn¡
+ © dek. Do pamˆti TOTAL tedy p©¡kazem CLEAR ulo‘¡me hodnotu 20.01
+ a pak nap¡¨eme p©¡kaz LOCATE.
+MEMFREE
+ Do pamˆti TOTAL zaznamen , kolik voln˜ch byt– zb˜v  v pamˆti.
+MOD
+ Do pamˆti TOTAL zaznamen  novou hodnotu, kter  p©edstavuje
+ zbytek po dˆlen¡ pamˆti TOTAL argumentem. Nen¡ chyba, kdy‘
+ obˆ vstupn¡ hodnoty jsou vˆt¨¡ ne‘ ‡¡slo, uveden‚ v p©¡kazech AND,
+ OR, XOR, SHL a SHR.
+MODE
+ P©ep¡n  mezi © dkov˜m a obrazovkov˜m re‘imem. Implicitnˆ je
+ nastaven © dkov˜ re‘im, v nˆm‘ v˜stup smˆ©uje jak do virtu ln¡ obrazovky,
+ tak i do reproduktoru. V obrazovkov‚m re‘imu v˜stup smˆ©uje pouze na
+ virtu ln¡ obrazovku. 0 znamen  © dkov˜ re‘im, jedni‡ka obrazovkov˜ re‘im.
+MSG
+ Toto kl¡‡ov‚ slovo slou‘¡ k p©¡m‚mu z pisu porovn van‚ho ©etˆzce
+ z kl vesnice v p©¡kazu IF. Kl¡‡ov‚ slovo se uv d¡ do z vorky
+ m¡sto koment ©e.
+ Novˆ je tak‚ mo‘n‚ pou‘¡t tohoto kl¡‡ov‚ho slova v p©¡kazu CLEAR.
+MSRFUNC
+ Do pamˆti Total zaznamen  v˜sledek funkce uveden‚ jako parametr. M–‘ete
+ volit z n sleduj¡c¡ch mˆ©¡c¡ch funkc¡:
+ C = teplota ve stupn¡ch Celsia
+ F = teplota ve stupn¡ch Fahrenheita
+ K = teplota ve stupn¡ch Kelvina
+ V = volty - mus¡ b˜t p©ipojen extern¡ voltmetr
+ B = stav baterie - vnit©n¡ho akumul toru.
+ P©i zji¨Ÿov n¡ hodnoty baterie plat¡, ‘e hodnotˆ 232
+ odpov¡d  £pln‚ nabyt¡ baterie a hodnotˆ pod 186 stav, kdy
+ bychom mohli p©i pr ci s diskem p©ij¡t o ukl dan  data v
+ d–sledku nedosta‡uj¡c¡ho nabit¡ baterie.
+MUL
+ Vyn sob¡ hodnotu v pamˆti TOTAL parametrem. Nen¡-li parametr
+ ud n, bere se 2.
+OPEN
+ Otev¡r  soubor pro ‡ten¡ nebo z pis pamˆt¡. Syntax je:
+ OPEN druh jm‚no
+ Jm‚no souboru mus¡ b˜t ur‡eno parametrem jm‚no. Druh m–‘e b˜t buƒ
+ vstupn¡, kter˜ dovoluje pouze ‡ten¡, a v˜stupn¡, kter˜ dovol¡
+ pouze z pis. Jako parametr "druh" mus¡te zapsat buƒ INPUT pro
+ vstupn¡ nebo OUTPUT pro v˜stupn¡ soubor.
+ Nen¡-li vstupn¡ soubor nalezen, v ©etˆzcov‚ pamˆti se objev¡ hl ¨ka "soubor
+ nenalezen". Nebude-li mo‘n‚ vytvo©it v˜stupn¡ soubor, bude zde slovo "chyba".
+OR
+ Provede bitov‚ OR na pamˆti TOTAL a argumentu. ’ dn  z
+ tˆchto hodnot nesm¡ p©es hnout 32767.
+OUTPUT
+ Toto je kl¡‡ov‚ slovo ozna‡uj¡c¡ druh souboru v p©¡kazu OPEN. Na
+ podrobnosti se pod¡vejte k p©¡kazu OPEN.
+PAUSE
+ Vyslov¡ hl ¨en¡ 'Stisknˆte kl vesu pro pokra‡ov n¡' a ‡ek 
+ na stisk kter‚koli kl vesy. Vyu‘¡v no v d vkov˜ch souborech.
+POS
+ Do pamˆti TOTAL zap¡¨e po‡et p©e‡ten˜ch nebo zapsan˜ch © dek souboru.
+PRINT
+ Viz LIST
+PROMPT
+ Nastavuje novou £pravu p©¡kazov‚ © dky. Jako parametr m–‘e
+ b˜t uveden norm ln¡ text, do kter‚ho m–‘ete vkl dat n sleduj¡c¡ k¢dy:
+ $N - ozna‡en¡ disku
+ $v - verze syst‚mu
+ $D - aktu ln¡ datum
+ $T - aktu ln¡ ‡as
+ $H - znak backspace
+ $$ - znak dolar
+ $_ - znak pro novou © dku
+ Zad te-li p©¡kaz bez parametru, nastav¡ se implicitn¡ £prava,
+ tedy © dka "A:>" reprezentov na k¢dy "$N>".
+PUT
+ Zapisuje do souboru jednotliv‚ pamˆti. Soubor mus¡ b˜t ale
+ nejprve vytvo©en p©¡kazem OPEN.
+ parametrem m–‘e b˜t ‡¡slo v rozsahu 1 a‘ 6. M–‘eme tedy
+ zapisovat tyto polo‘ky:
+ 1 = obsah ©etˆzcov‚ pamˆti
+ 2 = obsah pamˆti TOTAL
+ 3 = pamˆŸ Counter
+ 4 = aktu ln¡ ‡as
+ 5 = aktu ln¡ datum
+ Pozn mka: jak˜koli jin˜ parametr bude pova‘ov n za text, kter˜
+ se m  zapsat. Pokud parametr uveden nen¡, zap¡¨e se
+ kombinace CR/LF (tedy znaky pro novou © dku).
+PWR
+ Umocn¡ hodnotu v pamˆti TOTAL na hodnotu parametru. Pokud nen¡
+ zad n parametr, bere se 2.
+QUIT
+ Viz EXIT
+REM
+ Umo‘¤uje do programu vlo‘it koment ©e. Syntax:
+ REM [koment ©,kde [koment ©] p©edstavuje jak˜koliv ©etˆzec.
+ Koment ©e mohou obsahovat nap©. zpr vy o ‡innosti programu.
+ Koment ©e jsou v¨ak p©i bˆhu programu ignorov ny.
+REN
+ P©ejmenuje soubor1 na soubor2. V ni‘¨¡ch verz¡ch Euru
+ sta‡ilo zadat jm‚no p©ejmenov van‚ho souboru a syst‚m se na nov‚
+ jm‚no zeptal s m. Nov  verze je v¨ak stavˆna jako nap©. Dos,
+ tak‘e nap¡¨ete-li nap©. ren eur.com eur.exe, soubor Eur.com
+ bude na Eur.exe p©ejmenov n, bude-li nalezen.
+RENAME
+ Viz REN
+RND
+ Zap¡¨e hodnotu, kter  je vygenerov na gener torem n hodn˜ch
+ ‡¡sel do pamˆti Total. Pokud nezad te parametr, gener tor
+ n hodn˜ch ‡¡sel se pouze inicializuje. Jinak se vygeneruje
+ n hodn‚ ‡¡slo v rozsahu 0 a‘ parametr minus 1.
+ROOT
+ Vr t¡ n-tou odmocninu pamˆti TOTAL. V tomto p©¡padˆ je N
+ nahrazeno parametrem.
+SAVESTATE
+ Ulo‘¡ aktu ln¡ nastaven¡ parametr– syst‚mu. V¡ce viz p©¡kaz
+ LOADSTATE.
+SAY
+ Vyslov¡ ve¨ker˜ text, kter˜ za p©¡kazem n sleduje.
+SAYASC
+ Vykon  tu akci, kter  je provedena po p©¡kazu SAYMSG s
+ parametrem, ale nam¡sto znaku vrac¡ ASCII k¢d, kter˜ p©i‡te do pamˆti Total.
+ Je to v˜hodn‚ pro zji¨Ÿov n¡ kontroln¡ho sou‡tu ©etˆzce.
+SAYMSG
+ Vyslov¡ obsah ©etˆzcov‚ pamˆti, tak‘e nap©. posledn¡ hl ¨ku.
+ Toto ale plat¡ jen tehdy, nen¡-li ud n parametr. Jinak se vyslov¡
+ tolik t˜ znak ©etˆzce, kolik ur‡uje parametr. Je-li parametrem p¡smeno C,
+ pou‘ije se hodnota pamˆti Counter.
+SEARCH
+ Na disku hled  dan˜ soubor. Pokud jej nalezne, zaznamen 
+ "Ok", jinak "soubor nenalezen". Hl ¨ka Ok - O.K., se nevyslov¡,
+ proto‘e zvl ¨tˆ v d vkov˜ch souborech je to ne‘ douc¡ a na
+ obt¡‘.
+ Tento stav lze v¨ak testovat pomoc¡ IF.
+SHL
+ Posune hodnotu v pamˆti TOTAL o tolik bit– doleva, kolik
+ ur‡uje argument. PamˆŸ TOTAL nesm¡ p©ekro‡it na po‡ tku
+ hodnotu 32767.
+SHR
+ Plat¡ tot‚‘ co u SHL s rozd¡lem, ‘e posun se provede
+ doprava.
+SIZEOF
+ Vr t¡ velikost dan‚ho souboru v Bytech.
+SLEEP
+ Zp–sob¡, ‘e Eureka bˆhem n sleduj¡c¡ch dvou pˆtasedmdes tin
+ vte©iny usne. To v praxi znamen , ‘e bude vypnuta.
+SORT
+ Set©¡d¡ prvn¡ch 1600 slov souboru, pokud je obsahuje.
+ V˜sledn˜ set©¡dˆn˜ soubor se jmenuje alph.txt. Je mo‘n‚ zvolit
+ buƒ vzestupn‚ nebo sestupn‚ t©¡dˆn¡.
+SOUND
+ Umo‘n¡ vytv ©et cvakav‚ zvuky nebo zvukov‚ (t¢nov‚) efekty.
+ Syntax je:
+ sound E ‡¡slo zvuku
+ toto byl syntax cvakav‚ho zvuku. Cvakav˜ zvuk je mo‘n‚ volit
+ ‡¡slem od 0 do 19. Syntax pro t¢nov‚ efekty je:
+ sound t f1:f2:f3:f4/d‚lka*tvar
+ V syntaxi F ozna‡uje v‘dy frekvenci, kter  je ud v na v Hz.
+ D‚lka se ud v  v ms a tvar vlny je ur‡en ‡¡slem 0 a‘ 9.
+ Pozn.: V syntaxi p©¡kazu sound jsme mezi p¡smenem "e" a "t" v
+ syntaxi udˆlali z mˆrnˆ mezeru. V syst‚mu ji ale nepi¨te, tak‘e
+ nap©: sound e19 nebo sound t2000/500*1.
+ Rovnˆ‘ stoj¡ za zm¡nku, ‘e aby se zvuk provedl, p©ed©ad¡ syst‚m p©ed zadan˜
+ parametr pouze znaky "!%". Z toho plyne, ‘e s p©¡kazem SOUND m–‘ete pou‘¡vat
+ i ostatn¡ p©ep¡na‡e a jin‚ p©¡kazy, kter‚ se se znaky "!%" zad vaj¡ na
+ Eurece do textu a Eureka je interpretuje po sv‚m. Tato n povˆda v¨ak nem–‘e
+ probrat v¨echny p©ep¡na‡e. Proto v m pouze doporu‡¡m p©e‡¡st si existuj¡c¡
+ literaturu o tˆchto p©¡kazech.
+STRFUNC
+ Tento p©¡kaz v m umo‘n¡ velmi kvalitnˆ pracovat s ©etˆzcovou
+ pamˆt¡. Obsahuje mno‘stv¡ podp©¡kaz–, kter‚ se uv dˆj¡ jako
+ parametr. Zde je jejich seznam:
+ ADDSTR - p©ipoj¡ do ©etˆzcov‚ pamˆti ©etˆzec, kter˜ je ud n jako
+ parametr.
+ BACKUP - zkop¡ruje nynˆj¨¡ obsah ©etˆzcov‚ pamˆti do
+ z lohov‚ pamˆti.
+ COPY -          zkop¡ruje obsah ©etˆzcov‚ pamˆti na komunika‡n¡
+ © dku, tj. na © dku, na kterou p¡¨ete p©¡kazy syst‚mu. Po
+ n sleduj¡c¡ch £prav ch a odesl n¡ kl vesou "Nov˜ © dek" se
+ © dka zkop¡ruje zpˆt do ©etˆzcov‚ pamˆti.
+ DELETE - vypr zdn¡ ©etˆzcovou pamˆŸ.
+ EXEC -          po tomto p©¡kazu bude obsah ©etˆzcov‚ pamˆti
+ pova‘ov n za p©¡kaz, kter˜ se m  vykonat.
+ INPUT -  pracuje podobnˆ jako p©¡kaz COPY s t¡m rozd¡lem, ‘e
+ © dka bude pr zdn  - stane se tak obvykle p©i zad v n¡
+ p©¡kaz– syst‚mu.
+ LEN -   zmˆn¡ maxim ln¡ d‚lku © dku, kter˜ bude z komunika‡n¡
+ © dky nahr n do ©etˆzcov‚ pamˆti. D‚lka je ud na jako dal¨¡
+ parametr za p©¡kazem LEN a znakem "=".
+ RETI -          funguje podobnˆ jako RETURN, ale obsah z lo‘n¡ pamˆti
+ se okop¡ruje p©ed obsah ©etˆzcov‚ pamˆti.
+ RETURN - navr t¡ a p©id  hodnotu z lohov‚ pamˆti do ©etˆzcov‚
+ pamˆti.
+ UPCASE - konvertuje obsah ©etˆzov‚ pamˆti na velk  p¡smena.
+TIME
+ Zobraz¡ aktu ln¡ ‡as.
+TOTAL
+ Pokud nen¡ zad n parametr, syst‚m vyslov¡ a do ©etˆzcov‚
+ pamˆti ulo‘¡ hodnotu pamˆti TOTAL. Pokud je v¨ak parametr ud n,
+ mus¡ to b˜t jeden z n sleduj¡c¡ch p©¡kaz–:
+ BACKUP - z lohuje pamˆŸ TOTAL;
+ RETURN - navrac¡ d©¡ve z lohovanou hodnotu do pamˆti.
+TRANSLATE
+ P©elo‘¡ soubor do speci ln¡ abecedy. Abeceda sest v  ze
+ speci ln¡ch znak–, nap©. od k¢du 175 nahoru v tabulce ASCII.
+ Soubor, kter˜ jste d©¡ve p©ekl dali do t‚to abecedy, p©elo‘¡te
+ zpˆt tak‚ t¡mto p©¡kazem.
+VAL
+ Pokud je to mo‘n‚, obsah ©etˆzcov‚ pamˆti se zkonvertuje na
+ ‡¡slo a zap¡¨e do pamˆti TOTAL. Konverze je £spˆ¨n  jen tehdy,
+ obsahuje-li ©etˆzcov  pamˆŸ ‡¡slice 0 a‘ 9, znam‚nka plus nebo
+ minus nebo desetinnou te‡ku nebo ‡ rku.
+VER
+ Vrac¡ ‡¡slo verze Euru.
+WRITE
+ Viz CREATE.
+XOR
+ Provede bitov‚ XOR na pamˆti TOTAL a argumentu. Hodnota
+ 32767 nesm¡ b˜t ‘ dnou hodnotou p©ekro‡ena.
+XPOS
+ Do pamˆti TOTAL ulo‘¡ sloupcovou pozici kurzoru na
+ virtu ln¡ obrazovce.
+YPOS
+ Do pamˆti TOTAL ulo‘¡ © dkovou pozici kurzoru na virtu ln¡ obrazovce.

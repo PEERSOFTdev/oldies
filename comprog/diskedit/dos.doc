@@ -1,0 +1,109 @@
+
+DiskEdit Tutorial
+
+MS-DOS disks
+
+DiskEdit supports two auto-selected DOS disk formats. This 
+tutorial contains information about the DOS directory and data 
+storage structure relevant to the 360K 40 track format and the 
+720K 80 track format.
+
+General structure of an DOS formatted DSDD disk
+
+All DOS disks have 512 byte sectors. The first sector on the 
+disk, physical sector 1, track 0, contains the boot record. All 
+DOS disks have a boot record consisting of code to generate an 
+error message if you try to boot from them when DOS is not 
+present, or code to load the system if it is.  This is 1 physical 
+sector (512 bytes) in length. It is at this point that the 
+difference between the two disk types becomes apparent.
+
+In the 360K 40 track format the boot sector is followed by the 
+two FATs or File Allocation Tables, each of which is 2 sectors in 
+length occupying the second, third, fourth and fifth sectors of 
+track 0. 
+
+These are followed by 7 sectors of root directory occupying the 
+last 4 sectors of track 0 namely 6, 7, 8 and 9 and flowing over 
+to side 1 using its first 3 sectors. 
+
+There are 354 clusters following numbered from 2 to 356 making up 
+the data area where sub-directories and the contents of files are 
+stored.
+
+Structure  of an 80 track 720K disk.
+
+In this disk structure the boot sector is followed by six sectors 
+containing two 3 sector FATs. The difference from the 360k format 
+becomes apparent here since that only uses 4 sectors for the 
+FATs, having only half as many clusters to allocate.
+
+The following 7 sectors are directory space followed by the rest 
+of the disk which is data area.
+
+The only other difference in the directory structures of the two 
+disk types is in the first byte of each FAT, the disk ID field. 
+This is set to 0f9 hex for the 720K disk type and 0fd hex for the 
+360K format. DiskEdit can use this byte to automatically 
+configure itself to the correct disk type.
+
+The blank DOS disk
+
+When a disk is formatted using the DOS Format command the above 
+structure is placed on the disk. The data area is filled with
+0f6h. The directory sectors are filled with f6 hex except for the
+first byte of each directory entry. This byte is 0.
+
+Both file allocation tables have all bytes cleared (0) except the 
+first 3 bytes. Note that these are the bytes associated with 
+clusters 0 and 1. They will be described later.
+
+The File Allocation Tables
+
+The FATs provide DOS with a list of used, available, and 
+corrupted disk clusters and contain an entry for every cluster on 
+the disk. For all floppy disks and for hard disks under 30 
+megabytes capacity, each cluster entry is a 12 bit number.
+For hard disks over 30 megabytes the FAT entries are 16 bits. The 
+FAT entries form a linked list, chaining the clusters assigned to
+each file into the correct sequence.
+
+Special reserved FAT values.
+
+Apart from a given FAT entry containing the position of the next 
+entry for a given file, there are some reserved values that have 
+special significance. The following is a table of these special 
+hexadecimal values and what they represent.
+
+000 means a cluster is unallocated.
+001 should never appear.
+002 up to fef are valid chaining entries. The number specified 
+    points to the next cluster in the chain.
+ff0 to ff6 denote a reserved cluster, not free and not chained.
+ff7 means cluster is bad or corrupt,
+ff8 to fff means that it is the last cluster in the chain, end of
+    file.
+
+FAT structure.
+
+The first byte of the File Allocation Table contains the disk 
+type identifier. For example, for a DSDD 360K floppy with 9 
+sectors per track this byte is FD hex. The second and third bytes 
+are always ff hex. These first 3 bytes of FAT would otherwise 
+represent the positions for clusters 0 and 1 which don't exist. 
+Thereafter, each 3 bytes represent 2 entries in the table.
+    
+    3 bytes = 24 bits, = 2 12 bit entries.
+
+Thus there is a 1 and a half byte position in each FAT for every 
+cluster on the disk.
+
+Why are there two FATs?
+
+As stated above there are two FATs on a disk. They are both 
+identical in every way and must always remain so. DOS compares 
+these FATs before any file operation occurs and will generate 
+an error message if there is any difference meaning at least 
+one of the FATs is corrupt or has been tampered with.
+
+

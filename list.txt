@@ -1,0 +1,1486 @@
+Pr vˆ se V m na disk dostal bal¡k program– firmy PEERSOFT. Proto‘e
+tyto programy byly vyvinuty pro pou‘it¡ s po‡¡ta‡em Eureka A4 a ten je v
+dne¨n¡ dobˆ ji‘ m‚nˆ pou‘¡v n ne‘ d©¡ve, rozhodl jsem se uve©ejnit v¨echny
+zdrojov‚ texty tˆchto program–!!!!!!!!!!
+
+Cel  tato kolekce je rozdˆlena do adres ©–. Najdete zde jak programy, tak i
+jin‚ soubory, nap©¡klad hudebn¡. Na Eureku je m–‘ete p©en‚st pomoc¡ nˆjak‚ho
+programu pro tento £‡el ur‡en‚ho, nap©¡klad EDISK.
+
+Pozn mka 0: vy, kte©¡ si st hnete z Braillnetu 7 archivn¡ch bal¡‡k–, nemus¡te
+nic instalovat, jen v¨e rozbalit. A‘ to rozbal¡te, bude v¨echno na jedn‚
+hromadˆ, ne v adres ©¡ch. Pokud v¨ak nˆkdo dostane PC variantu t‚to kolekce,
+bude m¡t jak instalaci, tak adres ©e.
+Pozn mka 1: dost dlouho jsem si myslel, ‘e kdy‘ dostanu PC, tak ‘e to mi
+se‘ere v¨echen m–j voln˜ ‡as a na Eureku mi ‘ dn˜ nezbyde. Nejprve tomu tak
+vskutku bylo, ale teƒ je situace takov , ‘e oba po‡¡ta‡e jsou oddˆlenˆ
+(Eureka doma a PC v Praze). Proto‘e dom– jezd¡m pravidelnˆ, m–‘u i sv–j
+voln˜ ‡as dˆlit mezi po‡¡ta‡e. Proto se d  p©edpokl dat, ‘e se je¨tˆ lecos
+ve zde nab¡zen˜ch programech zmˆn¡. To v¨ak do jist‚ m¡ry z le‘¡ i na v s!
+Pozn mka 2: pokud se V m bude zd t divn‚, ‘e v nˆkter˜ch programech je jako
+autor uveden Petr žeh k a v nˆkter˜ch firma PEERSOFT, je to v podstatˆ
+tot‚‘, proto‘e v¨echny tyto programy jsem vytvo©il j .
+Pozn mka 3: pokud se budete divit, jakto ‘e u nˆkter˜ch program– nen¡
+zdrojov˜ k¢d, pak vˆ©te, ‘e se divit nemus¡te. To v¡te, ka‘d‚mu se stane
+nejedno ne¨tˆst¡. V nˆkolika p©¡padech se pr vˆ i mnˆ stalo, ‘e zdrojov˜ k¢d
+nen vratnˆ zmizel a j  byl nucen program p©epsat znovu (vˆt¨inou ne) nebo
+tedy ponechat nejnovˆj¨¡ verzi (vˆt¨inou ale funk‡n¡ a bez z va‘n˜ch chyb).
+Pozn mka 4: tento soubor nen¡ nijak upravov n. Popisy nejsou se jm‚ny
+soubor– zarovn v ny, nam¡sto toho jsou jednotliv‚ z znamy oddˆlen‚ pr zdn˜m
+© dkem.
+Pozn mka 5: historie tohoto bal¡ku je velice zaj¡mav . Prvn¡ verze se dostala
+na svˆt tak, ‘e jsem prostˆ v¨echno sesb¡ral a hodil to na Braillnet. Pak jsem
+napsal nˆkolik dal¨¡ch program– a st vaj¡c¡ vylep¨il. Tak mˆla vzniknout verze
+druh . No jo, kdy‘ vtom bum, pr sk, vode¨el mi harddisk a s n¡m obrovsk 
+spousta dat. P r progr mk– pro p©eklada‡ Basicu zmizelo nadobro, proto‘e na
+Eurece jsem je smazal a z–staly tedy jen v PC, ale mnoho dal¨¡ch vˆc¡ se
+zachr nit poda©ilo, proto‘e t©eba byly na Eurece. Instalace program– pro PC
+v¨ak dopadla o nˆco h–©.
+
+No tak‘e u‘ V s nebudu nudit a za‡nu s t¡m, co je vlastnˆ nejpodstatnˆj¨¡, no
+v¨ak v¡te. Tak‘e jakmile skon‡¡ instalace, v adres ©i EUREKA naleznete tyto
+adres ©e:
+
+A4LIB_13 - kompletn¡ a tak‚ posledn¡ verze knihovny A4LIB, kter  je mezi
+program tory mo‘n  popul rn¡. P©in ¨¡ mnoho podprogram– pro pr ci se v¨emi
+komponentami tohoto po‡¡ta‡e. Podrobnˆj¨¡ informace naleznete v souboru
+README.TXT v tomto adres ©i.
+
+COMPROG - adres © pln˜ .COM program–. Je-li pro nˆjak˜ program vyhrazen
+zvl ¨tn¡ adres ©, je to asi proto, ‘e je zde i samotn˜ dokument nebo data
+nezbytn  pro bˆh programu.
+
+DOC - dokumenty, kter‚ nelze jinam za©adit. Nejsou to n vody k program–m, ale
+dokumenty k £plnˆ jin˜m vˆcem.
+
+GRAPHICS - zde jsou obr zky, kter‚ jsem nakreslil v m‚m programu GRAPH.COM .
+Nˆkter‚ z nich jsou docela dobr‚, jin‚ za moc nestoj¡, tedy alespo¤ podle
+mnˆ. Ale kdy‘ u‘ to m  b˜t kompletn¡, tak tedy je.
+
+ICONS - tak to je takov˜ trochu £let. To jsem nasb¡ral na po‡¡ta‡i IBM PC
+ikony z r–zn˜ch her a program– a dal jsem je sem. Hlavnˆ proto, abyste mohli
+po© dnˆ vyzkou¨et program ICO97.
+
+M-BAS - zde jsou programy, kter‚ pro sv‚ spu¨tˆn¡ pot©ebuj¡ program
+MBASIC.COM . Tento program je v¨ak p©¡tomen i v t‚to kolekci, tak‘e je v¨e v
+pohodˆ. Pro ty, kte©¡ program neznaj¡, mus¡m z©ejmˆ popsat, jak spust¡te
+nˆjak˜ program:
+1. Nejprve spusŸte program MBASIC.COM .
+2. Napi¨te p©¡kaz RUN "soubor", kde "soubor" je jm‚no souboru i s p©¡ponou.
+Programy vytvo©en‚ t¡mto p©eklada‡em BASICu maj¡ po ulo‘en¡ tak‚ p©¡ponu
+.BAS, ale j  jsem je p©ejmenoval, aby nedo¨lo k chyb m.
+P©¡klad: RUN "EDITOR.MBS"
+
+MUSIC - zde jsou jak hudebn¡ soubory s p©¡ponou .MEL, tak i jin‚ datov‚
+soubory pro m‚ programy. Skladby s p©¡ponou .SNG se nahr vaj¡ v programu
+SING.COM a skladby s p©¡ponou .SAV vlastnˆ nejsou skladby, ale soubory akord–.
+Ty se zad vaj¡ jako parametr programu KLAVIR.COM . Jak zadat skladbu jako
+parametr?
+1. Najdˆte program CCP.COM, kter˜ budete m¡t pravdˆpodobnˆ ulo‘en˜ na prvn¡
+disketˆ, kterou jste obdr‘eli s Eurekou. M–‘ete tak‚ pou‘¡t program CCPCS.COM,
+kter˜ se nach z¡ v adres ©i A4LIB_13.
+2. A‘ se ozve nˆco jako "A:", vlo‘te disketu s programem KLAVIR.COM a
+souborem .SAV (zde D-MOL.SAV) a napi¨te p©¡kaz uveden˜ v uvozovk ch:
+"KLAVIR D-MOL.SAV", kde "D-MOL.SAV" mus¡te p©¡padnˆ nahradit jm‚nem Va¨eho
+souboru.
+
+SOURCE - zde p©¡padn¡ z jemci naleznou zdrojov˜ k¢d skoro v¨ech program–.
+Vˆt¨ina program– je ps na v Turbo Pascalu 3.0, ale jsou tady i zdrojov‚ k¢dy
+v Assembleru (p©ekl dejte m˜m programem PASM.COM).
+
+STD-BAS - pod t¡mto jm‚nem se neskr˜v  nic z hadn‚ho. Je to zkr cenina slov
+"STanDard BASic". Ano. Zde jsou v¨echny programy, kter‚ jsem napsal pro
+standardn¡ basic Eureky.
+
+
+
+N sleduj¡c¡ seznam obsahuje popisy v¨ech adres ©– a program–. Nejprve bude
+v‘dy uvedena ne£pln  cesta z adres ©e OLDIES, poml‡ka, kr tk˜ popis, to v¨e
+na jedn‚ © dce. Na dal¨¡ch © dk ch bude del¨¡ popis soubor–. Doporu‡uji V m
+p©e‡¡st si tento soubor cel˜, proto‘e se m–‘ete lecos zaj¡mav‚ho dozvˆdˆt.
+
+A4lib\*.* - tyto soubory zde nebudu popisovat, od toho je soubor README.TXT v
+tomto adres ©i, jak u‘ bylo v˜¨e uvedeno.
+
+COMPROG\*.* - .COM programy
+---------------------------
+DASM - disassembler
+Tento program jsem vytvo©il asi kdy‘ mi bylo 17, 18, no ¤ k tak. Nechtˆl jsem
+se s t¡m moc babrat, tak jsem v¨echen p©eklad strojov˜ch instrukc¡ do textov‚
+formy dˆlal pomoc¡ datov‚ho souboru. Dlouho jsem ho nepova‘oval za nˆco
+dobr˜ho, sp¡¨e jsem ho zatracoval. Pozdˆji v¨ak, kdy‘ se mi dostalo v¡ce
+‡asu, upravil jsem ho, tak‘e i ty nejmen¨¡ chybi‡ky jsem odstranil. Teƒ u‘ ho
+nezatracuji. A co tento program dˆl ? P©ekl d  programy typu .COM do
+zdrojov‚ho k¢du. Automaticky generuje symboly, tak‘e by se tento v˜sledn˜
+program mˆl d t p©elo‘it, to jsem v¨ak nezkou¨el. Pokud ho spust¡te s
+parametry, jako prvn¡ parametr mus¡ b˜t skupina p¡smen "DSW". Ka‘d‚ z tˆchto
+p¡smen m  svou funkci. P¡smeno "D" (Dump) zp–sob¡, ‘e do v˜pisu se za©ad¡ i
+strojov˜ k¢d v hexadecim ln¡ podobˆ. P¡smeno "S" zp–sob¡ generov n¡ symbol–,
+a kone‡nˆ p¡smeno "W" (Wide) zp–sob¡, ‘e v˜pis bude prokl d n mezerami a
+tabel tory, zkr tka docela hezky form tovan˜. Jako druh˜ parametr m–‘e b˜t
+uvedeno jm‚no programu. Pokud se nezad  nebo pokud nen¡ uveden ‘ dn˜
+parametr, program se na jm‚no zept  s m.
+
+DISKEDIT - skvˆl˜ disk editor
+Tento program nen¡ p–vodnˆ m  pr ce. Ale je fakt, ‘e bez m‚ho p©i‡inˆn¡ by se
+mezi u‘ivatele nikdy nedostal. Tato verze programu byla p–vodnˆ jenom
+demonstra‡n¡, tedy i volnˆ ¨¡©iteln . J  jsem ten program cracknul, tak‘e
+m¡sto p–vodn¡ho maxima dvaceti stop u‘ jich je mo‘n‚ prohl¡‘et a editovat
+pln˜ch 160. Taky jsem vylep¨il to, ‘e kdy‘ se prohl¡‘¡ disketa a zjist¡ se
+chyba a u‘ivatel d  volbu "A" (p©eru¨it operaci), nyn¡ to udˆl  to, co psali
+v manu lu - vr t¡ se do menu programu. Ta p–vodn¡ verze vracela Eureku do
+hlavn¡ho menu. No a co jsem musel nejv¡c p©edˆl vat? Hlavnˆ jsem musel
+program p©izp–sobit na¨¡ standardn¡ Eurece (byl ps n pro pokro‡ilou anglickou
+Eureku). To sam‚ plat¡ i pro n sleduj¡c¡ program.
+A co program dˆl ? Umo‘n¡ V m naprosto svobodnˆ modifikovat data na Va¨ich
+disket ch. Pomoc¡ nˆho si m–‘ete obnovit adres ©, kdy‘ si ho zni‡¡te. Program
+je v¨ak dost technicky zamˆ©en, tak‘e je vhodn˜ pro pokro‡ilej¨¡ u‘ivatele.
+Kdybyste ho i vy chtˆli pou‘¡vat, p©e‡tˆte si nejprve v¨echny dokumenty a
+dokud jim neporozum¡te, nepou‘¡vejte ho!
+Tento adres © obsahuje i dokumenty k programu. Proto‘e nen¡ jen tak snadn‚
+pro bˆ‘n‚ho u‘ivatele program pou‘¡vat, je jich ponˆkud v¡ce. Dˆkuji
+nezn m‚mu autorovi, kter˜ p©elo‘il skoro v¨echny dokumenty z angli‡tiny do
+‡e¨tiny. Akor t z kladn¡ popisy d–le‘it˜ch pojm– jsou v angli‡tinˆ.
+
+DOSREAD - DOS disk reader
+Oproti p©edchoz¡mu programu je tento velice snadno ovladateln˜ a
+pochopiteln˜. Um¡ kop¡rovat soubory mezi disketami Eureky a MS-DOSu. Ale
+plat¡ zde jedno omezen¡: to plat¡ jen pro diskety double density (720 KB),
+proto‘e diskety MS-DOSu s vysokou hustotou z znamu nen¡ Eureka s to p©e‡¡st.
+To proto, ‘e na to nem  pot©ebn‚ technick‚ vybaven¡. Ale jinak je to program
+skvˆl˜. Ovl d  se stejnˆ jako diskov‚ funkce Eureky.
+Tento program jsem tak‚ musel p©edˆlat pro na¨¡ Eureku. Ne‘ jsem p©i¨el na
+to, jak tyto programy p©edˆl vat, p r mˆs¡c– to trvalo. Musel jsem ¨ hnout i
+do opera‡n¡ho syst‚mu Eureky. Za v¨echny slu‘by velice dˆkuji m‚ Eurece a
+programu MEM, kter˜ jsem tak‚ vytvo©il.
+
+DUPDISK - fyzick‚ kop¡rov n¡ disket
+... ano, ‡tete dob©e. Tento program um¡ fyzicky kop¡rovat diskety.
+Kop¡rov n¡ je v‘dy stejnˆ dlouh‚, proto‘e se nekop¡ruj¡ jednotliv‚ soubory,
+ale opravdu v¨echna data z magnetick‚ho m‚dia na jin‚ magnetick‚ m‚dium.
+Cel‚ kop¡rov n¡ prob¡h  ve dvaceti disketov˜ch v˜mˆn ch (c¡lov˜, zdrojov˜).
+Tento program, aspo¤ co v¡m, mˆl tak‚ docela velk˜ £spˆch, co‘ jsem ani tak
+ne‡ekal. Hlavnˆ umo‘nil kop¡rovat programy, kter‚ jsou chr nˆn‚ proti
+kop¡rov n¡. A tak‚ hlavnˆ kv–li tomu si ho lidi obl¡bili. J  jsem v¨ak tento
+program kv–li tomu nedˆlal, jen jsem chtˆl, aby se lidem pracovalo l‚pe. To,
+jak˜ m  d–sledek uvolnˆn¡ program–, nem–‘e vˆdˆt ‘ dn˜ autor, proto za nic
+neru‡¡.
+
+EUR - syst‚m pro Eureky
+Toto je sp¡¨e takov˜ £let. Mezi u‘ivateli Eureky nen¡ roz¨¡©en, snad ho nem 
+nikdo. A vlastnˆ pro‡? No v t‚ dobˆ jsem byl okouzlen syst‚my jako MS-DOS a
+tˆmi p©¡kazy, co v nich jsou. Tak jsem chtˆl udˆlat nˆco podobn˜ho. No, je
+pravda, ‘e tento syst‚m m  mnoho p©¡kaz–, d  se v nˆm i ur‡it˜m zp–sobem tak
+nˆjak programovat. No tak abychom se dostali hlavnˆ k tomu, co to vlastnˆ je.
+Je to nˆco jako program CCP.COM, av¨ak mnohem vˆt¨¡ a s mnohem vˆt¨¡m
+mno‘stv¡m p©¡kaz–. Daj¡ se v nˆm ps t i jednoduch‚ pozn mky, p©¡kazov‚ d vky,
+akor t to m  takovou zvl ¨tn¡ vadu, ‘e p©i vykon v n¡ p©¡kazu "GOTO" nelze
+nal‚zt n vˆ¨t¡ skoku. To v m prozat¡m, dokud to neoprav¡m, znemo‘n¡ spustit si
+d vkov˜ soubor p©ilo‘en˜ k programu jako uk zka.
+Pozn mka: no tak u‘ jsem to opravil a lecos jin‚ho jsem vylep¨il.
+
+EUREKA - emul tor Eureky
+Ano, to je asi nejzvl ¨tnˆj¨¡ program, co jsem kdy napsal. Je divn‚, jak m–‘e
+Eureka napodobovat chov n¡ Eureky. Ano, to jistˆ je. No zkr tka tento program
+je jak˜si pokus o zaj¡mavou hru. Z Va¨¡ Eureky se stane takov  pobl znˆn 
+Eureka. Pokud V m m–‘u jen trochu napovˆdˆt, sna‘te se po spu¨tˆn¡ programu
+dostat do funkce "re‘im" jako norm lnˆ na Va¨¡ norm ln¡ Eurece. Zkuste
+n povˆdu mezern¡k + funk‡n¡ kl vesa 6. Jestli Eureka ©ekne "zvol hardware",
+jste v divn‚m re‘imu. Stisknˆte tuto kl vesu. Pr vˆ jste zvolili p©¡davn˜
+hardware a m–‘ete tedy dˆlat v¡ce vˆc¡. Doporu‡uji vyzkou¨et diskov˜ editor a
+obslu‘n‚ progr mky. V diskov‚m editoru je hlavnˆ dobr‚ zvolit funk‡n¡ kl vesu
+ a rozdˆlit si disk. Pokud zad te parametry tak, ‘e vypo‡ten  d‚lka stopy bude
+jin  ne‘ 5120, spust¡ se asi to nejzaj¡mavˆj¨¡, rychlostn¡ test.
+
+FUTIL - File Utilities
+Docela V m i vˆ©¡m, ‘e V m ten n zev s m o sobˆ nic ne©¡k . Ale tento program
+se docela roz¨¡©il a zd  se b˜t k u‘itku. Nap©¡klad p. Antal na Slovensku v
+nˆjak‚m klubu, nebo nˆkde tam, pou‘¡v  tento program pro obnovov n¡ soubor–
+ostatn¡ch n v¨tˆvn¡k–. A nejen on si program obl¡bil. Proto se tak‚ program
+dlouhou dobu vyv¡jel (a je¨tˆ bude).
+
+GRAPH - GRAPHics
+Nevˆ©¡te, ‘e s trochou p©edstavivosti m–‘ete i na Eurece kreslit obr zky? No
+jo, u‘ je to tak. J  jsem v‘dycky tou‘il alespo¤ trochu se p©ibl¡‘it svˆtu
+tˆch vid¡c¡ch, tak‘e i obr zky jsem chtˆl dˆlat. Kdy‘ u‘ mi nesta‡ila tu‘ka a
+pap¡r na vyr˜v n¡ obrys–, musela tuto funkci plnit Eureka. Omezen¡ nejen
+tohoto programu, ale cel‚ znakov‚ sady pou‘¡van‚ po‡¡ta‡i jako standard je
+to, ‘e obr zky jsou pouze "‡ rov‚". To znamen , ‘e obr zek se skl d  z ‡ar,
+roh–, k©¡‘k–, v˜pln¡. Tento editor vˆt¨inu tˆchto znak– p©i©ad¡ r–zn˜m
+braillsk˜m kombinac¡m tak, aby si v¨ichni dok zali co nejl‚pe p©edstavit, jak
+‡ ra, roh, v˜pl¤ ‡i jin˜ znak vypad . Ke sv˜m obr zk–m m–‘ete ps t v omezen‚
+m¡©e i text. Je V m umo‘nˆno ukl dat, nahr vat a tisknout obr zky, vyhled vat
+a nahrazovat libovoln‚ znaky, kop¡rovat nˆkolik p©edchoz¡ch © dk– atd. No
+rozhodnˆ ned te nic za to, kdy‘ si p©e‡tete dokumentaci a zkus¡te si nˆjak˜
+ten obr zek. Nˆkolik jednoduch˜ch i slo‘itˆj¨¡ch obr zk– je v adres ©i
+"GRAPHICS".
+Pozn mka: cel˜ tento program je ps n v Turbo Pascalu, ale nap©¡klad funkce
+pro v˜po‡et voln‚ho m¡sta v pamˆti je ve strojov‚m k¢du. To si neum¡te
+p©edstavit, jak˜ je to rozd¡l, kdy‘ nap¡¨ete to sam‚ v Pascalu a p©¡mo ve
+strojov‚m k¢du. Teƒ skoro ani nepozn te, ‘e program po‡¡t . P©edt¡m to
+takovou slabou vte©inku trvalo.
+Pozn mka 2: Tento grafick˜ editor jsem psal u‘ p©ed dost lety. K dispozici
+jsem mˆl moj¡ tisk rnu a p©¡stroj nazvan˜ Optacon na prohl¡‘en¡
+‡ernotiskov˜ch materi l– hmatem. Pomoc¡ tˆchto vˆc¡ jsem zji¨Ÿoval, jak
+vyti¨tˆn‚ znaky vypadaj¡ a jak‚ jim tedy odpov¡daj¡ ASCII k¢dy. Moje
+tisk rna mˆla ale nastavenou ¤ kou divnou k¢dovou sadu a nˆkter‚ znaky mo‘n 
+nebudou odpov¡dat p©esnˆ. Nav¡c, i kdy‘ budou odpov¡dat, grafika, i kdy‘ je
+‡ rov , nevypad  asi hezky, proto‘e chyb¡ podpora mnoha znak– pro spojov n¡
+‡ar, tak‘e neudˆl te tak hezkej roh, kdy‘ d te vodorovnou ‡ ru a vedle n¡ hned
+‡ ru svislou. Mo‘n  se k tomu nˆkdy dostanu, ‘e zjistim k¢dy v¨ech
+pot©ebn˜ch znak– ve standardn¡ sadˆ 437 a trochu obmˆn¡m znaky zad van‚
+pomoc¡ kl vesnice. Hlavnˆ t©eba dost fat ln¡ je, ‘e teƒ se roh vykresluje
+jednou svislou ‡arou, punt¡kem a jednou vodorovnou ‡arou. Tak‘e uvid¡me, jak
+to dopadne.
+
+HOCKEY - hokej
+Tak tohle je asi moje nejvymakanˆj¨¡ hra, kterou jsem udˆlal. No mo‘n  bych
+to tak nep©eh nˆl, t©eba na Eurece jsem se taky dost namakal, ale ten hokej
+je asi tak posledn¡. To v¡te, kdy‘ r d sleduju hokej v televizi, tak to je
+p©ece jen m lo. Tˆch kvalitn¡ch z pas– nen¡ p©es ten rok tolik, abych to mohl
+m¡t hned (na¨¡ extraligu sleduju jenom ze zpravodajstv¡). No a tak jsem si to
+musel udˆlat i na Eureku. Mˆl jsem udˆlan˜ i takov˜ demo, kter˜ bych ur‡itˆ
+dal i sem, ale to se mi vymazalo (a kvalitn¡ to bylo).
+N vod k tomuto programu u‘ je. D©¡v to byl jenom soubor HSOUNDS.TXT, kter˜
+obsahoval zvuky, abyste vˆdˆli, co to m  bejt. Kdy‘ jsem se v¨ak do tohoto
+souboru koukal v‡era, zjistil jsem, ‘e jsem tam dal pak i textov˜ popisky
+pou‘¡van˜ch k¢d–, no a tak jsem to p©ejmenoval na "HOCKEY.DOC". Zkuste i
+vy udˆlat si sv–j z pas. Tento program je k tomu p©¡mo ur‡en˜. Kdo si a‘ do
+t‚to chv¡le myslel, ‘e bude hr t hokej, tak je na omylu. S trochou
+p©edstavivosti bude vytv ©et sv‚ vlastn¡ z pasy jako dem¡‡ka. Ale opravdu to
+stoj¡ za to. Eureka se jako koment tor osvˆd‡ila. Nen¡ to sice jako v r diu,
+kdy V m ©¡kaj¡, ‘e hr ‡ se p©esunuje na lev‚ k©¡dlo, ale sp¡¨ jako v
+televizi, kde ©¡kaj¡ sp¡¨e jm‚na hr ‡– a je sly¨et v¡ce t‚ hokejov‚ atmosf‚ry.
+K tomuto programu byly i sestavy. Ty se v¨ak tak‚ nedochovaly. M te zde v¨ak
+soubor sestavy.txt, kde jsou jm‚na hr ‡– z mistrovstv¡ svˆta. M–‘ete si tedy
+s pomoc¡ jin‚ho za©¡zen¡ sestavy opsat a pak je postupnˆ vkl dat do tohoto
+programu.
+Pozn mka: nem te-li k Eurece extern¡ kl vesnici, bude se v m docela ¨patnˆ
+dˆlat. S n¡ je to fakt lep¨¡.
+
+ITEXT - interaktivn¡ text
+Tento bal¡‡ek vznikl ned vno. Je to takov  ‘hav  novinka. Jeho £‡elem je
+d t v m mo‘nost vytv ©et texty, kter‚ budou prokl d ny jin˜mi programov˜mi
+© dky. K tomuto v m pom–‘e program TXT2PAS, kter˜ p©evede textov˜ soubor na
+p©¡kazy WRITELN do Pascalu. Knihovna Itext nab¡z¡ jednoduch‚ funkce a
+procedury pro interaktivn¡ vstupy, nap©. pr ci s menu.
+
+KKS - Konvertor K¢dov˜ch Str nek
+Tak tenhle program si vy‘ dala snad doba. Vlastnˆ to bylo tak, ‘e na MCI
+Braillnet se rozhodlo, ‘e se budou v¨echny texty p©ev dˆt do k¢dov n¡ Windows,
+proto‘e hodnˆ posti‘enek pracuje pod Windows. No a tak jsem mˆl udˆlat
+program, kterej p©evede text z Windows do Kamenick˜ch. Takovej program jsem
+sice udˆlal, ale na PC a p©ekl dal jsem ho je¨tˆ k tomu v emul toru a pak si
+u‘ivatel‚ stˆ‘ovali (samoz©ejmˆ pr vem), ‘e jim to nejde spustit, proto‘e to
+hl s¡ "nedostatek pamˆti". No a to je¨tˆ pova‘te, jak by tu chybu asi
+charakterizovali, kdybych to kompiloval norm ln¡m p©eklada‡em TP.COM? Jen‘e j 
+to kompiloval mou modifikac¡ TPA.COM, kter  je plnˆ ‡esk , a tak to ¨lo. No
+ale rozhodnˆ se nˆco muselo udˆlat, abych to od‡inil. A tak jsem p–vodn¡
+program Winkam za‡al tot lnˆ p©edˆl vat. Pak mˆ vlastnˆ napadlo, ‘e by nebylo
+od vˆci, kdybych tam implementoval v¡c k¢dov˜ch str nek, a tak u‘ by u‘ivatel‚
+Eureky mohly na v¨echny ostatn¡ Eure‡¡ konvertory zapomenout! No a tak se
+zrodilo KKSko.
+Jak asi tu¨¡te, KKS je absolutn¡ bomba, hit, p©¡mo trh k! Jeho ovl d n¡ je
+samoz©ejmˆ pomoc¡ funk‡n¡ch kl ves a silnˆ se podob  Diskov˜m funkc¡m. M–‘ete
+si tedy ozna‡ovat soubory, kter‚ chcete konvertovat a v˜bˆr m–‘ete nakonec i
+obr tit. No a podporuje ty z kladn¡ tabulky: Kamenick˜ch, Latin2, Windows a
+"bez diakritiky" (tedy o©ez n¡ h ‡k– a ‡ rek). Program bude douf m obl¡ben, je
+to tak‚ m–j nejnovˆj¨¡ produkt. No zkr tka si mysl¡m, ‘e za to rozhodnˆ stoj¡
+a do top 10 by se ur‡itˆ dostal. Budete-li cht¡t o KKSku vˆdˆt v¡c, p©e‡tˆte
+si dokumentaci.
+
+MAT - matematick˜ procesor
+Tento program jsem si jednou vytvo©il na st©edn¡ ¨kole a rovnˆ‘ si ho 
+vy‘ dala doba, tedy l‚pe ©e‡eno situace. Bylo mi ©e‡eno, ‘e nesta‡¡, kdy‘ 
+v˜stup p©i hodinˆ matematiky realizuju a‘ na jej¡m konci, ‘e by pan¡ 
+profesorka r da vˆdˆla i bˆhem n¡, co si zapisuju. Tak jsem vytvo©il tohle. 
+Vˆdˆl jsem, ‘e Eureka m  ve sv‚ tabulce znak– i nˆjak  ©eck  p¡smena, 
+matematick‚ znaky a i tisk rna je dok zala vytisknout, tak‘e jsem vytvo©il 
+progr mek, kter˜ mi umo‘¤oval v primitivn¡m textov‚m editoru vkl dat tyto 
+znaky na © dky a pomoc¡ dosti zvl ¨tn¡ch kombinac¡ kurzorov˜ch kl ves 
+dok zal jednotliv‚ ‡ sti z pisn¡ku i tisknout, tak‘e jsem t©eba napsal 
+jednu © dku, zadal p©¡kaz a © dka se ihned vytiskla.
+A‘ doned vna jsem program dosti zatracoval a v t‚to kolekci figuroval pouze 
+jako zdrojov˜ k¢d. No, nen¡ divu, kdy‘ obsahoval velik‚ mno‘stv¡ chyb. 
+Hlavnˆ tomu bylo proto, ‘e tento zp–sob z pisu matematiky jsem pou‘¡val 
+jenom chv¡li a pak se zase p©e¨lo na tisk v¨eho na konci hodiny. Ned vno 
+jsem se ale na progr mek pod¡val detailnˆji, zavedl jsem do nˆj pokro‡il‚ 
+programovac¡ techniky a r zem jsem opravil mnoho chyb a p©idal r–zn  
+vylep¨en¡. M–‘ete si tedy tento progr mek vyzkou¨et bez toho, abyste na 
+ka‘d‚m kroku nar ‘eli na nˆco nefunk‡n¡ho. Ur‡itˆ bude st t za to, kdy‘ 
+vyzkou¨¡te n povˆdu funk‡n¡ch kl ves (vˆt¨ina jich je obsazena 
+matematick˜mi znaky pro vkl d n¡ do textu), rovnˆ‘ m–‘ete zkou¨et ma‡kat 
+mezern¡k spolu s r–zn˜mi kombinacemi kurzorov˜ch kl ves (t©eba mezern¡k + 
+prav  + horn¡ ¨ipka) a tak‚ se dozv¡te v¡c o v˜znamu tˆchto ¨ipkov˜ch 
+p©¡kaz– ma‡kan˜ch norm lnˆ bez mezern¡ku. Ten se pou‘¡v  jenom jako 
+n povˆdn  kl vesa. Tak‚ si m–‘ete o zmˆn ch v tomto programu p©e‡¡st v¡c v 
+souboru historie t‚to kolekce.
+
+PASM - Peer's Assembler
+No tak tenhle program pat©¡ taky mezi ty, co m m nejrad¨i a kter˜ch si moc
+v ‘¡m. Je to opravdu dost kvalitn¡ assembler. Bohu‘el k nˆmu nen¡ n vod, tak
+sem nap¡¨u to, co byste asi mˆli vˆdˆt:
+Tento program p©ekl d  Va¨e programy v jazyku Assembler (Z80 mnemoniky) do
+spustiteln‚ho .COM tvaru. Pokud jako parametr na p©¡kazov‚ © dce zad te
+programu p©ep¡na‡ "/I", m¡sto .COM souboru se vygeneruje .INC soubor, kter˜
+se pak m–‘e pou‘¡t v Pascalu. Ne‘ budete p©ekl dat sv–j program, mˆli byste
+vˆdˆt toto:
+1. implicitn¡ relativn¡ adresa je 100H, proto‘e se p©edpokl d  tvorba .COM
+souboru.
+2. assembler podporuje jak norm ln¡, tak i nedokumentovan‚ Z80 instrukce.
+Podpora pro 64180/Z180 instrukce je zde tak‚.
+3. chcete-li m¡t v programu konstanty, jako obvykle se to dˆl  p©¡kazem
+"EQU". Zde v¨ak tento p©¡kaz m  n sleduj¡c¡ tvar: "EQU symbol,hodnota". Tuto
+formu jsem vidˆl v jednom assembleru, ale docela se mi l¡b¡. Samoz©ejmˆ ‘e
+forma "symbol EQU hodnota" je p©irozenˆj¨¡ a stejnˆ lep¨¡, ale ta p©edchoz¡
+je l¡p naprogramovateln .
+4. Znak "$" uveden˜ na m¡stˆ ‡¡sla nebo symbolu p©edstavuje aktu ln¡ hodnotu
+registru PC (Program Counter).
+5. Tento program v‘dy pracuje ve dvou pr–chodech. V tom prvn¡m si prohl¡‘¡
+k¢d a zapisuje adresy a hodnoty symbol–, v druh‚m pr–chodu sestavuje k¢d.
+6. Chcete-li se detailnˆji pod¡vat na to, co tento assembler zvl d ,
+prostudujte si soubor "PDEMO.ASM". Tento soubor m–‘ete p©elo‘it, av¨ak po
+spu¨tˆn¡ v˜sledku dojde pravdˆpodobnˆ k zakousnut¡ ‡i inicializaci Eureky. Je
+to jenom uk zka mo‘n˜ch technik.
+7. Kdy‘ chcete vymˆnit registr AF s registrem AF', v bˆ‘n‚m assembleru
+byste museli napsat striktnˆ "EX AF,AF'". PASM v m ten apostrof promine.
+Psal jsem to v dobˆ, kdy jsem je¨tˆ nevˆdˆl, ‘e tam ten apostrof m  b˜t. Kdy‘
+ho tam nap¡¨ete, PAsm se kousne.
+8. Objevil jsem jednu chybu: symboly, kter‚ mˆly na konci p¡smeno 'H' a
+sest valy z p¡smen a ‡¡sel byly br ny v‘dy jako hexadecim ln¡ ‡¡slo, i kdy‘
+prvn¡ znak byl p¡smeno. To neumo‘¤ovalo pracovat se symboly "CH", "EH" a
+tak podobnˆ. Teƒ u‘ mus¡te napsat nulu p©ed prvn¡ p¡smeno, aby se to bralo
+jako hexadecim ln¡ ‡¡slo, tak‘e t©eba "0BH".
+9. Ned vno jsem pro PAsm (a hlavnˆ pro v s) sestavil lep¨¡ demo - TB. Je to
+malink˜ prohl¡‘e‡ pamˆti, disku, soubor– a port–. Zdroj k je samoz©ejmˆ
+p©ilo‘en a je bohatˆ komentov n.
+10. Pokud se p©i zad n¡ parametru "/?" v n povˆdˆ do‡tete nˆco o optimalizaci,
+tak to nen¡ tak docela pravda. Jo, chtˆl jsem do assembleru za‡lenit k¢d pro
+optimalizaci v˜sledn‚ho k¢du, ale nˆjak mi to ne¨lo po© dnˆ udˆlat, a tak
+PAsm pouze ©¡k  p©i p©ekladu ‡¡sla © dk–, kter‚ se mohou zoptimalizovat.
+Optimalizac¡ se mysl¡ t©eba to, ‘e instrukci JP m–‘ete nahradit JR.
+11. A teƒ nˆco, co by mˆl zvl dat snad ka‘d˜ assembler: kromˆ EQU podporuje
+PASM n sleduj¡c¡ nejnutnˆj¨¡ pseudoinstrukce:
+DB (Define Byte) - definice bajt– nebo ©etˆzce: DB 'J  jsem PASM',13,10
+DW (Define Word) - to sam‚, ale ka‘d  hodnota se reprezentuje jako slovo.
+Pozor, i ©etˆzce lze takhle vkl dat!
+DS (Define Storage) - definuje (rezervuje) pamˆŸ. Tato oblast bude zahrnuta
+do v˜sledn‚ho souboru. Norm lnˆ, podporuje-li nˆjak˜ assembler tuto
+pseudoinstrukci, jako jedin˜ parametr se zad v  po‡et bajt–, kter‚ se maj¡
+rezervovat. Fakticky se p©itom p©idaj¡ bajty o hodnotˆ 00H do v˜sledn‚ho
+souboru a p©¡slu¨nˆ se zv˜¨¡ i PC, jako kdyby se zapsaly nov‚ instrukce. PASM
+nab¡z¡ je¨tˆ druh˜, nepovinn˜ parametr, kter˜ mus¡ b˜t v rozsahu 0 a‘ 255 a
+p©edstavuje k¢d znaku, kter˜m se definovan˜ £sek vypln¡. M–‘ete to pou‘¡t
+t©eba k p©eddefinov n¡ po‡ te‡n¡ho obsahu bufferu, pokud je mal˜. Pro vˆt¨¡
+buffery se samoz©ejmˆ vyplat¡ specifikovat buffer jinak, t©eba jako ukazatel na
+‡ st pamˆti za programem. Jak byste asi zjistili, parametry se oddˆluj¡
+‡ rkou, ostatnˆ jako ve v¨ech instrukc¡ch.
+EQU - definov n¡ konstant, viz v˜¨e
+ORG (Origin) - definuje novou hodnotu PC. Norm lnˆ je PC=100H, proto‘e se
+p©edpokl d  stavba programu typu .COM.
+12. Co asi p©i psan¡ program– ocen¡te - PASM podporuje v˜razy s konstantami.
+Nap©¡klad pokud si definujete konstantu "ADDR" jako "EQU ADDR,5000", pak
+instrukce "LD HL,ADDR+100H" ulo‘¡ do HL "5000+256" = 5256. Kdy‘ u‘ jsme u
+‡¡sel, norm lnˆ zapsan  ‡¡sla PASM interpretuje jako des¡tkov . ›estn ctkov‚
+‡¡slo m–‘ete zapsat buƒ jako ©etˆzec ‡¡slic p©ed©azen˜ znakem '$' (tedy nap©.
+$F0), nebo jako ©etˆzec zakon‡en˜ p¡smenem 'H' (tedy nap©. 0FFFFH). Jak je
+vidˆt, ¨estn ctkov  ‡¡sla, p©ed nimi‘ je dolar, mohou za‡¡nat i p¡smennou
+‡¡slic¡ bez £vodn¡ch nul. Tato nejnovˆj¨¡ verze PASMu umo‘¤uje zad vat i
+bin rn¡ ‡¡sla zakon‡en  p¡smenem B (nap©¡klad 00111010B).
+Pozor: PASM vyhodnocuje v˜razy striktnˆ zleva doprava. Z vorky nejsou
+povoleny. T¡mto se mo‘n  li¨¡ od assembler– vy¨¨¡ kvality.
+No a kone‡nˆ, PASM podporuje tyto oper tory:
+'+' - plus
+'-' - minus
+'*' - kr t
+'/' - dˆleno
+'%' - zbytek po dˆlen¡ (M % N = zbytek po M/N)
+'<' - posuv o n bit– doleva (m<n = posuv M o N bit– doleva = m*2^n)
+'>' = posuv o N bit– doprava
+'!' - NOT (negace n sleduj¡c¡ho operandu) - p©evr t¡ se hodnota ka‘d‚ho bitu
+operandu
+13. PASM umo‘¤uje pou‘¡vat symboly o maxim ln¡ d‚lce 20 znak–, p©i‡em‘
+v¨echny znaky jsou platn‚. Na velikost p¡smen symbol– (alespo¤ mysl¡m), se
+nebere ohled. Symbol mus¡ za‡¡nat p¡smenem a m–‘e obsahovat p¡smena A-Z,
+‡¡slice 0-9 a speci ln¡ znaky '_' a '?'.
+14. Pokud jste nˆkdy pou‘¡vali jin‚ assemblery ne‘ PASM, asi jste si v¨imli,
+‘e mnoh‚ z nich po v s chtˆly, abyste udr‘ovali jakousi strukturu k¢du. Tedy:
+n vˆ¨t¡ za‡¡naj¡ od za‡ tku © dku, instrukce mus¡ b˜t odsazeny minim lnˆ
+jednou mezerou atd. PASM toto nem . N vˆ¨t¡ v¨ak proto mus¡ kon‡it dvojte‡kou
+(co‘ je v¨ak bˆ‘n‚) a instrukce mohou b˜t kdekoliv, dokonce mohou p©¡mo
+n sledovat n vˆ¨t¡ na tom sam‚m © dku. Koment ©e se uvozuj¡ st©edn¡kem a
+rovnˆ‘ mohou za‡¡nat kdekoli na © dku, tedy i za n vˆ¨t¡m nebo instrukc¡.
+Koment © plat¡ pro jednu © dku.
+15. Jako operand m–‘ete pou‘¡t i znakovou konstantu ohrani‡enou apostrofy na
+m¡stˆ, kde m  b˜t hodnota typu byte. Nap©¡klad pro naplnˆn¡ registru A
+p¡smenem 'x' (ASCII hodnota 120), zadejte: LD A,'x'.
+16. P©eklad se d  kdykoli p©eru¨it stiskem libovoln‚ kl vesy. PASM se potom
+zept , chcete-li skute‡nˆ p©eru¨it p©eklad. Odpov¡te-li p¡smenem 'Y­, program
+se ukon‡¡.
+17. A teƒ jedna mo‘n  negativn¡ zpr va: to, o ‡em zde nen¡ zm¡nka, PASM
+nezvl d . Nap©¡klad jsem neimplementoval ‘ dn‚ IF..ENDIF, MACRO..ENDM a tak
+podobnˆ, tak‘e PASM **NEN‹** makroassembler!.
+Pozn mka: no je fakt, ‘e jsem vidˆl i men¨¡ assemblery, kter‚ toho taky
+zvl dali dost, ale tak mus¡te taky br t ohled na to, ‘e tohle je psan˜ v
+Turbo Pascalu, ze kter˜ho na Eurece v‘dycky lezou stra¨nˆ velk˜ programy.
+Mo‘n  jsem taky zvolil blb˜ techniky, jak p©ekl dat, ale to je teƒ u‘
+jedno. Ale to, ‘e je to v Pascalu je dost zn t na rychlosti p©ekladu. Pasm,
+stejnˆ jako kompil tor do Pascalu, vyd  po ka‘d‚ p©elo‘en‚ © dce takov‚
+prasknut¡. Kdy‘ ale srovn te frekvenci toho prdˆn¡ u Pasm a u TP, tak TP je
+jednozna‡nˆ lep¨¡, a to mus¡ je¨tˆ k tomu zvl dat i ty nejslo‘itˆj¨¡
+programov‚ © dky. Assembler je tak jednoduchej, ‘e by mˆl bejt p©elo‘enej
+za chvili‡ku, ale tak to prostˆ nevy¨lo. No taky TP je psanej v assembleru,
+aspo¤ myslim
+
+PS - Peer–v spreadsheet
+Ano, je tomu u‘ tak. Ov¨em ne‡ekejte ‘ dn‚ z zraky. Jde vlastnˆ o to, ‘e
+jednou byla v po‡¡ta‡ov‚ konferenci Fanda zm¡nka o tom, ‘e se jeden eurek ©
+chce pokusit napsat takov˜to tabulkov˜ kalkul tor v Basicu. Hned mi bylo
+jasn‚, ‘e to je p©inejmen¨¡m ztr ta ‡asu o nˆco takov‚ho se v Basicu
+pokou¨et. A tak mˆ napadla jedna vˆc.
+P©i m˜ch toulk ch archivem CP/M program– na internetu jsem narazil na Turbo
+Pascal pro CP/M verze 3.0, ve kter‚m byl jako p©¡klad tabulkov˜ kalkul tor.
+A tak jsem ho vzal a za‡al jsem ho na Eurece p©edˆl vat k obrazu sv‚mu.
+Dnes ji‘ nikdo nem–‘e tvrdit, ‘e jsem program jen tak "ob¨lehnul". M–j
+tabulk ‡ je na tomto programu jen zalo‘en a on vlastnˆ mˆl slou‘it k tomu,
+aby si s n¡m u‘ivatel‚ Turbo Pascalu dˆlali co chtˆj¡. No a tak se zrodil
+PS. V¡ce si ale o nˆm p©e‡tˆte v samostatn‚ dokumentaci.
+
+SPEAK - program pro mluven¡
+Je to tak. Av¨ak tohle bych mezi sv‚ nejlep¨¡ programy nedal. M  to b˜t
+anglick˜ hlas, ale je to vot©esn˜. Datov˜ soubor jsem sestavoval programem WFP
+tak, ‘e jsem z po‡¡ta‡e IBM PC natahal samply z her, kde bylo mluven¡, Pak
+jsem z tˆch sampl– vysek val hl sky. V¨echny jsem je narval do jedin‚ho
+souboru "SPEAK.DAT" a abych vˆdˆl, kde je pak hledat a jak jsou ty £ryvky
+dlouh˜, udˆlal jsem index "SPEAK.TAB". Tyto dva soubory je¨tˆ s .COM souborem
+mus¡ b˜t na jedn‚ disketˆ spolu se souborem, kter˜ chcete vyslovit.
+V tomto adres ©i najdete tak‚ uk zkov˜ soubor "INTRO.SPK". V nˆm uvid¡te, jak
+se zapisuj¡ jednotliv‚ hl sky. Soubor "KODY.LST" uv d¡ seznam v¨ech
+pou‘iteln˜ch k¢d–. Schv lnˆ si je vyzkou¨ejte, abyste vˆdˆli, jak to zn¡. No
+a jak se ten .SPK soubor p©ehraje? No zase ho mus¡te d t jako parametr.
+
+SYSUTIL - Syst‚mov‚ Utility
+Tyto dvˆ utility u‘ mo‘n  budete odnˆkud zn t. Ale tak‚ budete vˆdˆt, ‘e
+nikdy nefungovaly. To proto, ‘e byly dˆl ny zase pro pokro‡ilou anglickou
+Eureku. Jejich v˜hoda oproti tˆmto je ta, ‘e tamty jsou o dost men¨¡, proto‘e
+byly ps ny asi v Assembleru a tyto v Pascalu. Jinak je ale v¨echno stejn‚.
+Najdete zde i dokument, kter˜ byl i u tamtˆch utilit, ale nen¡ to p©eklad,
+napsal jsem ho jenom trochu podobnˆ a udˆlal jsem to tak, abyste v¨echno
+dob©e pochopili.
+Ne‘ tedy za‡nete ‡¡st dokument, m–‘u jen prozradid, ‘e tyto utility umo‘¤uj¡
+ukl d n¡ a nahr v n¡ Va¨ich dat a syst‚mov‚ pamˆti.
+
+TIMETEMP - mˆ©¡c¡ funkce
+Tento program kdysi napsal pro Basic Eureky advanced Keith Trevenar.
+Program byl ale dost jednoduch˜ a kv–li omezen¡m samotn‚ho Basicu mˆl
+ur‡it‚ nedostatky.
+N pad se mi ale velmi zamlouval, a tak jsem za‡al program p©edˆl vat.
+Dlouhou dobu jsem ho udr‘el v Basicu, ale pak u‘ jsem to nevydr‘el a
+p©epsal jsem ho do Pascalu. Teƒ u‘ nem  ‘ dn  omezen¡. Funguje spolehlivˆ a
+m  velikou kapacitu.
+A k ‡emu vlastnˆ program je? Automaticky zaznamen v  namˆ©enou teplotu
+spolu s ‡asem a datem zmˆny. M  spoustu funkc¡ v‡etnˆ ulo‘en¡ teplot na
+disk, jejich tisku, nastaven¡ teplotn¡ch a ‡asov˜ch alarm– a spoustu
+dal¨¡ch funkc¡. Tato verze je dvoujazy‡n  - podpora je pro angli‡tinu a
+‡e¨tinu. To mysl¡m bohatˆ sta‡¡. Pokud by si nˆkdo myslel, ‘e je nutn‚
+p©idat t©eba sloven¨tinu, tak by musel asi vytvo©it vˆt¨¡ skupinu lid¡,
+kte©¡ by to chtˆli. Mysl¡m, ‘e ‡e¨tinˆ je ale dob©e rozumˆt. Angli‡tina je
+tam proto, proto‘e kdy‘ to udˆlal Keith, tak to bylo anglicky, no a co
+kdyby to nˆkdo n hodou p©enesl na anglickou Eureku nebo by se mu v¡c l¡bila
+angli‡tina.
+Pozn mka: program u‘ se rozr–st  a ‡¡m je vˆt¨¡, t¡m je m‚nˆ z znam–. Proto
+jsem udˆlal to, ‘e kdy‘ se teploty ukl daj¡ na disk, tak se ulo‘¡ v takov‚m
+speci ln¡m form tu a k p©ekladu tohoto form tu slou‘¡ p©ilo‘en˜ program TCONV.
+Doporu‡uji v m p©e‡¡st si historii, TIMETEMP.HIS. Tam najdete i o tomto v¡ce
+informac¡.
+
+WFUTIL - Wave File Utilities
+No tak tento adres © neobsahuje nic co byste v–bec neznali. Je to program WFP
+a v¨e, co k nˆmu pat©¡.
+
+ASC2BAS - ASCII to Basic
+Tento program dˆl  p©esnˆ to co jeho n zev ©¡k : p©ekl d  textovou formu
+basicov‚ho programu do formy srozumiteln‚ standardn¡m Basicem Eureky. Tento
+program se m–‘e hodit, je-li pro V s v˜hodnˆj¨¡ ps t programy nejprve v
+textov‚m procesoru. M  to tu v˜hodu, ‘e se l¡p upravuj¡. Pokud byste chtˆli
+zpˆtn˜ p©eklad, pou‘ijte program d le zmi¤ovan˜.
+pozn mka k form tu textov˜ch soubor–: programu nevad¡ mezery na za‡ tku nebo
+konci © dku, dokonce ani ©¡d¡c¡ znaky pro tu‡n˜ tisk, kurz¡vu, podtr‘en¡,
+tabul tor nebo mˆkk˜ konec © dku. Mˆkk˜ konec © dku v¨ak nen¡ pova‘ov n za
+konec © dku a ignoruje se. V textov‚m procesoru se toti‘ lehce stane, ‘e se
+© dek rozdˆl¡ na dva. Jako konec se tedy bere pouze tvrd˜ konec © dku a to
+v libovoln‚ kombinaci znak– ASCII hodnoty 13 a 10. Programu rovnˆ‘ nevad¡
+pr zdn‚ © dky.
+
+BORDEL - disketov˜ bordel
+Tento program mˆl ten £‡el, ‘e dˆlal na disketˆ bordel. A to tak, ‘e p©emisŸoval
+r–znˆ sektory na r–zn  jin  m¡sta. Nyn¡ to dˆl  tak‚, ale nen¡ to asi tak dobr˜,
+proto‘e ty r–zn‚ finty se mi nepoda©ilo plnˆ implementovat, tak‘e t©eba kdy‘
+chce Eureka prov‚st nˆco zl‚ho, tak to ob‡as neprovede, proto‘e jsou tam nˆjak‚
+chybi‡ky. Pokud chcete ale opravdu kvalitn¡ destrukci dat, pou‘ijte m–j
+nejnovˆj¨¡ ni‡¡c¡ program Destroy Disk.
+
+CLM - Maz n¡ pamˆti
+Tak tohle nen¡ vytvo©en‚ za £‡elem £mysln‚ho ni‡en¡. Program sma‘e obsah TPA,
+co‘ je ‡ st pamˆti, do kter‚ se p©i spou¨tˆn¡ nahr v  program. Pokud z
+nˆjak‚ho d–vodu pot©ebujete, aby byla pamˆŸ pr zdn , tohle se v m bude hodit.
+
+COMMUN - dvoueurekov  komunikace
+Vidˆli jste dvˆ Eureky spojen‚ komunika‡n¡m kabelem pracovat opravdu na £rovni?
+Ano, v komunika‡n¡ch funkc¡ch mo‘n . Ale toto je tak‚ docela dobr˜ n pad. Tento
+program umo‘n¡ dvoum eurek ©–m, aby si navz jem pos¡lali text do z znamn¡k–.
+Tato komunikace p©irozenˆ vy‘aduje, aby obˆ Eureky byly © dnˆ p©ipojeny, obˆ
+mˆly nastaveny shodn‚ komunika‡n¡ parametry a je¨tˆ k tomu mus¡ na ka‘d‚ z nich
+bˆ‘et tento program. Pak m–‘e ka‘d˜ z v s ps t text a ten druh˜ ho dostane do
+z znamn¡ku. Ps t m–‘ete sou‡asnˆ!
+
+CONVERT - nˆkolik konverz¡
+No tak tohle se mi moc nepovedlo. Je to vlastnˆ zpl canina nˆkolika mal˜ch
+progr mk– do jednoho. Jste-li ale k mo¨i s programem CCP.COM, bude pou‘¡v n¡
+tohoto programu pro v s hra‡ka. Ov¨em ‘e mus¡te umˆt taky tak trochu anglicky,
+proto‘e v angli‡tinˆ je n povˆda, mo‘n  i hl ¨ky. No zkr tka, a‘ program
+spust¡te, poslouchejte, jakou m  syntaxi a jak‚ typy konverz¡ podporuje.
+
+CSPR.COM - tisk h ‡k– a ‡ rek
+Program jsem jednou kdesi na¨el jako zdrojov˜ text v Pascalu. Program mˆl
+dost parametr– na p©¡kazovou © dku, ale nikde nebyla n povˆda. Teƒ j¡
+program m . A v ‡em m–‘e poslou‘it? M te-li tisk rnu, na n¡‘ z jist˜ch
+d–vod– nevytisknete ‡esk˜ text v k¢dov n¡ brat©¡ Kamenick˜ch (to pou‘¡v 
+sama Eureka), tento program v m m–‘e b˜t u‘ite‡n˜, proto‘e p¡smena tiskne
+norm lnˆ bez h ‡k– a diakritick  znam‚nka tiskne pak zvl ¨Ÿ nad nˆ. K tomu
+se vyu‘¡v  grafick‚ho re‘imu tisk rny.
+Pozn mka: program spolupracuje s tisk rnami Epson.
+
+DDISK - Destroy Disk
+Tak a je to, dlouho o‡ek van˜ hit. M te-li alespo¤ trochu smyslu pro z bavu, tak
+si p©ipravte jednu disketu, kterou moment lnˆ nepou‘¡v te, nejl‚pe pr zdnou.
+Je-li to mo‘n‚, naform tujte j¡, pros¡m, a p©ipravte na n¡ minim lnˆ jeden
+soubor, abyste mohli pak pozorovat zmˆny.
+Tento program provede nˆkolik operac¡, nˆco p©es dvacet, mo‘n  i t©icet. Po
+ka‘d˜ch pˆti operac¡ch ohl s¡, kolik u‘ jich provedl celkem. V programu je
+pou‘it speci ln¡ algoritmus, kter˜ by mˆl v‚st ke zni‡en¡ diskety. J  v–bec
+nerozum¡m p©¡stupu na disketu na n¡zk‚ £rovni pomoc¡ port–, proto‘e nem m zdroj
+informac¡. Ale vˆ©te mi, ‘e dosavadn¡ zku¨enosti sta‡¡ bohatˆ. Nev¡m sice, co
+ty pou‘¡van‚ slu‘by dˆlaj¡, ale v¡m jistˆ, ‘e alespo¤ nˆkdy tu disketu zni‡¡.
+Dosavadn¡ v˜sledky ukazuj¡, ‘e destrukce se ve vˆt¨inˆ p©¡pad– povede. Pokud
+v¨ak ne, udˆlejte, co v m program ©¡k  na konci. Pokud se rozhodnete kontaktovat
+mne, pokus¡m se algoritmus je¨tˆ vylep¨it. Ale mysl¡m, ‘e jeho nynˆj¨¡ s¡la
+je natolik velk , ‘e v m bude bohatˆ sta‡it. Pokud chcete za‘¡t je¨tˆ nˆco s
+disketou, spusŸte si program EUREKA a v nˆm diskov˜ editor. Ten obsahuje i
+takov˜ dost promakan˜ rychlostn¡ test ve funkci Rozdˆlen¡ disku.
+Pozn mka: Tento program neubl¡‘¡ disketˆ, ale dat–m. Mˆla by j¡t naform tovat
+norm lnˆ.
+
+DELETE - erase disk contents
+Tento program jsem napsal kdy‘ jsem se za‡al trochu zaj¡mat o strojov˜ k¢d.
+Samoz©ejmˆ by ¨el nˆjak optimalizovat, ale tenkr t jsem byl r d, ‘e jsem ho
+v–bec napsal. Tento program m  jednu jedinou funkci - sma‘e obsah disku, o kter˜
+v s po‘ d . Nen¡ to t©eba tak, ‘e by p©emazal adres ©, to by bylo mo‘n‚ dnes a
+bylo by to tak‚ nejjistˆj¨¡ a byla by jistota, ‘e se sma‘e £plnˆ v¨echno a
+nep–jde to obnovit. Ale tenhle program pou‘¡v  norm ln¡ BDOS funkci, kter˜ se d 
+zadat jm‚no souboru pln‚ otazn¡k–, tak‘e to, ‘e se sma‘e disketa, ta funkce
+obstar  u‘ sama, sta‡¡ jedin‚ vol n¡. Ale tak to v¡te, na tu dobu to ¨lo.
+Pozn mka: ned vno mˆ napadlo, ‘e bych mohl k tomuto programu vytvo©it zdroj k.
+On toti‘ nikdy neexistoval, psal jsem to p©¡mo ve strojov‚m k¢du a ne
+v Assembleru. Nyn¡ m m na PC dobr‚ disassemblery, kter‚ um¡ ze strojov‚ho k¢du
+i pro procesor Z80 udˆlat ‡iteln˜ zdroj k. Tak si ho tedy u‘ijte a p©ekl dejte
+pomoc¡ Pasmu.
+
+DFMT - DOS disk formatter
+Tento program pat©¡ do sady tenkr t je¨tˆ nefunk‡n¡ch program– firmy Califferon
+technology. Tedy jim to fungovalo, proto‘e to dˆlali na svoj¡ Advanced English
+eureku. No a v¨echny tyto programy (Dosread, Diskedit a pr vˆ DFMT) jsem
+p©edˆlal. Ten DFMT mˆl je¨tˆ takovou zvl ¨tnost. Nev¡m, jestli se jednalo o trik
+nebo zda byla tato verze jen rozpracovan , ale zkr tka je jist‚, ‘e ty funkce,
+kter‚ u‘ po‡¡taly s trochu vˆt¨¡ znalost¡ diskov‚ho form tu MS-DOSu, byly
+skryt‚. J  jsem tedy udˆlal to, ‘e jsem k programu p©idal k¢d, kter˜ vytvo©¡
+pod jednou nepou‘itou funk‡n¡ kl vesou podmenu, ve kter‚m se daj¡ ty funkce
+zvolit. Vyzkou¨el jsem je a zd  se, ‘e fungujou. No a kdo nepochopil £‡el
+programu, tak nap¡¨u, ‘e program form tuje va¨¡ DD (double density) disketu na
+form t pou‘iteln˜ v opera‡n¡m syst‚mu MS-DOS na IBM PC a kompatibiln¡m po‡¡ta‡i.
+
+ED.COM - z kladn¡ editor
+Nejedn  se o editor textov˜, ale diskov˜. Je to nˆco jako Diskedit, ale
+samoz©ejmˆ trochu slab¨¡. Ale zase je fakt, ‘e na to, co jsem dˆlal, mi to
+bohatˆ sta‡ilo. To se mi jednou stalo, ‘e jsem na jednom PC spustil program
+EDISK, abych si naform toval jednu disketu. No a dvˆ diskety mˆly dost podobn˜
+vzhled, tedy vlastnˆ jsem je asi od sebe nepoznal, no a zamˆnil jsem je. Tak‘e
+jsem za‡al form tovat pozn mky do ¨koly. Uvˆdomil jsem si to asi po
+naform tov n¡ osmi stop, co‘ je je¨tˆ relativnˆ brzy a se stra¨n˜m v˜razem ve
+tv ©i a dˆsn˜m ©evem jsem disketu div nevytrhl z mechaniky za chodu. Program
+sice ©val, ale j  mˆl alespo¤ nˆco zachr nˆn˜ho. No a tak jsem si udˆlal tenhle
+edit–rek, abych mohl chodit po disketˆ, hledat soubory, ke kter˜m nebyly u‘
+nikde z znamy v adres ©i, hledat, v jak˜ch stop ch pokra‡uj¡ a vytv ©et si novou
+adres ©ovou strukturu. No byl to dˆs, ale kdy‘ se mi to stalo podruh‚, byl jsem
+u‘ v tom zbˆhlej¨¡ a tak jsem to dok zal.
+Pozn mka: ned vno jsem byl docela p©ekvapen, kdy‘ mi jeden u‘ivatel Eureky
+©ikal, ‘e se mu s m˜m edit–rkem pracuje l¡p ne‘ s Diskeditem. Kdy‘ jsem mu
+©ikal, ‘e ED je p©eci jenom slab¨¡, pouk zal na fakt, ‘e Diskedit, jak je
+vytv ©en pro obec anglicky mluv¡c¡ch lid¡, neumo‘¤uje kloudnˆ zapisovat
+do sektoru ‡esk  p¡smena. No, to je fakt a m m z tohoto n zoru p©irozenˆ radost.
+
+GETFCON - Get File Contents
+To byl jak˜si p©edch–dce programu FUTIL. Tedy p©edch–dce, vlastnˆ byl navr‘en
+jen k tomu, aby se pokusil vykop¡rovat data z vymazan˜ch soubor–. Abych ©ekl
+pravdu, nev¡m, jestli funguje. V¡m ale, ‘e dost soubor– nezachr n¡. M–‘ete si ho
+tak maxim lnˆ vyzkou¨et a divit se, jak m lo jsem v t‚ dobˆ vˆdˆl o
+n¡zko£rov¤ov‚m p©¡stupu na disk pod BIOSem.
+Pozn mka: minul˜ v¡kend jsem ho zkou¨el a zjistil jsem, ‘e mu to trv  ponˆkud
+dlouho. Soubor velikosti 16 KB udˆlal asi za dvˆ minuty. Byl to .COM soubor,
+tak‘e jsem i vyzkou¨el, jestli ty dvˆ minuty aspo¤ za nˆco st ly. No vˆ©te ‘e
+ne, proto‘e kdy‘ jsem program spustil, fungoval jen zd nlivˆ. Kdy‘ jsem
+spustil origin l, bylo v¨e OK.
+
+ICO97 - Icon images printer
+Tento program p–vodnˆ bˆhal a st le je¨tˆ bˆh  na po‡¡ta‡¡ch ©ady PC, ale j 
+jsem ho p©edˆlal k obrazu sv‚mu. A hlavnˆ, on zobrazoval ikony v grafick‚m
+re‘imu a m–j program je tiskne. Ikony jsou vlastnˆ takov‚ malink‚ grafick‚
+obr zky pou‘¡van‚ v grafick˜ch prost©ed¡ch jako jsou Windows, OS/2 atd. Tyto
+ikony vlastnˆ maj¡ za £‡el uk zat, jak  akce se provede, kdy‘ se na nˆ klepne
+my¨¡. No a tento program dok ‘e tyto malink‚ obr zky tisknout na tisk rnˆ Epson,
+kter  se s Eurekou norm lnˆ dod v . Ikony se tisknou do mal˜ch r me‡k–. Aby se
+vyu‘ila plocha pap¡ru, tisknou se v¨echny obr zky do jednoho © dku, kdy‘ se
+© dek zapln¡ tak zas do dal¨¡ho © dku atd. Ikony si nejd©¡v vyberete z adres ©e
+disku v menu programu a a‘ si vyberete v¨echny ikony a d te povel k tisku, za‡ne
+jejich hromadn˜ tisk.
+Pozn mka: Ikon je v¡c druh–, nap©¡klad ikony ve Windows maj¡ trochu jinou
+strukturu ne‘ ikony v OS/2. Tento program dok ‘e rozeznat jen ikony pro Windows,
+kter‚ maj¡ (vˆt¨inou) velikost 766 bajt–.
+
+K602 - konverze 602
+Kdy‘ jsem je¨tˆ studoval na Obchodn¡ akademii, spolu‘ ci mi d vali soubory
+ulo‘en‚ v textov‚m editoru T602. J  jsem je sice na Eurece mohl ‡¡st tak jak
+byly, ale s obt¡‘emi. Proto jsem jednoho dne vyzkoumal nˆkolik odli¨nost¡ od
+form tu Eureky a udˆlal jsem tento konverzn¡ program, kter˜ tedy ne ur‡itˆ
+dokonale, ale alespo¤ p©ijatelnˆ zkonvertuje text z form tu T602 do form tu
+textov‚ho editoru Eureky. Dobr˜, ne?
+
+KLAVIR - Zn te lep¨¡ klav¡r?
+U‘ mnoho program tor– se pokusilo udˆlat z Eureky dˆtsk˜ klav¡rek. V¨ichni si
+ale neuvˆdomovali, ‘e dˆlat dˆtsk˜ klav¡rek z braillsk‚ kl vesnice je dost
+omezuj¡c¡. M te k dispozici jen sedm klapek a pokud sn¡m te p©ijat‚ znaky z
+kl vesnice na norm ln¡ znakov‚ £rovni, nepoda©¡ se v m ani p©es ve¨kerou snahu
+dos hnout t©eba toho, aby hr ly t¢ny v¨ech kl vesov˜ch kombinac¡ najednou. No
+t©eba pova‘te, co se stane, kdy‘ v tom va¨em klav¡rku stisknete mezeru a bod 1.
+No dostanete se jenom do Re‘imu Eureky.
+Ne©¡k m, ‘e jsem si nˆjak˜ ten "braillsk˜" klav¡rek nezkusil udˆlat, dokonce asi
+dva nebo t©i, ale na posledn¡ chv¡li v m‚m program torsk‚m nad¨en¡ jsem p©i¨el
+na to, ‘e mnohem lep¨¡ je sn¡mat extern¡ kl vesnici. Ta m  p©ece ©ady 4 a v
+ka‘d‚ ©adˆ jednu volnou klapku pro samostatn˜ t¢n a takov˜ch klapek je v t‚ ©adˆ
+nejm‚nˆ 12. No a kdy‘ je¨tˆ k tomu p©ijdete jako j  na to, jak to udˆlat, aby
+hr ly dva t¢ny najednou, kdy‘ stisknete dvˆ nebo v¡ce klapek najednou, m te
+vyhr no. Tedy ov¨em ale jen nap–l, proto‘e v¨echny t¢ny budou m¡t stejnou d‚lku,
+aŸ klapky dr‘¡te jak dlouho chcete. To je v¨ak obecn˜ probl‚m Eureky, ten se
+ned  jen tak vy©e¨it.
+Schv lnˆ si tedy tento klav¡r zkuste. Zkuste si tak‚ na v¨ech osm funk‡n¡ch
+kl ves nahr t nˆkolik akord–. To provedete tak, ‘e stisknete s p©¡slu¨nou
+f. kl vesou p©e©aƒova‡, tedy shift a a‘ program ©ekne, abyste zadali akord, tak
+prostˆ zahrajte jeden nebo v¡ce t¢n– sou‡asnˆ. Pokud pak stisknete tuto kl vesu
+bez shiftu, dan˜ akord se v m zahraje. Kdy‘ se program ukon‡uje (kl vesa ESC
+nebo p©¡kaz "ahoj"), na disk se ulo‘¡ soubor KLAVIR.SAV. Zde jsou ulo‘eny
+v¨echny akordy p©i©azen‚ ke kl ves m. Tento soubor si pak p©ejmenujte na cokoliv
+jin‚ho, co danou mno‘inu akord– vystihuje, nap©¡klad Disco. P©¡pona SAV by v¨ak
+mˆla z–stat. No a pokud nev¡te, jak soubor nahr t zpˆt, p©e‡tˆte si pozn mky na
+za‡ tku tohoto dokumentu.
+Pozn mka: pokud program p©i sv‚m spu¨tˆn¡ najde nep©ejmenovan˜ soubor
+KLAVIR.SAV a pokud jste nezadali ‘ dn‚ parametry, nahraje ho automaticky.
+A je¨tˆ jedna pozn mka: d©¡vˆj¨¡ verze klav¡ru mˆly tu nep©¡jemnou
+vlastnost, ‘e kdy‘ jste ma‡kali klapky, v‘dy se spolu s t¢ny oz˜valy zvuky
+ma‡kan˜ch kl ves, tedy jako kdy‘ norm lnˆ p¡¨ete. V nejnovˆj¨¡ verzi u‘ byl
+tento probl‚m odstranˆn, tak‘e klapky nevyd vaj¡ ‘ dnou odezvu, samoz©ejmˆ
+kromˆ t¢n–.
+
+KOMB - Komprimace Basicu
+Komprimace, jin˜m slovem zhu¨tˆn¡. Tento program dok ‘e velice dob©e a
+spolehlivˆ zkomprimovat programy v Basicu Eureky. Komprese se dˆl  tak, ‘e v
+programov˜ch © dc¡ch se vynech vaj¡ p©ebyte‡n‚ mezery mezi p©¡kazy a
+matematick˜mi znam‚nky. Samoz©ejmˆ ‘e pokud se © dka zkomprimuje, mus¡ se tak‚
+p©epo‡¡tat jej¡ d‚lka a jej¡ um¡stˆn¡, relativn¡ pozice, no zkr tka offset. Tak‚
+se nakonec zap¡¨e jin  velikost souboru. O toto v¨e se v¨ak nemus¡te starat.
+Program se v m spust¡ jako v‘dy, jen bude o nˆco men¨¡. Pokud maj¡ nˆkte©¡
+program to©i r di p©ehlednˆj¨¡ © dky, budou do sv˜ch program– jistˆ d vat v¡ce
+mezer. To je v¨ak nˆkdy na obt¡‘, zvl ¨tˆ tehdy, jste-li u‘ivatelem programu a
+nehodl te v nˆm nic mˆnit. No zkr tka doporu‡uji vyzkou¨et.
+
+KONV - Konverze program–
+Tento program p©ev d¡ basicov‚ programy standardn¡, ale i anglick‚
+pokro‡il‚ Eureky do textov‚ podoby. Chod¡ docela dob©e, m  i mo‘nost
+p©ekladu pro M-BASIC. Jedin‚, co ur‡itˆ neocen¡te, je imbeciln¡ syntaxe. P©i
+pouh‚m spu¨tˆn¡ programu se vyp¡¨e cosi jako n povˆda, ale nˆkomu to sta‡it
+nemus¡. J  ale nebudu tady tu syntaxi rozeb¡rat. Jenom v m ©eknu, ‘e mus¡te
+program spou¨tˆt z p©¡kazov‚ © dky programu CCP.COM. Po‡et parametr– je
+voliteln˜, ale t©i minim lnˆ. Prvn¡ z nich je jm‚no souboru, druh˜ je 'M'
+pokud chcete p©eklad pro M-BASIC nebo 'N', dal¨¡ je 'I' pro vypnut¡
+kontroly syntaktick˜ch chyb nebo 'N' no a o tˆch dal¨¡ch si p©e‡tˆte. Ka‘d˜
+z parametr– mus¡ b˜t na sv‚m m¡stˆ, tak‘e t©eba nejde, abyste vynechali
+‡tvrt˜ parametr a napsali a‘ ten p t˜ za ten t©et¡. No prostˆ je to s¡la.
+Ale zase na druhou stranu, p©eklad je slu¨nej.
+
+MBASIC - Microsoft Basic
+Tento interpret Basicu je dost slu¨nej. M  o moc v¡c p©¡kaz– ne‘ Basic
+standardn¡, i kdy‘ je fakt, ‘e nˆkter‚ postr d . Kdysi jsem o tom napsal
+nˆkolik "knih", ale ‘ dn  se mi nedochovala.
+
+MEM - PamˆŸov˜ editor
+Jo, u‘ je tu! Dost dlouho jsem ho nemohl z¡skat, z ‡eho‘ jsem byl dost
+ne¨Ÿastnej. Ale p. Milan Antal mi velice pomohl, kdy‘ mi ho zaslal, za co‘
+mu velice dˆkuji. No a teƒ co ©¡ct o tomhle editoru? No je toho dost:
+Program se ovl d  funk‡n¡mi kl vesami, funguje v nˆm n povˆda s mezern¡kem
+a funguj¡ i dal¨¡ kurzorov‚ kombinace. Proto‘e si prohl¡‘¡te a editujete
+pamˆŸ, maj¡ samoz©ejmˆ jin˜ v˜znam ne‘ t©eba v textov‚m procesoru, tak‘e
+t©eba ¨ipka doprava jede o adresu v pamˆti d l. Jedna dost zaj¡mav 
+kurzorov  kombinace, mezern¡k + doln¡ ¨ipka, by se v m mohla ob‡as hodit.
+Vyslov¡ toti‘ ASCII k¢d znaku, na kter‚m stoj¡te.
+Ned vno jsem si s MEMem hr l zase trochu v¡c, tak‘e jsem zjistil i dal¨¡
+kurzorov‚ kombinace:
+kurzor dol– a nahoru sk ‡e po 256-bajtov˜ch str nk ch p©¡slu¨n˜m smˆrem.
+No a kone‡nˆ p©e©aƒova‡ s ¨ipkou doleva nebo doprava vyhled  a kurzor
+um¡st¡ na nejbli‘¨¡ znak signalizuj¡c¡ konec © dku (ASCII hodnoty 13, 10
+nebo 24). Samoz©ejmˆ ‘e hled n¡ se prov d¡ p©¡slu¨n˜m smˆrem.
+No a teƒ nˆco k funk‡n¡m kl ves m a jejich v˜znam–m:
+F1 vyhled v . Zad te ASCII k¢d hledan‚ho znaku a editor ho najde. Tato
+kl vesa stisknut  s p©e©aƒova‡em funguje asi tak, jak byste ‡ekali, no
+prostˆ vyhled  tento znak znovu. Pokud nebyl ‘ dn˜ znak zad n, funguje
+stejnˆ jako F1 samotn .
+F2 ohl s¡ pozici. V z kladn¡m re‘imu jste v pamˆti RAM, ve kter‚ je ka‘d 
+pozice jako jedna relativn¡ adresa v bance vyhrazen‚ pro RAM. Ti kdo vˆd¡,
+jak je pamˆŸ organizovan , nebudou m¡t probl‚my. Tak‘e to co se ozve jako
+adresa je t©eba to, co se v Basicu zad v  funkc¡m PEEK, PEEK$ a POKE. No a
+kdy‘ se v m poda©¡ p©epnout se do pamˆti EPROM, ve kter‚ je opera‡n¡ syst‚m
+a kterou nelze softwarovˆ p©epsat, ©ekne v m editor tˆch £daj– v¡c. Abych
+nˆjak‚ vyjmenoval, tak ©ekne t©eba logickou adresu v aktu ln¡ bance,
+fyzickou adresu v r mci cel‚ pamˆti, ‡¡slo banky no a tak d le. Pro‡ se
+tˆch £daj– vyslov¡ v¡c, tak to je pochopiteln‚, proto‘e v pamˆti RAM se
+editor chov  jinak ne‘ kdy‘ jste v nˆjak‚ jin‚ bance. No zkr tka, kdy‘ jste
+v RAMce, tak nic jin‚ho ne‘ adresu v n¡ nepot©ebujete.
+F3 zapisuje zadan˜ text do pamˆti. U t‚to funkce mus¡m hlavnˆ vysvˆtlit,
+co a jak zapisovat. No tak‘e tato funkce um¡ zapisovat v¨echno, tedy ASCII
+hodnoty i textov‚ ©etˆzce. Kdy‘ chcete zapsat text, nap¡¨ete apostrof, ten
+v ¨ text a buƒ enter pro ukon‡en¡ editace nebo ‡ rku pro dal¨¡ slo‘ku
+zapisovan‚ho ©etˆzce. Mo‘n  se div¡te, pro‡ to nen¡ udˆlan‚ tak, aby se
+text ohrani‡oval apostrofy, ale na to u‘ v m teƒ neodpov¡m. Ale prostˆ kdy‘
+u‘ nem m zdroj k, tak asi nem–‘u nic s tim udˆlat, tak‘e respektujte to co
+editor p©ikazuje. Tak‘e z toho co jsem napsal vypl˜v , ‘e zapsat m–‘ete
+najednou v¡ce slo‘ek. Buƒ teda ASCII k¢dy a nebo text. Pokud budete v¨echny
+slo‘ky oddˆlovat ‡ rkou a © dnˆ dodr‘ovat pravidla psan¡, budete jistˆ s
+v˜sledkem spokojeni. Snad ale nemus¡m dod vat, ‘e za posledn¡ slo‘kou se
+‡ rka nedˆl .
+F4 nab¡z¡ tyto pamˆŸov‚ funkce:
+p¡smeno S = p©ejdi na jinou str nku. Je zvl ¨tn¡, ‘e editor v s vyzve,
+abyste napsali ‡¡slo 0 a‘ 255, ale p©itom to udˆlat nem–‘ete. Je tam tedy
+nˆjak˜ jin˜ omezen˜ rozsah a asi ne bezd–vodnˆ. Sp¡¨ bude chyba v hl ¨ce.
+Pozn mka: kdy‘ m¡sto zad n¡ str nky stisknete pouze enter, jste zp tky v
+RAMce.
+M = zmˆ¤ mapov n¡. Tak tohle je zaj¡mav˜ p©ep¡na‡ a z©ejmˆ se v m bude
+l¡bit. Kdy‘ toti‘ jste na po‡ tku pr ce v RAMce, editor nic nedˆl , jenom do
+n¡ vleze. Ta RAMka, do kter‚ se dostanete t©eba z Basicu nebo z jin‚ho .COM
+programu v‡etnˆ MEMu, m  ve sv˜ch posledn¡ch dvan cti KB namapovanej k¢d
+p©eklada‡e Basicu a jin˜ho syst‚mu. No a kv–li tomuhle standardn¡mu
+mapov n¡ vy nevid¡te ty vˆci, kter‚ po p©emapov n¡ tohodle jsou vidˆt. Taky
+jestli jste zkou¨eli nˆkdy do t˜ oblasti ps t, tak jste asi p©i¨li na to,
+‘e se nic nestalo, proto‘e jste zapisovali sice na adresy, na kter˜ch by
+mˆla bejt RAMka, ale proto‘e ta neviditeln  oblast je p©emapovan  jin˜ma
+vˆcma, tak jste vlastnˆ zkou¨eli ps t do EPROMky. No a v¡te vy v–bec, co
+tam je? No tak abych tak vyjmenoval, tak t©eba z znamn¡k, telefonn¡ seznam
+(tedy mysl¡m ta data), di ©, virtu ln¡ obrazovka, buffer pro jeden fyzickej
+sektor diskety no a takov˜. Mo‘n  se mi to povedlo vyjmenovat v¨echno,
+mo‘n  ne.
+V = v˜pl¤ bloku znakem. Tak tahle funkce p©edpokl d , ‘e jste si ozna‡ili
+blok pomoc¡ F5. Kdy‘ ho najde, d  v m mo‘nost vlo‘it ASCII k¢d znaku,
+kter˜m se oblast vypln¡. Teƒ nevim, k ‡emu to m–‘e bejt dobr˜, ale vy si u‘
+ur‡itˆ pro tuto funkci uplatnˆn¡ najdete.
+F5 je kl vesa pro blokov‚ operace. Pokud ji stisknete dvakr t, nastav¡te si
+dvˆ zna‡ky bloku. Stisknete-li ji pot©et¡, bude v m umo‘nˆno takov˜to blok
+ulo‘it.
+Pro ukl d n¡ jsou zde dvˆ volby:
+A=bin rn¡ ukl d n¡, B=ASCII. ›koda ‘e mi nez–stal zdroj ‡,
+bejval bych to obr til, proto‘e by to akor t pasovalo na po‡ te‡n¡ p¡smena.
+Ale je mo‘n˜, ‘e to najdu v tom .COM souboru a opravim to. No ale teƒ to
+podstatn˜. Bin rn¡ ukl d n¡, to je jasn˜. Ukl d  znaky jak jsou. No ale to
+ASCII ukl d n¡, to u‘ mi teda opravdu neni jasn˜. Ale je asi fakt, ‘e kdy‘
+jsem to zkou¨el, tak u v¨ech znak– byl bit 7 vyclearovanej, tedy off, tak‘e
+by to mohlo ukl dat t©eba takhle. A nebo to vynech v  ©¡d¡c¡ znaky. AŸ tak
+‡i onak, ukl d n¡ v ASCII volbˆ by mˆlo b˜t opravdu ASCII bez ‘ dn˜ho
+bin rn¡ho bordelu.
+Pozn mka: ›koda, ‘e kdy‘ u‘ jsem nezachr nil zdroj k, tak ‘e jsem aspo¤
+nezachr nil ten .COM soubor, proto‘e ta posledn¡ verze byla fakt vymakan 
+a hlavnˆ bez chyb. Tahle verze se mi potulovala na nˆkter‚m jin‚m disku,
+ale zase na druhou stranu, zaplaŸ p nb–h i za ni. Ale pr vˆ v tom ukl d n¡
+m  jednu chybu. Kdy‘ toti‘ ozna‡¡te blok, ve kter‚m je mezi zna‡kami adresa
+32768, tak to nebere v £vahu tu koncovou zna‡ku a ukl d  a‘ do b–hv¡ kam.
+Tohle v s ale v–bec nemus¡ tr pit, proto‘e jsem udˆlal progr mek, kterej
+tuhle chybu oprav¡ tak, ‘e prostˆ ukl d  pamˆŸ RAM bez chyby. Jenom se mu
+mus¡ zadat adresa po‡ tku a po‡et bajt–.
+F6 a F7 - obvykl˜ v˜znam.
+F8 - hexadecim ln¡ v˜pis. No tak tahle funkce by byla skvˆl , kdyby ale
+fungovala. Tedy ona vypad , ‘e funguje, ale kdy‘ si ozna‡¡te blok, kterej
+chcete vyjet v hexu, tak pak zjist¡te, ‘e v cel˜m souboru neni nic jin˜ho
+ne‘ prvn¡ znak bloku okop¡rovanej m¡sto tˆch ostatn¡ch. V–bec mi neni
+jasn˜, jakto ‘e se to stalo, ale prostˆ u‘ to tak je. To je docela velk 
+chyba, kterou ale u‘ bohu‘el nem–‘u napravit, leda‘e bych se ¨Ÿoural ve
+stroj ku toho MEMu. Jen‘e jak je to p©elo‘en˜ Pascalovsk˜m kompil torem,
+tak je to stra¨nej a slo‘itej k¢d. Jo kdyby to bylo v Assembleru, tak to by
+bylo ‘–‘o. No ale nezoufejte. Kdy‘ jsem se do v˜sledku d¡val, ten opakuj¡c¡
+se hex znak tam byl furt, ale jako posledn¡ slovo (4 hexa‡¡slice) na jednom
+© dku znamenalo kontroln¡ sou‡et v¨ech ¨estn cti bajt–. To je dost dobr 
+funkce a u‘ jenom kv–li tomu jsem rozhodnutej s tim nˆco udˆlat. Asi
+nap¡¨u program, kterej veme soubor a udˆl  jeho dump. Tak‘e byste pak mohli
+udˆlat to, ‘e byste si ulo‘ili norm lnˆ kl vesou F5 data a pak je dali tomu
+programu. Takov˜ podobn˜ program u‘ je, ale p©ece ho nebudu kop¡rovat. Za
+to, ‘e jsem to v MEMu takhle zkurvil, v m to musim nˆjak vynahradit.
+(ale houby houby, houbi‡ky) Tak si p©edstavte, ‘e jsem se tedy v tom MEMu
+hrabal tak dlouho, a‘ jsem to opravil. Program pro dump souboru jsem mˆl u‘
+rozpracovanej, ale smazal jsem ho. Kromˆ tohodle jsem taky opravil to, ‘e
+kdy‘ ma‡k te t©eba kurzory rychle, tak to tak rychle nejde, proto‘e se to
+jakoby zasek v . Teƒ u‘ m–‘ete posouvat kurzorem jak rychle chcete.
+Shift F2 - skok na adresu
+Tady se zad v  buƒ adresa v RAMce nebo relativn¡ adresa ve str nce EPROMky.
+Kdy‘ m¡sto adresy nap¡¨ete otazn¡k, jste v RAMce a m te nastaveno mapov n¡ na
+odkryt¡ tˆch horn¡ch oblast¡, tak si pak m–‘ete na nˆjakou z tˆch zmi¤ovan˜ch
+‡ st¡ sko‡it naps n¡m jednoho z vyjmenovan˜ch k¢d–.
+Shift F3 - vol n¡ podprogramu. Tak tohle opravdu funguje, dokonce ob‡as i v
+EPROMce. Pokud budete cht¡t, aby editor chvilku po‡kal zat¡mco vy p–jdete
+na kafe, tak si nˆkam do RAMky (to je jedno kam, ale hlavnˆ nad adresu
+21000) dejte program WAIT.COM a stisknˆte tuto kl vesu. Program bude
+spu¨tˆn.
+Jeho ‡innost je pops na n¡‘e. A nebo t©eba zkuste str nku 0 a na prvn¡m
+bajtu dejte tohle a poslouchejte.
+Shift F4 p©ekop¡ruje ozna‡en˜ blok na m¡sto kurzoru.
+Shift F5 nahraje soubor do pamˆti. Tady mysl¡m nen¡ ‘ dn  chyba s adresou
+32768. Ale pozor: editor nic nekontroluje, tak‘e kdy‘ p©ep¡¨ete adresy
+Sysram, m–‘e v m Eureka zatuhnout.
+Shift F6 zru¨¡ zna‡ky bloku.
+Shift F7 je doplnˆk k F3. Umo‘n¡ na zadanou adresu (p©¡padnˆ i o adresu
+d l) zapsat ¨estn ctibitovou hodnotu, tedy v rozsahu 0 a‘ 65535. Kdy‘ si
+stoupnete na prvn¡ bajt nˆjak‚ adresy, zvol¡te tuto funkci a nam¡sto
+vlo‘en¡ hodnoty k z pisu stisknete pouze enter, adresa na kurzoru se
+spo‡¡t  a vyslov¡.
+No a posledn¡ Shift F8 pod  stavov‚ informace.
+
+MIX - M¡ch n¡ sampl–
+Tento program V s po‘ d  o vlo‘en¡ dvou jmen soubor– se samplama, kter‚ se
+pak pokus¡ sm¡chat. Nen¡ to ¨patn˜, ale zase ne tak dobr˜. No prostˆ
+vyzkou¨ejte a uvid¡te. U‘ivatel‚ PC a jin¡ pokro‡ilej¨¡ u‘ivatel‚ tim asi
+pohrdnou, proto‘e znaj¡ lep¨¡ prost©edky.
+
+OKIPRN - Setup tisk rny
+Tento program je p–vodnˆ naps n pro IBM PC a kompatibiln¡ po‡¡ta‡e. J  jsem
+ho st hl na internetu a l¡bilo se mi, ‘e um¡ nastavovat tisk rny Epson,
+kter‚ se s Eurekami dod vaj¡. Mˆl ale docela imbeciln¡ ovl d n¡, tak‘e jsem
+ho p©epsal pro Eureku s vyu‘it¡m funk‡n¡ch kl ves. Program je sice
+anglicky, ale mnoz¡ z v s si jistˆ porad¡. Nap©¡klad program od Milana
+Antala na nastavov n¡ je ur‡itˆ lep¨¡, ale jak j  ©ik m, tohle taky
+funguje. Nav¡c to um¡ nastavovat tisk rny IBM, kter‚ se s Eurekami
+nedod vaj¡, ale ta mo‘nost tam v‘dycky je.
+
+PASSWRD - Chra¤te si sv  data
+Program napsal Ond©ej Fr nek, mˆ dob©e zn m˜ ‡lovˆk. Program mˆl slou‘it
+sp¡¨e jako uk zka, ale mˆ se l¡bil. Zdroj k jsem sice nemˆl, ale ideu jsem
+pochopil a tak jsem to napsal. Jeho jm‚no tam mo‘n  taky nˆkde je. Pokud
+budete tedy cht¡t ochr nit si va¨e data heslem, zadejte tomuto programu
+jm‚no souboru a on ho spolehlivˆ zak¢duje. Heslo si mus¡te pamatovat,
+proto‘e program ho nikam neschov v . Kdy‘ teda p©i dek¢dov n¡ zad te ¨patn‚
+heslo, program to nekontroluje, ale podle toho taky bude vypadat v˜sledn˜
+soubor. No ale funguje to dob©e. Program m  tu v˜hodu, ‘e k¢duje bajt po
+bajtu a nepot©ebuje tak ‘ dn‚ do‡asn‚ soubory k ukl d n¡ dat. Tak‘e pokud
+budete m¡t na disku v¨ech 792 KB obsazen˜ch programy a budete p©esto cht¡t
+nˆkter˜ z nich zaheslovat, p–jde to. A dal¨¡ v˜hodou programu je, ‘e
+pou‘¡v  velkou ‡ st pamˆti, tak‘e je dost rychl˜.
+
+RD - read
+No tak tohle nen¡ b–hv¡ co. Je to malej primitivn¡ progr mek, kterej vezme
+soubor a ‡te ho. €ten¡ je ale p©izp–soben‚ pro p¡sa©e. No prostˆ to funguje
+tak, ‘e mezi jednotliv˜mi slovy textu dˆl  program takovou pauzu. Konec
+© dku se ohla¨uje takov˜m hudebn¡m sign lem. Vyslovov n¡ znam‚nek se
+nastavuje na "v¨echna", abyste po© dnˆ vˆdˆli, kdy je mezera nebo jin‚
+znam‚nko. No a nakonec i ta pauza se d  mˆnit.
+No j  v¡m, ‘ dn˜ z zrak, ale jednou jsem to napsal, tak to tady mus¡ taky
+bejt. A to jsem to musel trochu vylep¨ovat. P–vodn¡ verzi bych sem ani
+nemohl d t, proto‘e ta by byla nepou‘iteln . Nezap¡nala toti‘ vyslovov n¡
+v¨ech znam‚nek, jako konec slova brala jenom mezeru, prodleva byla
+konstantn¡ a v–bec se nedala p©eru¨it. Tato nov  verze se snad d  p©eru¨it
+pomoc¡ ESC nebo pozastavit pomoc¡ jin‚ kl vesy. Ale asi to budete muset
+zkou¨et v¡ckr t, proto‘e to nen¡ spolehliv‚.
+Pozn mka: ta d©¡vˆj¨¡ verze dˆlala pauzu konstantn¡, v‘dy asi jednu vte©inu
+za slovem. Tato verze se sna‘¡ b˜t trochu chyt©ej¨¡ a dˆl  za ka‘d˜ znak
+slova 200 milisekund, tak‘e t©eba za 5 znak– jednu sekundu. Je to dost
+pomal‚, ale jak u‘ bylo ©e‡eno, d  se to na za‡ tku zmˆnit.
+
+READ - dal¨¡ ‡te‡ka
+Pro Eureku bylo naps no u‘ mnoho program–, kter‚ um¡ ‡¡st soubory s
+velikost¡ omezenou jen kapacitou disku. Ale tento program m  b˜t p©evratnou
+vˆc¡, proto‘e obsahuje mno‘stv¡ funkc¡. Podporuje r–zn‚ re‘imy vyslovov n¡
+znak–, t©eba i hexadecim ln¡ v˜pis nebo ASCII 7-bitov˜. Dok ‘e vyslovovat
+pozici v souboru nejr–znˆj¨¡mi zp–soby, t©eba v procentech, jako ‡¡slo
+© dky nebo jako Eureka, tj. sloupec, © dek, strana. Za tyto a jin‚ funkce se
+v¨ak plat¡ pomalost¡ t©eba p©i vyhled v n¡. Ale stejnˆ to je je¨tˆ
+snesiteln‚, tak‘e a‘ bude program po £pln‚m dokon‡en¡ za©azen, hned sednˆte
+k Eurece a zkou¨ejte.
+Pozn mka: program umo‘¤uje tak‚ p©episov n¡ znak– v souboru v p©episovac¡m
+re‘imu, tak‘e nejde vlo‘it nic nov‚ho. Ale m–‘ete p©episovat ‡¡mkoliv,
+dokonce i znakem s po‘adovanou ASCII hodnotou.
+
+S - slovn¡k
+Pro‡ je tento program tak mal˜? No p©ece proto‘e to nen¡ cel˜ slovn¡k, ale
+jen program k nˆmu. Jde toti‘ oslovn¡k, kter˜ je mezi Eurek ©i dost
+roz¨¡©en. Je anglicko-‡esk˜ a je na t©ech disket ch. Na t‚ prvn¡ je program
+S.COM a tohle je jeho dal¨¡ verze. Poda©ilo se mi toti‘ z¡skat zdrojov‚
+texty, kter‚ jsem v¨ak po dokon‡en¡ zmˆn ztratil. No a co to um¡ nav¡c? Po
+stisku kl vesy F4 to umo‘n¡ do zvolen‚ho souboru ps t © dky textu, t©eba
+v˜pis z pr vˆ sly¨en‚ho p©ekladu slova. No a pokud stoj¡te na slovˆ, na
+kter‚m p©¡¨tˆ chcete za‡¡t, ukon‡ete program a budete dot z ni, zda chcete
+ulo‘it posledn¡ slovo.
+Pozn mka: aby se slovo spr vnˆ ulo‘ilo, mus¡te stisknout kl vesu F2, aby
+Eureka vyslovila anglicky toto slovo.
+
+SAVEMEM - doladˆn¡ chybi‡ky
+Tento program je dost velk˜ na to, co by mˆl umˆt, mo‘n  a‘ p©¡li¨. Ale
+zase je tak mal˜, ‘e nem–‘ete p©em˜¨let o tom, ‘e byl vyroben v Pascalu. No
+jo, to je m–j jedin˜ program napsan˜ na Eurece v C, konkr‚tnˆ Small C.
+Program opravuje chybi‡ku pamˆŸov‚ho editoru MEM, kde se nespr vnˆ ulo‘¡
+blok pamˆti ozna‡en˜ p©es adresu 32768. Pokud budete tedy cht¡t blok
+ulo‘it, ukon‡ete pamˆŸov˜ editor a spusŸte program. Tomu zadejte po‡ te‡n¡
+adresu a po‡et bajt–. Program pak ulo‘¡ obsah pamˆti do v mi zvolen‚ho
+souboru.
+
+SCAN - co dok ‘e extern¡ kl vesnice
+Toto je jenom takov  blbost. Program, pomoc¡ nˆho‘ m–‘ete na extern¡
+kl vesnici ps t braillov˜m p¡smem. Jednotliv‚ body jsou p¡smen–m na
+kl vesnici p©i©azeny takto: 'S' = bod 3, 'D' = bod 2, 'F' = bod 1, 'J' =
+bod 4, 'K' = bod 5, 'L' = bod 6. Mezern¡k z–st v  jak je.
+
+SING - zpˆv
+U‘ jste sly¨eli Eureku zp¡vat? J  a‘ v dobˆ, kdy jsem dokon‡il tento
+program. N vod je p©¡mo v nˆm. M–‘ete skl dat vlastn¡ skladby. Nejd©¡v se
+zad vaj¡ noty a pak slabiky, kter‚ se maj¡ vyzp¡vat na tˆch not ch. Mysl¡m,
+‘e n vod je pochopiteln˜. Zn m toti‘ jednu u‘ivatelku, kter  moc po‡¡ta‡–m
+nerozum¡ a taky to zvl dla. Tak‘e, hodnˆ z bavy a aŸ se v m p©¡jemnˆ
+skl d .
+
+SM - Split Music
+Ned vno jsem se rozhodl, ‘e si na kazetu nahraju skladby z hudebn¡ho editoru
+Eureky. Proto‘e v¨ak m m PC a m–‘u si ten zvuk v¨elijak upravovat, chtˆl jsem,
+‘e u skladeb, kter‚ vyu‘¡vaj¡ ke hran¡ nˆjak rovnomˆrnˆ horn¡ i doln¡ osnovu,
+si ty osnovy od sebe oddˆl¡m a pak to nahraju na PC a ka‘d  osnova bude
+jeden kan l. No a to je tak‚ funkce tohoto programu. Veme soubor typu .MEL a
+rozdˆl¡ ho na dva. Ka‘d˜ pak bude obsahovat skladbu o stejn‚ d‚lce a v jednom
+bude horn¡ a v druh‚m doln¡ osnova. Taky jsem pak p©emej¨lel, ‘e nˆkdy se
+stane, ‘e skladba neza‡ne pak hr t v nˆjak‚ osnovˆ, kdy‘ se rozdˆl¡. A tak
+program um¡ vlo‘it p©ed za‡ tek t‚ osnovy jeden t¢n, abyste si mohly ty
+kan ly podle toho srovnat. No jo, zase je to takovej sp¡¨ neu‘ite‡nej program,
+ale tak co.
+
+STATUS - Jak je na tom va¨e Eureka?
+Tak tohle by byl asi dal¨¡ program, kter˜ bych za©adil mezi top 10
+nejzda©ilej¨¡ch. Um¡ zji¨Ÿovat o va¨¡ Eurece lecos, tak‚ vˆci, o kter˜ch
+ani nev¡te, ‘e se daj¡ nastavit. P©em˜¨lel jsem, ‘e by se mohla udˆlat
+obdobn  verze pro program tory, kter  by umo‘¤ovala i hodnotu zmˆnit, ale
+nakonec z toho se¨lo. Ale i tak je to dost dobr˜.
+
+TABULKY - matematick‚ tabulky
+Byla doba, kdy jsem byl okouzlen matematikou a v¨¡m, co s n¡ souvis¡.
+Matematick‚ tabulky jsem mˆl v‘dy jen v braillovˆ p¡smu ve ¨kole, ale na
+Eurece nikdy. No a tak jsem udˆlal program, kter˜ takov‚ matematick‚
+tabulky vytv ©¡ do souboru. Tˆch tabulek tam moc nen¡, asi jenom t©i, ‡ty©i
+nebo tak. Taky nev¡m, jestli je to v tom souboru spr vnˆ, tedy mysl¡m t©eba
+zarovn n¡ ve sloupe‡k ch nebo tak, ale snad jo. Mezi jin˜mi tabulkami je
+tam tak‚ ASCII tabulka, kter  ale nen¡ tak ¨patnˆ udˆlan . Znaky, kter‚
+nen¡ mo‘n‚ vytisknout norm lnˆ (tedy t©eba ©¡d¡c¡) jsou zapisov ny jako
+t©eba "^M" pro CTRl-M nebo tak.
+No tohle taky nen¡ b–hv¡ co, ale taky na to nesm¡m zapomenout.
+
+UNERA - Obnovte si soubory
+Tento program jsem kdysi dostal, ale u‘ je to moc d vno. Furt ale ©ikal ‘e
+nebˆ‘¡ pod spr vnou verz¡ CP/M. Tak jsem ho nat hl do pamˆŸov‚ho editoru a
+cracknul. Teƒ u‘ bˆ‘¡. Jedinou jeho nev˜hodou je, ‘e nekontroluje, zda
+soubor lze ‡i nelze obnovit a prostˆ ho obnov¡. Pokud zrovna obnovit ne¨el,
+tak tam budou nesmysly. Pokud ale chcete nˆjak na £rovni obnovovat soubory,
+zkuste funkce programu FUTIL, kter˜ v¨e kontroluje. Ale zase tenhle program
+byl prvn¡, je mali‡k˜ a taky byste mu mˆli d t aspo¤ jednu ¨anci, kdy‘ u‘
+jsem ho pro v s cracknul.
+
+WAIT - €eka‡
+Jedinou funkc¡ tohoto programu je to, ‘e po nat hnut¡ za‡ne cvakat a dˆl 
+to tak dlouho, dokud nˆco nestisknete. Cvakat mus¡ proto, aby se Eureka
+nevypla. €ek n¡ je tak‚ jeho jedinou funkc¡. M  ale spoustu o¨et©en¡ a hod¡
+se t©eba pro nat hnut¡ do pamˆŸov‚ho editoru a spu¨tˆn¡, aby se v m editor
+nevypl. Alespo¤ mysl¡m, ‘e program nen¡ nˆjak z visl˜ na adrese, od kter‚
+je spu¨tˆn, ale £plnˆ nejlep¨¡ je, kdy‘ ho spust¡te t©eba od adresy 21256.
+
+DOC\*.* - r–zn‚ texty
+---------------------
+UNDOC - Nezdokumentovan‚ vˆci
+Soubor popisuje nˆkolik adres v pamˆti Eureky, kter‚ nejsou nikde jinde
+pops ny. Tyto informace jsou tak aspo¤ na 99,9% pravdiv‚. Soubor vznikl
+tak, ‘e jsem se v pamˆŸov‚m editoru proch zel v k¢du ulo‘en‚m v EPROMce a
+objevil jsem tyto adresy postupnou anal˜zou k¢du. Vˆ©¡m, ‘e pokud dnes
+je¨tˆ nˆkdo m  z jem o programov n¡ na Eurece, tak mu tyto informace budou
+snad k nˆ‡emu.
+Pozn mka: kdy‘ tento soubor vznikl, tak se nejd©¡v jmenoval NEZDOK.TXT. Jednou
+se ale stala takov  divn  vˆc, ‘e v jeho prost©edku se najednou vyskytla
+dlouh  ©ada znak– ASCII hodnoty 229 (podle Eureky sigma) a tak jsem musel kus
+tohoto souboru i s tˆmito znaky vymazat, aby se to dalo ‡¡st. Pozdˆji se
+soubor roz¨¡©il t¡m, ‘e jsem za‡al b dat je¨tˆ v¡c a pak se i p©ejmenoval na
+UNDOC.TXT. I form tov n¡ souboru se trochu zmˆnilo a je to myslim dobr˜.
+Dokonce jsou tam i mysl¡m dvˆ rutiny v assembleru vykouman‚ z EPROMky. Nen¡
+vylou‡en‚, ‘e se v budoucnu sem nˆco nep©id .
+Pozn mka 2: A pr vˆ ‘e se sem p©idalo hodnˆ vˆc¡. Vlastnˆ se soubor
+UNDOC.TXT rozdˆlil do nˆkolika men¨¡ch soub–rk– a vytvo©il se pro nˆj
+samostatn˜ adres ©. U‘ nejsou k dispozici jenom nezdokumentovan‚ syst‚mov‚
+promˆnn‚, ale tak‚ rutiny a zaj¡mav‚ textov‚ ©etˆzce.
+
+DISK.DOC - Disk a jeho motor
+Informace v tomto dokumentu jsou sp¡¨e pro z bavu. Postupem ‡asu jsem
+zjistil, ‘e kdy‘ pou‘¡v m informace z tohoto souboru, nˆkdy se stejnˆ
+po‘adovan‚ho hrab n¡ diskov‚ hlavy nedos hne. Proto nebuƒte na¨tvan¡,
+budou-li informace v dokumentu v rozporu se skute‡nost¡. Pokud se
+rozhodnete nˆco vyzkou¨et, radˆji pou‘ijte pr zdnou disketu. Do dne¨ka se
+mi nepoda©ilo zjistit, co ty v¨echny p©¡kazy vlastnˆ ve skute‡nosti
+znamenaj¡. Kdybych to vˆdˆl, mo‘n  bych se divil.
+
+
+GRAPHICS\*.* - r–zn‚ obr zky
+----------------------------
+EUREKA.GRF - Obr zek Eureky
+GRAPH.GRF - Co v¨echno jde v grafick‚m editoru nakreslit
+KALKUL.GRF - Obr zek takov‚ kalkula‡ky
+
+M-BAS - programy do M-Basicu
+----------------------------
+HANGMAN - ¨ibenice
+Ano, ¨ibenice. Nebo alespo¤ tak se t‚to h©e ©¡k  u n s. Jedna takov  hra v
+‡e¨tinˆ ji‘ existuje pro standardn¡ Basic a h daj¡ se r–zn  mˆsta. Tato hra
+je v angli‡tinˆ. Je p©evedena z Basicu anglick‚ pokro‡il‚ Eureky. Byl zde
+v¨ak jeden probl‚m; chybˆl datov˜ soubor s popisem slov, kter  se maj¡
+h dat. J  jsem tedy udˆlal takovou vˆc, ‘e jsem si v programu prohl‚dl, jak
+se tam manipuluje se souborem a podle toho jsem vytvo©il datov˜ soubor
+obsahuj¡c¡ v¨echna kl¡‡ov  slova v Basicu. Pro znal‚ho program tora nen¡
+probl‚m takovou hru hr t, proto‘e tyto slova pou‘¡v  a zn , ale co ostatn¡,
+kte©¡ um¡ anglicky a p©esto nemohou hr t. Ale mohou. Jen si mus¡ udˆlat
+sv–j datov˜ soubor obsahuj¡c¡ nˆco jin‚ho, t©eba jm‚na mˆst, zem¡, zn m˜ch
+osobnost¡ nebo cokoliv jin‚ho. No a teƒ k tomu, jak takov˜ soubor vytvo©it.
+1. Hlavn¡ vˆc je, ‘e si mus¡te vypnout v z znamn¡ku nebo textov‚m procesoru
+© dkov n¡, proto‘e soubor mus¡ b˜t jedna dlouh  © dka. To se dˆl  tak, ‘e
+stisknete F3 (form tovac¡ mo‘nosti) a pak dvojit‚ v‚. A‘ se ozve
+"automatick‚ © dkov n¡ vypnuto", prvn¡ a ta hlavn¡ vˆc je hotov .
+2. Ka‘d˜ z znam v souboru vypad  takto:
+- m  18 znak–.
+- prvn¡ch 15 znak– je text jedn‚ polo‘ky doplnˆn˜ do patn cti znak–
+mezerami
+- dal¨¡ t©i znaky je skute‡n  d‚lka textov‚ polo‘ky bez mezer, ‡¡slo je
+tak‚ doplnˆno na 3 znaky mezerami.
+P©¡klady naleznete v datov‚m souboru.
+
+MUSIC - a co takhle trochu hudby
+Tak tohle je docela zvl ¨tn¡ program a u‘ taky docela starej. Ale ne zas
+tak ¨patnej. To jsem takhle proch zel r–zn˜ programy a hry v Basicu a
+hledal jsem, kde by mohly b˜t nˆjak‚ melodie. No a kdy‘ jsem jich na¨el u‘
+dost (asi okolo pades ti), sestavil jsem z nich datov˜ soubor. Ten soubor
+jsem vytv ©el nejd©¡v v textov‚m procesoru. Soubor obsahoval © dky pln‚
+‡¡sel, kde byly frekvence a d‚lky t¢n–. Taky tam byly ‡¡sla n stroj– a
+takov˜ a bylo to ¤ k zvl ¨tnˆ oddˆlovan˜. No to u‘ p©esnˆ nevim. Ale pak
+jsem udˆlal jednu z opravdu dobr˜ch vˆc¡, ten textovej soubor jsem p©evedl
+takov˜m podivn˜m mˆ teƒ u‘ trochu nezn m˜m zp–sobem do bin rn¡ch dat. Jenom
+vim, ‘e ty ‡¡sla jsou jako 16-bitov˜ slova a kupodivu je to tak dob©e
+udˆlan˜, ‘e se ten program v tom dost dob©e vyzn . No a v tom programu je
+pak takovej seznam index– do toho souboru, aby ten program vˆdˆl, kde je
+jak  melodie.
+No to bylo o t˜ struktu©e. No o programu snad nemus¡m nic dod vat, proto‘e
+si porad¡te. Jedin˜ co mus¡te udˆlat je spustit ho. Pak u‘ je ale v¨ecko
+jednoduch˜ jak facka.
+
+BACKSPK - ot ‡en¡ textu
+No tak teƒ si asi ©eknete: "j‚‘i¨marj , pro‡ dˆl  takov˜ kraviny kdy‘ u‘
+jich je takovejhle dost". No to jo. U‘ jsem s m vidˆl asi t©i nebo ‡ty©i
+programy, kter‚ stejn˜m zp–sobem ot ‡ely text, tak‘e to pak ©ikalo v¨echny
+p¡smena v obr cen˜m po©ad¡. No jo, ale zkuste udˆlat program, taky jen tak,
+kterej neobrac¡ takhle, ale obrac¡ p¡smena v ka‘d‚m slovˆ. Tak‘e nap©¡klad
+vˆta "Jak se m ¨" by v tˆch norm ln¡ch programech vypadala takto: "?¨ m es
+kaJ". No a v tom m˜m vypad  takhle: "kaJ es ?› m". No a s m si mysl¡m, ‘e
+tenhle zp–sob je p©irozenˆj¨¡. Hmm, zkuste se nad t¡m zamyslet, ne‘ to
+vyhod¡te!
+
+DIVIDE - program dˆli‡
+Tohle je asi jeden z m˜ch nejlep¨¡ch matematick˜ch v˜tvor–. Kdo mˆ zn  m¡¤,
+tak se asi bude divit, jak to ‘e jsem nˆco takov˜ho v–bec dok zal, kdy‘ na
+st©edn¡ ¨kole jsem mˆl furt jenom ‡tverku na vysvˆd‡en¡. No ale tohle je
+£plnˆ o nˆ‡em jin˜m. To bylo proto, ‘e jsem se u‡il jenom to, co mˆ bavilo.
+No a dˆlit se zbytkem na pap¡©e jsem se u‡il p©ece u‘ na z kladce! No a to
+je p©esnˆ to, co to um¡. Je to divn˜, ‘e? Furt nˆco jenom zlep¨uju a nic
+v¡c. No jo, ale tohle nen¡ n hrada oper toru pro dˆlen¡ v Basicu. To je
+nˆco v¡c! Kdy‘ d te dvˆ ‡¡sla, kter  jako zlomek jdou vykr tit, tak to
+program udˆl , aby se pak p©i dˆlen¡ nemusel zatˆ‘ovat s takovejma velkejma
+‡¡slama. A pro‡ je to je¨tˆ v¡c? Proto‘e to ten oper tor dˆlen¡ nepou‘¡v 
+jako p©i jednor zov˜m dˆlen¡, ale dˆl  to p©esnˆ jako na pap¡©e, tak‘e se
+ty ‡¡sla m–‘ou dˆlit klidnˆ na tis¡c desetinnejch m¡st. To je, co? No a
+je¨tˆ pro‡ je to v¡c (to je nuda, co)? No tak je¨tˆ proto je to v¡c,
+proto‘e ten v˜sledek se m–‘e buƒ vyslovit, vytisknout nebo d t i do souboru
+(teda aspo¤ myslim). No a to je v¨e.
+
+EDITOR - hudebn¡ editor
+Ach jo, zase napodobenina. Ale ne. Tohle je £plnˆ o nˆ‡em jin˜m. D  se tady
+udˆlat taky ‡ty©hlas  melodie. M  to sice omezen¡, proto‘e v¨echny noty
+toho v¡cehlasu musej m¡t stejnou d˜lku, ale m  to 10 n stroj–. Kromˆ
+¨ipkovejch p©¡kaz– to m  taky p¡smenn˜ p©¡kazy. Nic ale nen¡ nikde
+zdokumentovan˜, tak‘e mˆ dejte ‡as. Budu proch zet zdroj ‡ a ty p©¡kazy
+zkusim naj¡t, proto‘e si ty p¡smena u‘ nepamatuju:
+esc - ukon‡en¡ programu
+o - cel 
+h - p–lov 
+q - ‡tvrŸov 
+e - osminov 
+s - ¨estn ctinov 
+t - dvaat©icetinov 
+x - ‡ty©ia¨edes tinov 
+te‡ka nebo apostrof - te‡kovan  nota
+d nebo D - vymaz n¡ noty (jako F7 v hudebn¡m editoru)
+f nebo F - skok na danou pozici
+g nebo G - zad n¡ pozice, na kterou se sko‡¡ (skok nemus¡ b˜t dozadu)
+i nebo I - zad n¡ n stroje pro dal¨¡ pou‘it¡
+mezern¡k - zv˜¨¡ se po‡et hlas– a t¢n i s atributy na kurzoru se zaznamen 
+c nebo C - vymaz n¡ skladby
+lev +prav +horn¡ ¨ipka - za‡ tek skladby
+lev +prav +doln¡ ¨ipka - na konec skladby
+S - ulo‘en¡ skladby (vlastn¡ form t)
+w nebo W - kde jsem
+L - nahr n¡ skladby z disku
+lev +prav  - p©ehr n¡ skladby
+E - vymaz n¡ pozice (z–stane pr zdn , ostatn¡ se nep©esunou)
+lev +p©e©aƒova‡ - kop¡ruj aktu ln¡ pozici na p©edchoz¡
+horn¡, doln¡, lev , prav  - jako v hudebn¡m editoru
+r - pomlka (samoz©ejmˆ pro v¨echny hlasy)
+Dal¨¡ informace:
+maxim ln¡ po‡et pozic: 1000
+maxim ln¡ po‡et hlas–: 4
+maxim ln¡ po‡et n stroj–: 10
+Pozn mka: pozornˆ si p©e‡tˆte p©¡kaz a dbejte na to, abyste ho zadali tak,
+jak je uveden. Nˆkde je mo‘nost ps t velk  i mal  p¡smena, ale nˆkde ne.
+
+MCODE - gener tor strojov‚ho k¢du
+No tak tohle je takov  trhl  vˆc. Ti, kdo nevˆd¡, co je to strojov˜ k¢d,
+tak je jim program na dvˆ vˆci. Ale tˆm potrhlej¨¡m doporu‡uji program
+vyzkou¨et. Je tu v¨ak jedna vˆc, kter  neni a asi nebude do©e¨en : editor
+hl s¡ aktu ln¡ adresu tak, jako byste psali norm ln¡ .COM program, tedy od
+100H nahoru. Program se tam ale ukl dat nem–‘e, proto‘e tam je k¢d MBASICu.
+Ukl d  se od adresy 32000. Chcete-li ps t prav˜ COM, kter˜ pak ulo‘¡te a
+budete spou¨tˆt, je to OK a budete se c¡tit jako doma, no prostˆ v¨echno
+adresov n¡ bude logick˜ a p©irozen˜. Ale jak asi tu¨¡te, nen¡ mo‘n‚ takov˜
+program spou¨tˆt. Je zde sice funkce Vol n¡ podprogramu, ale pak je nutn‚
+©¡ct, ‘e nem–‘ete br t ohled na adresu relativn¡, tedy 100H, ale fyzickou v
+pamˆti, tedy 32000 (7D00 hex). Vol n¡ podprogramu je t©eba vhodn‚,
+pot©ebujete-li si napsat jednoduchou rutinku, kter  bude vykon na jen
+jednou, t©eba rutinka, kter  ‡ek  do stisku kl vesy. Takovou funkci pln¡
+ji‘ v˜¨e zm¡nˆn˜ program WAIT.COM. Tento program sice nebyl ps n v
+gener toru, bˆ‘¡ sice od adresy 100H, ale klidnˆ i od jin‚, t©eba pr vˆ od
+32000 (7D00), proto‘e neobsahuje ‘ dn‚ absolutn¡ adresy, jen jeden
+relativn¡ skok. A to je i n vod pro v s, jak ps t COMy, kter‚ se daj¡ zde
+spustit. Tak‘e odteƒka u‘ ‘ dn‚ absolutn¡ adresy, jen relativn¡. Je fakt,
+‘e instrukce JR m  dosah 128 bajt– dop©edu a 128 bajt– dozadu, ale to je
+p©ece na mal‚ progr mky dost. Budete-li m¡t pot©ebu nˆco nˆkam ulo‘it,
+radˆji pou‘¡vejte instrukci PUSH a POP a frkejte to na stack. Nemus¡te ho
+ani nastavovat, klidnˆ m–‘ete pou‘¡t ten MBASICovo. Chcete-li p©¡klad, zase
+program WAIT. Tam pr vˆ ukl d m hodnoty jen na stack.
+A teƒ je¨tˆ p r pozn mek:
+a) p©i zad v n¡ k¢d– Eureka hl s¡, ‘e bude-li zad na hodnota vˆt¨¡ ne‘ 255,
+k¢duje se jako slovo. To je vhodn‚ nap©¡klad p©i vol n¡ podprogramu, kdy
+mus¡te zadat k¢d pro instrukci CALL nebo JP a pak adresu. Tak zad te t©eba
+50000 a v˜sledkem budou dva bajty.
+b) j  v¡m, ‘e se mot m jen u zad v n¡ dat, ale tam je tak‚ toho nejv¡c,
+tak‘e je¨tˆ jedna vˆc. To, co v m m–‘e hodnˆ pomoci, pokud m te r di
+¨estn ctkovou soustavu, je mo‘nost zad v n¡ instrukc¡ jako hexadekadick 
+‡¡sla. Chcete-li t©eba napsat k¢d instrukce "PUSH BC" (197), nap¡¨ete znak
+"&", p¡smeno H jako hex a bezprost©ednˆ za t¡m ‡¡slo "C5", tedy 197 v
+¨estn ctkov‚ soustavˆ. Kone‡n  podoba k¢du je tedy "&HC5". Pokud byste
+n hodou chtˆli zadat ‡¡slo v osmi‡kov‚ soustavˆ, m¡sto p¡smene H nap¡¨ete
+p¡smeno O. A kdy‘ se budete pt t, kdo tenhle dvojp¡smennej prefix vymyslel,
+pros¡m neur ‘ejte program tora, ten za to nem–‘e, to je konvence MBASICu.
+c) no a teƒ jedna vˆc pro program tory. Budete-li cht¡t vypsat ©etˆzec
+znak–, je mo‘n‚ zavolat funkci Eureky, kterou ona sama pou‘¡v  dost ‡asto.
+Je na adrese F091 hex. žetˆzec se zad  bezprost©ednˆ za vol n¡m a je
+ukon‡en bin rn¡ nulou (00 hex). Zad n¡ m–‘e tedy vypadat t©eba takhle:
+&HCD ; CALL
+&HF091 ; adresa
+97 ; a
+104 ; h
+111 ; o
+106 ; j
+0 ; ukon‡ovac¡ znak
+&HC9 ; instrukce RET
+d) nebylo toho u‘ dost? Je¨tˆ chvilku vydr‘te. K¢d m–‘ete ulo‘it jak v
+bin rn¡m, tak i v textov‚m tvaru. Neradujte se, textov˜ tvar neznamen  zde
+v˜pis do jazyka symbolick˜ch adres. Jde o hexadecim ln¡ v˜pis v textov‚m
+souboru. Zde je nutn‚ ©¡ct, ‘e p©¡pona souboru se ignoruje. Chcete-li
+vypsat program do .COM souboru, p©¡pona bude .COM, jinak .HEX. Ukl d te-li
+do bin rn¡ho souboru, nemus¡te na konec programu p©id vat instrukci RET, tu
+p©id  ukl dac¡ rutina. A vˆ©te, ‘e ukl dac¡ rutina je inteligentn¡. Koukne
+se na posledn¡ bajt, a kdy‘ tam najde RET, nic nep©id v .
+e) jak teƒ proj¡‘d¡m program, zjistil jsem, ‘e v p©edchoz¡m p©¡kladu je
+instrukce RET na konci tak‚ zbyte‡n , proto‘e p©ed vol n¡m podprogramu se
+tak‚ p©id .
+f) funkce Adres © disku nefunguje tak, jak byste asi ‡ekali. MBASIC to
+toti‘ neumo‘¤uje. Je zde tedy alespo¤ n hrada, vysloven¡ jmen soubor– v
+adres ©i. Prohled vaj¡ se jen soubory s p©¡ponou .COM.
+g) co v s asi hodnˆ nadchne, tak to je mo‘nost vkl d n¡ cel˜ch textov˜ch
+©etˆzc–. V p©edchoz¡m p©¡kladˆ je tedy zbyte‡n‚ vypisovat ASCII hodnoty.
+Sta‡¡ p©eru¨it vkl d n¡, ‡¡m‘ se dostanete do hlavn¡ho menu.
+Pak m¡sto F3 stisknete mezern¡k. Zad te ©etˆzec, stisknete ENTER (zde tedy
+F8) a je to.
+h) pr vˆ p©ed chvilkou jsem udˆlal takovou zmˆnu, ‘e kdy‘ je nastaven re‘im
+vyslovov n¡ na dekadick˜ nebo ASCII, vyslovuje se po F2 adresa i pozice
+jako des¡tkov  ‡¡sla a kdy‘ je re‘im hexadecim ln¡, tak se v¨e vyslovuje v
+¨estn ctkov‚ soustavˆ a pozici se ©¡k  offset, co‘ je opravdu p©irozenˆj¨¡.
+Nav¡c pokud se ©¡k  pozice, prvn¡ pozice je 1 a pokud se ©¡k  offset, prvn¡
+pozice je 0. To je dobr‚ m¡t na pamˆti. Gener tor to takhle tak‚
+interpretuje.
+i) funk‡n¡ kl vesa 4 funguje jako F3, tedy umo‘¤uje zmˆnit k¢d, ale opravdu
+jen jeden k¢d. Jakmile ho zad te, jste zpˆt v hlavn¡m menu programu.
+j) a £plnˆ posledn¡ d–le‘it  vˆc. Program se ovl d  funk‡n¡mi kl vesami.
+Funguje zde n povˆda s mezern¡kem. Funguj¡ i odskoky na za‡ tek
+(lev +prav +horn¡) a na konec (lev +prav +doln¡). P©¡kaz "ahoj" funguje jak
+by mˆl. Je tu ale je¨tˆ jedna kl vesa, kter  stoj¡ za to, mezern¡k + doln¡
+¨ipka. Tato kombinace spo‡te adresu tak, ‘e vezme byte o adresu d l,
+vyn sob¡ ho 256 a p©i‡te byte na aktu ln¡ adrese. To je dobr‚, stoj¡te-li
+nap©¡klad v instrukci CALL na prvn¡m byte adresy a nechce se v m n sobit z
+hlavy (zkuste si vyn sobit k¢dy v p©edchoz¡m p©¡kladˆ v hlavˆ, 240 * 256 +
+145). P©i vyslovov n¡ je samoz©ejmˆ zohlednˆno nastaven¡ re‘imu vyslovov n¡
+‡¡sel.
+Pozn mka £plnˆ kone‡n : tenhle program jsem d©¡v pova‘oval za takovej £let.
+Teƒ to plat¡ taky, ale bˆhem psan¡ tˆchto © dk– jsem ho hodnˆ roz¨¡©il,
+tak‘e by se teƒ ur‡itˆ dostal do top 10 m˜ho softwaru.
+
+NFL - fotbal
+Tak‘e dal¨¡ z ©ady anglick˜ch program–, kter‚ jsem p©edˆlal. Tenhle fotbal
+je dost dobrej, akor t ‘e se pravidly moc nebl¡‘¡ tomu, kter˜ dob©e zn me.
+Asi to bude ten americkej fotbal. Jestli jo, chtˆl bych sehnat ofici ln¡
+pravidla. No ale jestli je zn te a um¡te tak ¤ k anglicky, tak si porad¡te.
+A v–bec, j  je taky nezn m a taky to hraju! No a o co jsem to vylep¨il?
+P©edev¨¡m o zvuk.
+Jo a je tam vlastnˆ takov  divn  vˆc. Kdy‘ v s program vyzve, abyste zadali
+jm‚no va¨eho t˜mu a vy ho teda zad te, po stisku entru mus¡te napsat ‡¡slo,
+kter˜m se pak inicializuje gener tor n hodn˜ch ‡¡sel. Napi¨te cokoliv od
+minus 32768 do plus 32767 a zase dejte enter. Pak zadejte u‘ norm lnˆ jm‚no
+soupe©ova t˜mu.
+
+SEARCH - hled n¡ textu
+Tenhle program asi moc k u‘itku nebude. To jsem vymyslel proto, ‘e jsem mˆl
+od nˆkoho program Telefonn¡ seznam, kterej byl zrovna zaregistrovanej na
+jm‚no Petr Nov k. J  jsem si ©ekl: no Nov k a žeh k, to p©ece neni takovej
+rozd¡l. No a tak jsem vytvo©il progr mek, kterej v dan˜m souboru vyhled 
+zadanej text a pak se zept , jestli se m  text p©epsat. No a takhle jsem se
+tedy zaregistroval.
+
+STD-BAS\ - programy pro standardn¡ Basic Eureky
+
+SOUNDS - procvi‡te sv–j post©eh
+Kdo zn  hru Rakety nebo Missile, asi v¡, o co jde. Vlastnˆ je tam objekt,
+vˆt¨inou t¢n, kter˜ se neust le p©ibli‘uje. Vy se sna‘¡te pomoc¡ stisk–
+kurzorov˜ch ¨ipek nahoru a dol– vyrovnat dva t¢ny. V t‚to h©e je takov˜chto
+obˆkt– 6. Nev¡m, jak moc je hra zaj¡mav , ale asi nejz hadnˆj¨¡ vˆc, kterou
+se jistˆ budou sna‘it vy©e¨it za‡¡naj¡c¡ a st©ednˆ pokro‡il¡ program to©i a
+u‘ivatel‚, je to, jak se mi mohlo pov‚st, ‘e se stupe¤ obt¡‘nosti ¨teluje
+pouh˜m stiskem p©e©aƒova‡e. Kdo chce odpovˆƒ, tak aŸ si program vyp¡¨e!
+
+AKORD - primitivn¡ skl d n¡ hudby
+No tak nev¡m, pro‡ tomu vlastnˆ ©¡k m skl d n¡ hudby. Jde vlastnˆ o to, ‘e
+si p©edem zvol¡te po‡et akord– a Eureka pak n hodnˆ p©ehr v  r–zn‚ akordy a
+pt  se v s, jestli je chcete pou‘¡t. Mohli byste si ©¡ct, ‘e se ale p©ece
+jenom d  nˆco slo‘it, kdy‘ tam ty akordy za sebou slo‘¡te. Ale ned ,
+proto‘e po dokon‡en¡ v¨ech akord– se ty zadan‚ prom¡chaj¡. Pro‡, to u‘
+nev¡m.
+Pozn mka: program kdysi naprogramoval Petr Fabi n, ‡lovˆk mnˆ zn m˜. Mˆ se
+tehdy n pad l¡bil a tak jsem ten program udˆlal i v Basicu na Eurece.
+P–vodn¡ verze byla na PC.
+
+ASN - pomoc do ¨koly
+Tento program jsem udˆlal, kdy‘ jsem j  a i jin¡ nevidom¡ pot©eboval p©i
+hodin ch matematiky po‡¡tat arcus sinus a arcus cosinus zadan‚ho £hlu.
+Program by mˆl fungovat. Nen¡ ale asi nijak zvl ¨Ÿ o¨et©en proti chybn‚mu
+zad n¡.
+
+BEEP - p¡pac¡ bubny
+Kdy‘ si spust¡te hru Napoleon (o n¡ n¡‘e), tak se oz˜v  takov  rytmick 
+sekvence p¡p n¡. Tento program dˆl  to sam‚, ‘e takto p¡p , jako kdyby se
+bl¡‘ilo vojsko a znˆly bubny. P¡p  se tak dlouho, dokud nˆco nestisknete
+(aspo¤ mysl¡m).
+
+BKB - braille keyboard status
+Tento program jsem udˆlal, kdy‘ jsem byl nad¨enej z toho, ‘e um¡m skenovat
+stisky braillsk˜ch kl ves z port–. Jedin  funkce tohoto programu je vyzvat
+v s ke stisku nˆkolika braillsk˜ch kl ves a pak ©ekne slovy, co jste
+stiskli. Stisknout m–‘ete cokoliv (nap©. funk‡n¡ 1 + mezern¡k + levou
+¨ipku). Jak je program v Basicu, tak ob‡as nezaregistruje v¨echny kl vesy,
+tak‘e t©eba jednu vynech . Ale vcelku funguje. Na nˆm si m–‘ete osvojit
+znalosti o skenov n¡ braillsk‚ kl vesnice na n¡zk‚ £rovni, pokud pochop¡te
+v˜pis.
+
+BUBNY - zabubnujte si
+Tak tohle u‘ nen¡ ‘ dn  blb  hra‡ka, n˜br‘ vysoce v˜konn˜ bubnov˜ n stroj.
+M–‘ete si pou¨tˆt p©eddefinovan‚ rytmy v p©edem stanoven‚m po‡tu cykl– a
+hr t k nim nap©. na va¨ich kl ves ch, nebo m–‘ete p©ehr vat p©eddefinovan‚
+doprovodn‚ akordy, nebo m–‘ete hr t na braillsk‚ kl vesnici noty nebo na
+extern¡ kl vesnici akordy, nebo m–‘ete nahr vat jeden sv–j rytmus a
+posl‚ze ho editovat, a nebo si m–‘ete hr t s pamˆt¡ programu.
+Program m  mnoho nastaven¡. Ka‘d˜ rytmus nebo doprovod m–‘e m¡t jinou
+rychlost. Pokud hrajete na nˆjak˜ n stroj a k tomu pust¡te nˆco v tomto
+programu, nemus¡ v m to ladit. Proto si m–‘ete ladˆn¡ upravit.
+Tento program m  jistˆ i jin‚ funkce, ale o tˆch zde nebudu ps t. Sta‡¡
+napsat otazn¡k a program za‡ne p©e©¡k vat n povˆdu. Pokud ‡ek te asi 15
+sekund, program v s s m upozorn¡, ‘e ji dostanete po stisku otazn¡ku.
+
+DEADSONG - poh©ebn¡ p¡se¤
+Pokud m te na Eureku hodnˆ her, jistˆ zn te klasickou melodii, kter  se
+hraje p©i proh©e. —‡elem tohoto programu je ji dokola hr t. Na popud
+Ond©eje Z vodsk‚ho byla melodie na konci doplnˆna o p r akord–.
+
+DNES - jak je dnes?
+Program byl sestaven, proto‘e jsem kdysi ‡etl takovou p©¡ru‡ku o Basicu a v
+n¡ bylo nˆkolik takov˜chto program–. J  chtˆl m¡t v¨ak sv–j.
+Program na virtu ln¡ obrazovku nap¡¨e ‡as norm lnˆ, datum, teplotu, ‡as v
+sekund ch, po‡et dn¡ do konce mˆs¡ce a seznam mˆs¡c– s po‡tem dn– v nich.
+No prostˆ takov  blbost.
+
+EURTEST - jak zn te Eureku?
+Toto je m–j jedin˜ z bavn˜ test. Procvi‡¡ va¨e znalosti o Eurece a nau‡¡
+v s p©em˜¨let i nad vˆcmi samoz©ejm˜mi. Pokud v z kladn¡m testu uspˆjete,
+jsou p©ipraveny dal¨¡ testy podle toho, zda um¡te programovat. Pokud ano,
+m–‘ete si vybrat test Basik ck˜ nebo Pascalovsk˜. V opa‡n‚m p©¡padˆ v m
+budou polo‘eny dal¨¡ ot zky, kter‚ se malinko dotknou i po‡¡ta‡– IBM PC a
+opera‡n¡ho syst‚mu MS-DOS. A‘ test skon‡¡, Eureka v s vyhodnot¡ a podle
+z¡skan‚ho po‡tu bod– v m d  r–zn‚ volby a mo‘n  v s nˆ‡¡m p©ekvap¡.
+
+GARDNER - Gardnerova hra
+No tak tohle je sp¡¨ tak vob¨lehnut˜. Tohle byl program v kn¡‘ce "Programy
+na po‡¡ta‡ IQ151", kterou moje babi‡ka jednou na¨la na popelnici. No a
+tenhle program tam teda byl. Ale je to dost n ro‡n˜ na p©edstavivost a j 
+to snad nikdy nehr l. Hmm, zkus¡te to vy? Je to dost n ro‡n˜ na
+p©edstavivost.
+
+HUDBA1 - skl d n¡ jednoduch‚ melodie
+Byla doba, kdy jsem nejen j  byl okouzlen t¡m, jak se d  na braillsk‚
+kl vesnici hr t a co toho Basic dovede. Tak jsem udˆlal program, kter˜ se
+sna‘¡ v re ln‚m ‡ase nahr vat i se v¨emi prodlevami. Trochu mu to sice
+uj¡‘d¡, ale tak l¡p jsem to v t˜ dobˆ neumˆl.
+
+ITEMS - polo‘ky
+Tak tohle z le‘¡ na ka‘d‚m, jestli to bude br t jako blbost nebo ne. —‡el
+programu je prost˜: vyzve v s k zad n¡ po‡tu polo‘ek a pak se v s na
+jednotliv‚ polo‘ky pt  a vy je p¡¨ete. Polo‘kami m–‘e b˜t t©eba seznam jmen.
+Pak se polo‘ky set©¡d¡ a pak se jedna vylosuje. Tak co vy na to?
+
+KARTICKY - hra karti‡ky (popis viz GARDNER)
+
+KULOMET - cvakac¡ kulomet
+Tento program vznikl asi n hodou. Jeho £‡elem je cvakat tolikr t, kolikr t
+chcete. M–‘ete si zadat jak po‡et cvaknut¡, tak i ‡¡slo cvaknut¡. Kouzeln‚
+na tomto programu je ale to, ‘e po naps n¡ £daj– nemus¡te ma‡kat enter.
+D©¡ve byl program malink˜ a bez n povˆdy. Kdy‘ jsem ho ale d val sem, tak
+jsem ho musel trochu ozvu‡it a udˆlat z nˆj norm ln¡ program. Jinak byste
+toti‘ v–bec nevˆdˆli, co m te ps t.
+
+MEDZA - M‚d‘a
+To je blb˜ n zev, co? To je toti‘ vymy¨len‚ slovo, kter‚ jsem vymyslel asi
+kdy‘ mi bylo 13 nebo tak a mˆlo znamenat hroznou nad vku p©edem
+nedefinovan‚ho, ale p©edem tu¨en‚ho charakteru. Pozdˆji jsem si utvo©il
+takov˜ vlastn¡ svˆt, ve kter‚m byly dvˆ Eureky a obˆ se jmenovaly M‚d‘a.
+Tento program je pouze poslechov˜, proto‘e jsem v t‚ dobˆ nic jin‚ho
+neznal. Je to z rove¤ m–j prvn¡ program!
+Pozn mka: je a‘ s podivem, ‘e se mi tento prvn¡ program dochoval. Z diskety
+ji‘ d vno zmizel, ale kde z–stal, tak to je oby‡ejn˜ kancel ©sk˜ pap¡r, na
+kter˜ jsem ho po jeho vzniku vytiskl p©¡kazem LLIST p©eklada‡e BASICu.
+Ned vno jsem si dˆlal po© dek v m˜ch spisech a tohle jsem tam na¨el. Tak
+jsem po‘ dal mou sestru, aby mi program nadiktovala, ulo‘il jsem jej na
+disketu a pap¡r zmuchlal. Buƒte r di, ‘e mˆ v–bec napadlo si jej vytisknout.
+Moc lid¡ si asi programy netiskne, j  to taky nedˆl m. Tohle byla vz cn 
+v˜jimka.
+
+NAPOLEON - chcete si to rozdat?
+Tento program vznikl £plnˆ zvl ¨tnˆ. Ne ‘e bych mˆl r d dˆjepis, ale
+Napoleon mi nˆjak utkvˆl v hlavˆ. Program jsem vytvo©il ve‡er, den p©edt¡m,
+ne‘ jsem jel na ly‘a©sk˜ v˜cvik se t©¡dou na st©edn¡ ¨kole. Tam jsem si
+tak‚ vzal Eureku a program jsem p©edv dˆl.
+Samoz©ejmˆ jsou lid‚, kter˜m se asi l¡bit nebude, ale p©ece jenom by se
+mohla naj¡t i hrstka tˆch, kter˜m se l¡bit bude. Nev¡m, jestli by se ve¨el
+do top 10, ale posledn¡ ur‡itˆ nebude.
+
+POLE - hra n hodn˜ch ‡¡sel
+Tento program se mi docela l¡b¡. Na po‡ tku si zvol¡te po‡et figurek a pak
+s nimi postupnˆ pojedete po pol¡‡k ch, asi jako u hry ‡lovˆ‡e, nezlob se. Z
+toho p©irozenˆ vypl˜v , ‘e budete muset h zet virtu ln¡ kostkou.
+Ve h©e si m–‘ete vytvo©it i rekord.
+
+POZNEJ - v¡¨, kdo sem?
+Program je tak‚ opsan˜ z kn¡‘ky "Programy na po‡¡ta‡ IQ151". Po vlo‘en¡
+jm‚na se pokus¡ poznat, je-li mu‘sk‚ nebo ‘ensk‚. Jak prost‚.
+
+PR - p©¡klady
+Program nen¡ ur‡en ke zkou¨en¡ u‘ivatele z matematiky. Je ur‡en pro dˆcka
+prvn¡ a‘ druh‚ t©¡dy. Vytv ©¡ jednoduch‚ rovnice na s‡¡t n¡ a od‡¡t n¡,
+jako nap©¡klad "X + 3 = 15" nebo tak. M–‘ete si zvolit i maxim ln¡ pou‘it‚
+‡¡slo.
+Program jsem sestavil pro pot©eby m‚ sestry, kter  mˆla probl‚m, ‘e j¡
+nemˆl kdo zkou¨et. Tak jsem j¡ v‘dy spustil program a p©¡klady, kter‚
+program vygeneroval, jsem napsal na stroji. Samoz©ejmˆ, ‘e jsem ho mohl
+doplnit o funkci tisku. I kdy‘, nen¡ tam ta funkce n hodou?
+
+RND - mal  zlomyslnost
+Ne nebojte se, program v m nic neprovede. Je ale nesm¡rnˆ zaj¡mav˜, kdy‘ si
+ho vyp¡¨ete. Jeho £kolem je n hodnˆ vybrat v‘dy jeden asi ze ‡ty©iceti
+r–zn˜ch v˜po‡t–, kter‚ se prov dˆj¡ a v˜sledek se st le mˆn¡. Bˆhem jejich
+prov dˆn¡ Eureka cvak  a ‡ek . Pokud nastane p©ete‡en¡ (jako ‘e u nˆkter˜ch
+v˜po‡t– je to hned), udˆl  to sam‚, jako kdy‘ stisknete nˆjakou kl vesu. V
+ka‘d‚m p©¡padˆ se pak program postar  o to, aby se v˜sledek, kter˜ vznikl,
+upravil na ‡as, na kter˜ se Eureka vz pˆt¡ p©e©¡d¡. Kdy‘ v s to bude moc
+¨tv t, odpovˆzte na dotaz "¨tve tˆ to moc?" kladnˆ a Eureka nastav¡ zase
+spr vn˜ ‡as. Tak‘e se opravdu nen¡ ‡eho b t!
+
+SKEW - hra se skew tabulkou
+Vy, kdo nev¡te, co je skew table, tak v m m–‘u ©¡ct, ‘e to je soupis ‡¡sel
+sektor– (fyzick˜ch) na stopˆ. Podle tohoto seznamu Eureka v¡, v jak‚m
+po©ad¡ m  sektory ‡¡st. Tento program v m dovol¡ skew table do‡asnˆ zmˆnit.
+No jo, dal¨¡ blbost. Tak mi ale pak ©eknˆte, co by to bylo, kdybych
+vytv ©el sam‚ nabouchan‚ programy. To by byla tedy nuda!
+
+SQR - v˜po‡et druh‚ odmocniny
+P©eklada‡ Basicu Eureky v m dovol¡ vypo‡¡tat druhou odmocninu funkc¡ Sqr.
+Tento program v¨ak funkci nevyu‘¡v , ale pou‘¡v  speci ln¡ metodu, pomoc¡
+n¡‘ sice velmi pomalu, ale p©ece, odmocninu vypo‡te. Program m  spoustu
+p©ibli‘ovadel, pomoc¡ nich‘ se bl¡‘¡ st le v¡ce k v˜sledku. Aby to nebylo
+tak nudn‚, program dobu v˜po‡tu p©esnˆ stopuje.
+Pozn mka: v˜sledek v˜po‡tu touto zvl ¨tn¡ metodou a vestavˆnou funkc¡ Sqr
+se neli¨¡.
+
+TENIS - jako v televizi
+Tato hra pat©¡ jistˆ do top 10 m˜ch nejlep¨¡ch program– - a jistˆ pr vem.
+Jej¡m £‡elem je simulovat hru tenis tak, jak j¡ m te mo‘nost vidˆt v
+televizi. To v¨ak neznamen , ‘e by byl program jen poslechov˜. Samoz©ejmˆ,
+‘e hrajete. Program obsahuje tak velik‚ mno‘stv¡ mu‘sk˜ch a ‘ensk˜ch jmen
+slavn˜ch i m‚nˆ zn m˜ch tenist– sou‡asnosti i minulosti, ‘e si m–‘ete
+vybrat nˆjak‚ pro sebe i pro Eureku.
+Pozn mka: chcete-li se pokusit o eso, p©i sv‚m pod n¡ p©i prvn¡m £deru
+stisknˆte pravou ¨ipku. Pokud Eureka udˆl  hned chybu, m te to.
+Pozn mka 2: kdy‘ v s Eureka vyzve, abyste nˆco stiskli p©ed dal¨¡ hrou,
+m–‘ete se dozvˆdˆt stav es p¡smenem E, stav dvojchyb p¡smenem D, nebo stav
+hry mezern¡kem.
+Pozn mka 3: jste-li kdykoliv na pod n¡, po stisku p¡smene E si program ulo‘¡
+v¨echna nastaven¡ a ukon‡¡ se. Hru pak m–‘ete kdykoli dohr t.
+
+USEFUL - "u‘ite‡n‚" funkce
+Slovo "u‘ite‡n‚" je z mˆrnˆ v uvozovk ch, proto‘e program moc u‘ite‡n˜
+nen¡. Mluv¡ ale na v s simulovanou fonetickou angli‡tinou a m  takov‚
+zvl ¨tn¡ funkce. Je to m–j druh˜ program.
+Pozn mka: pokud si program vyp¡¨ete, asi nebudete vˆ©it, ‘e to byl m–j
+druh˜ program. No jo, byl, ale kdy‘ se mi u‘ tak jak byl nel¡bil, tak jsem
+ho jednou p©edˆlal. To jsem asi nemˆl.
+
+
+
+Tak, a m te to za sebou! Tento seznam by v m mˆl podat informace o
+souborech v tomto bal¡ku. A proto‘e se z©ejmˆ chyst te opustit tento
+dokument, nezb˜v , ne‘ v m pop© t p©¡jemn‚ chv¡le s m˜mi programy. Vˆ©¡m,
+‘e se v m alespo¤ nˆkter‚ budou l¡bit. Pokud budete m¡t nˆjak‚ n pady nebo
+p©ipom¡nky, m–‘ete mi zavolat na ‡¡slo
+604-860877
+nebo mi napsat na tuto e-mailovou adresu:
+rehakp@volny.cz
+
+

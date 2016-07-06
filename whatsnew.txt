@@ -1,0 +1,128 @@
+Co se zmˆnilo v r–zn˜ch verz¡ch instalace Peer's Oldies?
+
+
+V1.3:  - Opraveny nˆkter‚ chybky v programu EURTEST
+       - Provedeny dal¨¡ £pravy syst‚mu Eur (viz soubor WHATSNEW.EUR)
+       - Provedeny n sleduj¡c¡ £pravy programu MAT:
+	  1. Opraveny r–zn‚ chyby ve funk‡nosti programu, tak‚ r–zn‚
+	     optimalizace. Hlavn¡ probl‚my byly v posuvu po textu.
+	  2. Na okraji textu se p¡p , na horn¡m a doln¡m okraji se ne©¡k 
+	     "za‡ tek" a "konec"
+	  3. P©i volbˆ v˜stupn¡ho za©¡zen¡ se d©¡v psalo p¡smeno 'P' pro
+	     tisk rnu a v¨echno ostatn¡ znamenalo soubor. Nyn¡ se pro
+	     soubor pou‘¡v  p¡smeno 'F' a v¨e kromˆ tˆchto dvou p¡smen se
+	     pova‘uje za chybn‚ zad n¡.
+	  4. Po vysloven¡ pozice se ji‘ neposunuje kurzor o sloupec doleva
+	  5. Kdy‘ se zad  p©¡kaz pro posuv na konec textu (lev  + prav 
+	     + doln¡ ¨ipka), nep©ejde se na © dek 400, ale na posledn¡
+	     nepr zdn˜ © dek nebo na prvn¡ © dek, je-li pamˆŸ pr zdn 
+	  6. Program nedovol¡ vybrat soubor p©i z pisu textu, pokud jste ‘ dn˜
+	     nezalo‘ili p©i spu¨tˆn¡ programu
+	  7. Kone‡nˆ doladˆno vyslovov n¡ znak–
+	  8. P©id na mo‘nost na‡¡st soubor do editoru. D©¡ve se program jen
+	     ptal, jestli chce u‘ivatel pracovat se souborem a pokud ano,
+	     vytvo©il ho. Teƒ se nejd©¡v pod¡v , jestli neexistuje a zept  se,
+	     jestli ho m–‘e na‡¡st a pou‘¡t.
+	  9. Maxim ln¡ po‡et © dk– se zvedl ze 400 na 500, d‚lka 65 znak–
+	     z–st v 
+	 10. Prohozeny kurzorov‚ p©¡kazy "tisk od za‡ tku po kurzor" a
+	     "ozn men¡ pozice", tak‘e teƒ se to p©i©azen¡ p©¡kaz– kurzor–m zd 
+	     b˜t tro¨ku logi‡tˆj¨¡
+       - V programu DUPDISK p©id no chybov‚ hl ¨en¡ o slab‚ baterii
+       - Do souboru SYSPROM.TXT p©id na jedna syst‚mov  promˆnn 
+       - P©id ny zdrojov‚ k¢dy na kontrolu rom–
+
+V1.2:  - V mnoha ohledech vylep¨en syst‚m Eur. O tom jsem v¨ak sepsal
+	 samostatnou historii, tak‘e pro v¡ce informac¡ se pod¡vejte do
+	 p©¡slu¨n‚ho adres ©e.
+       - V programu Bubny byla u‘ odstranˆna polo‘ka "Ulo‘en¡ textu rytmu",
+	 kterou u‘ stejnˆ dˆlat nebudu a ani by to po© dnˆ ne¨lo. Ale zato
+	 byly upraveny jin‚ vˆci. U‘ivatel‚ je ale asi nepost©ehnou.
+       - Soubor UNDOC.TXT m¡rnˆ roz¨¡©en a upraven
+       - Kompletnˆ p©epracov na hlavn¡ vykon vac¡ ‡ st programu ASC2BAS.
+	 Dosavadn¡ verze mˆla dost nedostatk–, t©eba nebrala nˆkter  ‡¡sla
+	 © dk– a byla dost pomal . Hlavnˆ diskov  jednotka byla po© d
+	 aktivn¡ a v‘dy se na‡etla jen jedna © dka a ta se pak p©evedla a
+	 zapsala, tak‘e program byl neust le t¡mto zpomalov n. Nyn¡ se ‡te i
+	 zapisuje vˆt¨¡ objem dat. Proto‘e se zpracov v  velk‚ mno‘stv¡ dat
+	 najednou a ‡ek  se, a‘ se jich bude moci zapsat v¡ce, m–‘e se zd t,
+	 ‘e Eureka zd nlivˆ nic nedˆl . Prodleva mezi ‡ten¡m a z pisem by
+	 v¨ak nemˆla p©ekro‡it 3 minuty.
+       - K programu DELETE.COM doplnˆn zdrojov˜ k¢d
+       - V programu ASC2BAS p©id na mo‘nost zapisovat ©¡d¡c¡ znaky do
+	 ©etˆzc– v uvozovk ch. Dˆl  se to naps n¡m znaku '^', za n¡m‘
+	 n sleduje p¡smeno ©¡d¡c¡ho znaku, tedy nap©¡klad znak control I
+	 (ASCII hodnota 9) zap¡¨eme jako ^I. Pov¨imnˆte si, ‘e p¡smeno mus¡
+	 b˜t velk‚.
+       - Program POLE.BAS doplnˆn o funkci na‡ten¡ ulo‘en˜ch hodnot, kter 
+	 z podivn˜ch d–vod– chybˆla. D©¡ve se kolo zvy¨ovalo po 255 hr ch,
+	 nyn¡ se v¨ak zvy¨uje po p©ekro‡en¡ dosavadn¡ho rekordu. A kdy‘ u‘
+	 jsme u tˆch rekord–, tak ty jsou nyn¡ dva - dne¨n¡ a dosavadn¡.
+	 P©edt¡m se ©¡kalo "dne¨n¡", ale byl to v podstatˆ dosavadn¡
+	 rekord. P©ed zapo‡et¡m hry se nyn¡ hl s¡ oba rekordy, ale jen
+	 tehdy, nejsou-li 0. P©i p©ekro‡en¡ dosavadn¡ho rekordu se hraje
+	 nov˜ zvuk, kter˜ jsem jednou vymyslel. D le byl m¡rnˆ p©epracov n
+	 text pravidel, a co je dost d–le‘it‚ - p©ibyl re‘im konfigurace. A
+	 nakonec byl program o¨et©en proti p©ekro‡en¡ 254 her. Je to z
+	 d–vodu vnit©n¡ho omezen¡. Maximum her v jednom kole je tedy 254 a
+	 maximum kol je 65024.
+       - V programu Bubny odstranˆna chyba, kdy ne¨lo zmˆnit po‡et opakov n¡
+	 kulometu a kurzor pak sko‡il na jinou polo‘ku
+       - Soubor UNDOC.TXT doplnˆn o jednu promˆnnou
+       - Program DASM.COM opraven tak, aby mohl p©ij¡mat jm‚na soubor–
+	 bez p©¡pony. Tak‚ jsem kone‡nˆ opravil chybu, kdy DASM mˆl
+	 probl‚my s prefixy DD a FD.
+       - V programu Bubny opravena chyba, kter  nesmyslnˆ zvy¨ovala ladˆn¡
+	 po na‡ten¡ pamˆti
+       - Konfigurace programu Pole vzrostla na 12 polo‘ek, m–‘ete tedy
+	 nastavovat spoustu vˆc¡. D le byly opraveny chybky v po‡¡t n¡
+	 rekord–. Pokud nastav¡te, aby se kolo zmˆnilo po jedn‚ h©e, ‡¡slo
+	 kola se bere jako ‡¡slo hry a kolo se nehl s¡.
+       - Do hry Tenis p©id na jm‚na hr ‡–, nˆkter  jm‚na zmˆnˆna a nˆkter 
+	 odebr na. Hlavn¡ ale je, ‘e seznam jmen je nyn¡ set©¡dˆn˜ podle
+	 ‡esk‚ abecedy. Jm‚na jsou ps na foneticky, ov¨em jistˆ se zde
+	 najde spousta jmen psan  norm lnˆ, a to jen proto, ‘e spr vnou
+	 v˜slovnost nezn m a nechci ji odhadovat.
+       - Opravena chybka v programu FUTIL. Kdy‘ se po v˜zvˆ k vlo‘en¡ disku
+	 nezalo‘ilo nic a spustilo se na‡¡t n¡, program spr vnˆ ohl sil chybu.
+	 Kdy‘ jsem pak disk vlo‘il a dal "z" pro znovuna‡ten¡, v¨e se
+	 na‡etlo, ale £daj o voln‚m m¡stˆ byl nesmysln˜.
+       - Soubor UNDOC.TXT rozdˆlen do nˆkolika men¨¡ch samostatn˜ch
+	 soub–rk–, aby byl vˆt¨¡ p©ehled. Vznikly tedy soubory CTIMNE.TXT,
+	 SYSPROM.TXT, RUTINY.TXT a novˆ p©id n soubor RETEZCE.TXT, kter˜
+	 obsahuje mno‘stv¡ zaj¡mav˜ch textov˜ch ©etˆzc–, hlavnˆ zvukov˜ch.
+	 P–vodn¡ soubor pochopitelnˆ vymaz n.
+       - P©id n nov˜ produkt - Peer–v spreadsheet. Je to takov˜ docela
+	 dobr˜ tabulkov˜ kalkul tor.
+       - P©id n program PSLIST na v˜pis tabulek Peerova spreadsheetu
+       - Peer–v spreadsheet doplnˆn o p©eprogramov n¡ funk‡n¡ch kl ves pro
+	 re‘im zad v n¡ dat
+       - Program PSLIST doplnˆn o novou funkci, kter  umo‘n¡ v˜pis tabulky
+	 podle v mi vytvo©en‚ ¨ablony
+       - Prob¡h  neust l˜ sbˆr nov˜ch jmen tenist– do hry Tenis. Nev¡m
+	 je¨tˆ, kdy bych mohl program znovu doplnit, ale asi a‘ v dobˆ, kdy
+	 nebudu m¡t velk˜ p©¡sun nov˜ch jmen. Zat¡m pouze zapisuju jm‚na do
+	 souboru, kter˜ pak p©elo‘¡m pro pou‘it¡ v programu. U‘ jedno je
+	 ale jist‚: jm‚na nebudou ps na foneticky! Ur‡itˆ se t©eba najde
+	 jm‚no, kter‚ m m zapsan‚ foneticky a nev¡m, jak se p¡¨e, ale
+	 sna‘¡m se na to p©ij¡t u vˆt¨iny jmen a nutno ©¡ct, ‘e se mi to
+	 da©¡.
+       - Opraveny drobn‚ chybky v n povˆdˆ a p©¡kazu COPY syst‚mu Eur.
+       - Do bal¡ku p©id n soubor s licen‡n¡mi podm¡nkami
+       - T©¡dˆn¡ adres ©e v programu FUTIL je nyn¡ nesrovnatelnˆ rychlej¨¡.
+	 Zat¡mco p©edchoz¡ verze set©¡dily m–j adres © za 5 vte©in, tato
+	 nov  verze to zvl dne mo‘n  tak za ‡tvrt vte©iny. Implementoval
+	 jsem toti‘ t©¡d¡c¡ algoritmus zn m˜ jako "quicksort".
+       - Peer–v spreadsheet si nyn¡ pamatuje jm‚no naposledy na‡ten‚ 
+	 tabulky a toto jm‚no v m p©edlo‘¡ p©i ukl d n¡ a vy jej m–‘ete jenom 
+	 potvrdit nebo upravit.
+       - Podle p©ipom¡nek Janusze Chmiela doplnˆn PAsm o mo‘nost zad vat 
+	 velk  cel  ‡¡sla od 32767 nahoru v des¡tkov‚ soustavˆ (d©¡v ¨lo 
+	 napsat jenom $F091 a ne 61585). Rovnˆ‘ byl Pasm doplnˆn o mo‘nost 
+	 zad v n¡ bin rn¡ch ‡¡sel s p¡smenem B na konci (t©eba 00110100B)
+
+V1.1:  - P©ibyly programy SM.COM a CLM.COM
+       - A asi byly i jin‚ vˆci, ale vzpomenout si na nˆ s odstupem ‡asu u‘
+	 nen¡ jednoduch‚. Zmˆny v dal¨¡ch verz¡ch u‘ budou sledov ny mnohem
+	 poctivˆji.
+

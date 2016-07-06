@@ -1,0 +1,95 @@
+0 clear: defdbl m: def fn md(x,y)=x-(int(x/y)*y)
+3 input"zadejte maxim ln¡ po‡et desetinn˜ch m¡st";numpos
+5 goto 70
+10 input"vlo‘ jm‚no souboru?";file$
+20 if file$="" or len(file$)>12 then 10
+25 p=instr(file$,".")
+27 if p=0 then file$=file$+".div": goto 30
+28 if p=len(file$) then file$=file$+"div": goto 30
+29 n$=left$(file$,p): file$=n$+"div"
+30 on error goto 60
+40 open"o",#2,file$
+50 goto 100
+60 print"chyba: disk pravdˆpodobnˆ chr nˆn";chr$(7);".": system
+70 input"vlo‘ ‡itatele";num
+80 input"vlo‘ jmenovatele";den
+90 if den=0 or (num=0 and num<den) then print"chyba: ani jedno z ‡¡sel nesm¡ b˜t nula": goto 80
+91 print"zvol za©¡zen¡ pro v˜stup: tisk rna = (t), obrazovka = (o), disk = (d)."
+92 a$=inkey$: print"!%e9": if a$="" then 92 else if a$="D" or a$="d" then device=3: goto 10
+93 if a$="o" or a$="O" then device=2: goto 100
+94 if a$="T" or a$="t" then device=1: goto 96
+95 if device>0 then 100 else print"chybn‚ za©¡zen¡": for i=1 to 3: print"!%e17": next i: goto 91
+96 print"p©iprav si tisk rnu, pak stiskni libovolnou kl vesu."
+97 if inkey$="" then 97
+98 if inp(168)=12 then print"tisk rna nen¡ p©ipravena, nov‚ spu¨tˆn¡ kteroukoli kl vesou": goto 97
+99 print"!%t523/250*1": print"!%t659": print"!%t784": print"!%t1046/1000": print"oukej, tisk rna je p©ipravena"
+100 print"m m zlomek nejd©¡ve vykr tit? Ano nebo ne? Napi¨ y jako ano."
+101 print"!%e9": o$=inkey$: if o$="" then 101 else if o$="y" or o$="Y" then ano=1
+102 print"po‡kej, pros¡m"
+103 if num=0 then spatny=1: gosub 105: pr$=" 0": gosub 500: goto 380
+104 if den=1 then spatny=1: gosub 105: pr$=str$(num): gosub 500: goto 380
+105 if ano then gosub 600
+106 pr$=str$(cdbl(num)): gosub 500: pr$=" /": gosub 500: pr$=str$(cdbl(den)): gosub 500: pr$=" =": gosub 500: if spatny then return
+110 while int(den)<>den
+120 den=den*10
+130 wend
+140 n$=str$(cdbl(num))
+160 while int(num)<>num
+170 num=num*10
+180 den=den*10
+190 wend
+200 if den>num then pr$=" 0,": x$="0,": gosub 500
+210 i=1
+220 d1$=d1$+mid$(n$,i+1,1)
+225 if (len(d1$)<len(str$(den))-1 and i<len(str$(den))-1 and den>num) or (val(d1$)<=den and num>den) then i=i+1: goto 220
+230 i=i+2
+240 x=val(d1$)
+250 y=den
+260 c=int(x/y)
+270 m=fn md(x,y)
+280 if m=0 then pr$=str$(c): gosub 500: goto 380
+290 if i<=len(n$) then integer=1 else integer=0
+300 d1$=right$(str$(m),len(str$(m))-1)
+310 if integer then d1$=d1$+mid$(n$,i,1): m=val(d1$) else m=m*10
+320 if x$<>"0," then pr$=str$(c): gosub 500 else x$=""
+330 if num<den then 350
+340 if i-1=len(n$) then pr$=" ,": gosub 500
+350 x=m
+360 cislo=cislo+1: i=i+1
+370 if cislo<numpos then 260
+380 print"!%w20": print"!%t400/500*1": print"!%w20": if device=3 then close #2
+390 print"konec dˆlen¡."
+400 print"!%t1000/500*1"
+410 if m=0 then print"u‘ nem m co dˆlit" else print"v˜sledek je pravdˆpodobnˆ periodick˜.";chr$(7);
+420 print"!%w20": print"!%t523:659:784:1046/300*1": print"!%w20"
+425 if device<>1 then 430
+426 print"vysunout pap¡r? Napi¨ y jestli‘e ano."
+427 o$=inkey$: if o$="" then 427 else if o$="Y" or o$="y" then lprint chr$(12);
+430 print"!%w30"
+440 print"opustit basic? Ano nebo ne? Stiskni Y jestli‘e ano"
+450 a$=inkey$: print"!%e9": if a$="" then 450
+460 if a$="y" or a$="Y" then a=0: print"gudbaj": call a
+470 end
+500 prn$=right$(pr$,len(pr$)-1)
+510 if device=1 then lprint prn$;: goto 540
+520 if device=2 then print prn$: goto 540
+530 print #2,prn$;
+540 if device=1 and int(cislo/60)=cislo/60 then for i=1 to 5: lprint chr$(7);: next i: print"!%w20 nov˜ © dek !%w20": lprint chr$(13);tab(5);
+550 return
+600 if num<den then co=den: mensi=num else co=num: mensi=den
+610 cislo=co: gosub 800: if co=cislo then cr=1
+620 cislo=mensi: gosub 800: if mensi=cislo then mr=1
+630 if cr or mr then return
+640 cislo=num: gosub 800: num=cislo
+650 cislo=den: gosub 800: den=cislo
+660 return
+700 i=mensi+1
+710 konec=0
+720 i=i-1
+730 if (fn md(co,i)=0) and (fn md(mensi,i)=0) then delitel=i: konec=1
+740 if (co<>i) and (konec=0) then 720
+750 return
+800 gosub 700
+810 if fn md(cislo,delitel)=0 then cislo=int(cislo/delitel)
+820 return
+

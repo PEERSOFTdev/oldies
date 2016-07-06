@@ -1,0 +1,38 @@
+DISK a jeho motor
+
+Inicializace: port 160, hodnota 1; port 176, hodnota 127
+P©°kazovò port: port 152 - £spàchu nedos†hnete zaps†n°m jakÇkoliv hodnoty na tento port, pokud nebyla provedena inicializace - staá° inicializovat p©ed kaëdòm zaá†tkem cyklu.
+PlynulÇho a dlouhÇho hrab†n° diskovÇ hlavy doc°l°me, p°®eme-li na vò®e zm°nànò port n°ëe zmi§ovanÇ hodnoty. óspàchu dos†hnete v prñmàru po 600 aë 1000 opakov†n°ch.
+Pokud chcete, aby zaps†n°m hodnoty n°ëe uvedenÇ bylo vyprodukov†no dlouhÇ hrab†n°, staá° hrab†n° zapnout p©°kazem "64". Po tomto p©°kazu se ozve dlouhò hrabavò zvuk, p©ibliënà o malou tercii nië®°, neë zvuk norm†ln°. Hrab†n° se automaticky vypne po proveden° hrabac°ho p©°kazu.
+Pokud na port zap°®eme hodnotu v rozsahu 0 aë 15 a nem†me zapnuto hrab†n°, ozve se jen kr†tkò zvuk, a pak samÇ vráen°. Vypad† to, jako kdyë Eureka po zapnut° Diskovòch funkc° skenuje adres†©.
+Je-li ov®em hrab†n° zapnuto, n†sleduj°c° hl†®en° jsou ekvivalentem moënòch sly®itelnòch hrabavòch zvukñ. Tàmto hl†®en°m p©edch†z° á°slo, pomoc° nàhoë je hrab†n° provedeno:
+0 - norm†ln°, Eureka jej vyprodukuje nap©. p©i uzav°r†n° vòstupn°ho souboru.
+1 - zvuk je vòraznàj®° a o okt†vu nië®° neë p©edchoz°.
+2 - je o kvartu nië®°, neë v norm†ln°m hrab†n°, zvuk je v®ak krat®° a je sp°®e charakteristickò pro poá°taá PC - Eureka nepouë°v†.
+3 - zvuk je typickò zvl†®tà pro poá°taáe PC. Ozòv† se tehdy, kdyë nap©. MS-DOS naá°t† data z vadnÇho disku a nejde to a nejde to
+
+Pozn: Tyto zvuky se produkuj° vëdy stejnÇ p©i zad†n° dal®°ch hodnot (nap©. 4 je stejnÇ jako 0, 5 stejnÇ jako 1 atd.). Toto pravidlo plat° v®ak jen pro nàkolik n†sobkñ. Dal®° hodnoty n†sleduj°:
+16 - zvuk je stejnò jako u 1, ale krat®°. Tento p©°kaz v®ak zpñsob°, ëe po p©°kazu "64" usly®°te zvuk o okt†vu nië®°, neë p©i zapnut° hrab†n°. Tuto vlastnost m† p©°kaz 64.
+17 - ozve se moc hlubokò zvuk, nen° p©irovn†n°. Zbytek viz 16
+18 - t¢n je o sekundu nië®°, neë p©i zapnut° hrab†n°, dÇlka stejn†.
+19 - t¢n je o malou tercii nië®°, neë p©i zapnut° hrab†n°, dÇlka asi o polovinu krat®°.
+Tyto 4 hodnoty se opàt opakuj°, jako p©edt°m.
+
+
+PûãKAZY BEZ ZAPNUTã HRABèNã
+
+37 - Eureka t©ikr†t jen tak cvakne, jako kdyby form†tovala disk.
+
+
+PûãKAZY MAJãCã STEJNê VLASTNOSTI JAKO
+ZAPãNACã PûãKAZ
+
+     Tyto p©ep°naáe se li®° akor†t zvukem. Jejich seznam je zde:
+
+65 - Intenzita zvuku nen° tak velk† jako u 64.
+66 - zvuk znaá°c° velmi ®patnò disk a pokus z nàj á°st - plat° sp°®e pro PC.
+67 - zvuk podobnò jako u 66, ale jinak zabarvenò.
+72 - zvuk jako u 64. Diskov† hlava si ale v°ce v®°m† kotouáe.
+74 - jakoby naá°tal vadnò disk, ale nadvakr†t.
+255 - jen vráen° disku
+

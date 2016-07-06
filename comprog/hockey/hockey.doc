@@ -1,0 +1,42 @@
+                 SOUBOR ZVUK¦ PRO HRU HOCKEY.COM
+
+
+!%E11 !%E11 !%E11 !%E11 !%E11 !%E11 !%E11 : posun na brusl¡ch horizont lnˆ
+!%W50
+!%E12 !%E12 : posun na brusl¡ch vertik lnˆ
+!%W50
+!%T400:399:401/100*4
+     : lev  ty‡ka
+!%W50
+!%T800:799:801/100*4
+     : prav  ty‡ka
+!%W50
+!%E14 : g¢l
+!%W50
+!%E13 : odp len¡ puku
+!%W50
+!%E9 !%E9 : pohyb puku
+!%W50
+!%T440:439:441:442/5000*4
+     : konec t©etiny
+!%W50
+!%E3 !%E5 !%E7 !%E8 : tlesknut¡
+!%W50
+!%T1500:1501/200*6
+     : p¡¨Ÿalka
+
+
+
+Kombinace kurzorov˜ch ¨ipek spolu se shiftem (p©e©aƒova‡em) posouvaj¡ hr ‡e na brusl¡ch, pop©. s pukem.
+Kombinace mezern¡k, resp. alt + kurzorov  ¨ipka posouv  puk po h©i¨ti.
+Samotn‚ kurzorov‚ ¨ipky posouvaj¡ kurzor k hr ‡i nebo k puku.
+Naraz¡-li kurzor na puk, ozve se kr tk˜ vysok˜ t¢n.
+Bˆhem tvorby z pasu m–‘ete vkl dat tyto p©¡kazy:
+N = ‡¡slo vytv ©en‚ t©etiny
+B = vyhled n¡ nejbli‘¨¡ho objektu smˆrem dozadu
+F = vyhled n¡ nejbli‘¨¡ho objektu smˆrem dop©edu
+D = zp–soben¡ oddechov‚ho ‡asu (provede se a‘ p©i h©e)
+I = volba p©eru¨en¡, nap©. postaven¡ mimo hru. Pokud se ozve bˆhem hry p¡¨Ÿalka, program ohl s¡ typ p©eru¨en¡ a ‡ek  n hodnou dobu, bˆhem kter‚ m–‘ete na brailsk‚ kl vesnici hr t jako na klav¡rek (v norm ln˜ch z pasech na ledˆ p©i p©eru¨en¡ tak‚ hrajou)
+T = odehran˜ ‡as z t©etiny
+otazn¡k = sou©adnice kurzoru.
+

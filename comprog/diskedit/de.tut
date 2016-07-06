@@ -1,0 +1,400 @@
+DiskEdit: Tutorial
+
+An explanation of numbering systems and Eureka's disk format
+
+In order to gain the maximum use from DiskEdit it will be 
+necessary for you to have a grasp of a number of commonly used 
+terms along with an understanding of the structure of a Eureka 
+disk. An explanation of the structure of DOS diskettes may be 
+found in the file DOS.DOC, or in the DOS Diskette Tutorial 
+section in the printed documentation.
+
+Numbering systems.
+
+A term used frequently when referring to disk-based data is 
+"hex". What is the hex numbering system and how do we use it?
+
+In a computer all information is represented by high or low 
+voltages, on or off. The computer's memory contains millions of 
+microscopic silicon switches that are set on or off according to 
+the data we have stored there. Each one of these switches is 
+called a "bit". The on/off value of any one of these bits can be 
+represented by a number 0 for off or 0 volts or 1 for on which in 
+most systems is about 5 volts. The Boolean values True and False 
+are often applied to 1 and 0 respectively.
+
+In Eureka and most other micro-computers these bits are grouped 
+together in lots of 8. This group of 8 bits is called a byte. 
+Because a byte has 8 bits each of which can be 0 or 1 there are 
+256 possible combinations of data that can be kept there. This is 
+mathematically derived by 2 to the power 8, that is, the number 
+of states each bit can have (2), to the power of the number of 
+bits in a byte (8). Anyone who has programmed in high level 
+languages will know that a byte value can only ever exist between 
+0 and 255. The problem at this point is how do we represent these 
+bytes in a usable form.
+
+The Binary Numbering System
+
+Where the decimal numbering system is based on ten numbers, 0 to 
+9, the binary system is based on two numbers, 0 and 1. It is 
+possible to represent the contents of a byte in binary numbering, 
+since the on/off states are represented by the only numbers used 
+in the binary code.
+
+Imagine that in a decimal number like 248 we have a hundreds 
+column, a tens column, and a units column. Thus we have 2 in the 
+hundreds, 4 in the tens, and 8 in the units. If we add 200 + 40 + 
+8 we have our number. In binary, the base 2 system, instead of 
+units, tens and hundreds, we have ones, twos, fours, and eights 
+and so on.
+
+So the binary representation of the decimal number 2 would be 10, 
+of the decimal number 10 it would be 1010, and of the decimal 
+number 16 it would be 10000.
+
+You can see that it gets pretty unwieldy.
+
+The Hexadecimal Numbering System
+
+Hexadecimal numbering, or hex is a base 16 numbering system 
+meaning there are 16 digits:
+
+1 2 3 4 5 6 7 8 9 A B C D E F
+
+F is equivalent to 15. If we go back to our mathematics it is 
+revealed that if 8 bits can give 256 combinations then 4 bits 
+(often referred to as a nibble) will give us 16. Thus 1 digit of 
+hex can represent 4 zeroes or ones, and 2 digits can represent a 
+whole byte. Here are a few examples.
+
+0000 = 0 hex
+0001 = 1 hex
+0010 = 2 hex
+0101 = 5 hex
+01101011 = 6b hex etc
+11111111 = FF hex
+
+The ones and zeroes in the left-hand column, as well as 
+representing the on/off state of each bit, correspond to the 
+binary numbering system.
+
+If we add the appropriate values of each column with a 1 in it, 
+we get the absolute total.
+
+Data is stored the same way on disk. Thus to have full control 
+over the data on the disk we need to have hex access to that 
+data.
+
+Bit Numbering.
+
+Binary numbering is similar to decimal in that the high order 
+columns are on the left. The bits however are numbered starting 
+on the right, like this:
+
+7 6 5 4 3 2 1 0
+
+So bit 0 is the ones column and bit 7 is the 128 column. The 
+first digit of a 2 digit hex number represents bits 7, 6, 5, and 
+4 whilst the second represents bits 3, 2, 1, and 0.
+
+You will notice that in all examples, and in DiskEdit itself, 
+counting always begins from 0 rather than from 1.
+
+ASCII.
+
+The acronym "ASCII" stands for American Standard Code for 
+Information Interchange. Each control character and alphabetic 
+character as well as numbers and all punctuation are assigned 
+specific binary codes that are standard throughout nearly all 
+computers. Here is a rough idea of what is where.
+
+00 hex control @ (null)
+01 hex to 1a hex control A to control Z
+1b hex control [ (escape)
+1C to 1F control \ to control _
+20 space
+21 to 2f some punctuation
+30 to 39 numbers 0 to 9
+3A to 40 more punctuation marks.
+41 to 5A Capital A to Z
+5b to 60 yet more punctuation marks.
+61 to 7A Lower case a to z.
+7b to 7f everything else.
+
+Note: this list only goes up to 7f hex or 127 decimal, which 
+leaves bit 7 still set to zero. In DiskEdit the other half of the 
+binary numbering range is considered as a repeat of the lower half 
+with bit 7 set, or having a value of 1. A high pitched beep is heard 
+to show that bit 7 is set for any given byte if in ASCII mode.
+
+Further information on numbering systems and the complete ASCII 
+code is available through the computer department of your local 
+college, or may be available through your library.
+
+
+The Eureka Disk.
+
+The 3.5 inch disk is a flat donut shaped piece of plastic 
+contained in, and protected by a hard plastic jacket. It is 
+coated on both sides with a magnetic compound very similar to 
+that used on audio tape.
+
+When a disk is first purchased it is, like a new tape, completely 
+blank. Thus it is necessary to record certain data onto this disk 
+so that it is usable by the computer. This preliminary setting up 
+is called formatting. In the act of formatting millions of tiny 
+magnetic pulses are recorded onto the surfaces of the disk that 
+can be used by the computers drive controller to locate data in 
+the future.
+
+It is necessary to understand something of these data structures 
+to make full use of DiskEdit. 
+
+The first data structure is the "cylinder". The disk drive has 2 
+read/write heads. They sit above and below the disk directly 
+opposite each other. The whole mechanism, including both heads, 
+is able to be moved or stepped toward and away from the centre of 
+the disk in 80 discrete steps. A single cylinder is deemed to be 
+the circle of magnetic disk available to the two heads of the 
+drive in any one of these discrete steps.
+
+The track.
+
+A track is 1 side of a cylinder, thus a cylinder contains 2 
+tracks. One track is adjacent to the bottom head (side 0) and the
+other track is adjacent to the top head (side 1). So, we have 80 
+discrete steps giving 80 cylinders per disk, making 160 tracks.
+
+The first track on the outer edge of the disk on the bottom side 
+0, is numbered 0 therefore the highest numbered track is 159, 
+this being the innermost track on the top surface of the disk, 
+side 1. The odd numbered tracks are on the top surface of the 
+disk and the even are on the bottom side.
+
+The physical sector.
+
+We now start to get into one of the things that happens when a 
+disk is formatted. On a Eureka disk each track is divided up into 
+10 separate blocks of data. This is done for speed and 
+reliability when reading and writing to the disk. These blocks 
+are known as physical sectors, and contain 512 bytes or half a K 
+of user data.
+
+An error checking code called a CRC (Cyclic Redundancy Check) 
+along with other information about track and sector location is 
+also included in a header at the beginning of each sector so the 
+Drive Controller can be sure of being not only on the correct 
+track and reading from or writing to the correct bit of disk but 
+knowing whether or not the data contained in that physical sector 
+is error free.
+
+The physical sector is the smallest single unit of data that can 
+be read from or written to a disk and any other divisions must be 
+managed by software.
+
+Since a Eureka disk contains 80 cylinders, each containing 2 
+tracks, each of which contains 10 512 byte sectors, working 
+backwards 512 by 10 = 5K; 5K by 2 = 10K; 10K by 80 cylinders 
+equals 800K of total disk space. 8K at the beginning of the disk 
+is required for the directory, leaving the familiar 792K of user 
+data space.
+
+The logical sector.
+
+Historically, there have been many different disk formats, making 
+it necessary for operating systems to break disk data down into 
+commonly sized chunks for easier handling. These chunks are 
+referred to as Logical sectors and are 128 bytes in length.
+
+This means that in Eureka there are 4 logical sectors to each 512 
+byte physical sector giving a total of 40 per track. These 
+logical sectors are purely generated by software for convenience 
+and compatibility and do not literally exist on the disk.
+
+Although some disk utilities number them from 1 to 40, DiskEdit 
+numbers them from 0 to 39 since this reflects the actual 
+numbering used when accessing them.
+
+Note that any future reference to "sector" will mean logical 
+sector unless otherwise specified.
+
+Directory structure.
+
+A Eureka disk has its first 8 K of space reserved for the 
+directory. The directory tells the computer not only what its 
+files are called but where on the disk these files can be found.
+
+Each directory entry is 32 bytes long, allowing a maximum of 256 
+directory entries on a disk. The disk directory begins at track 0 
+sector 0 and ends at track 1 sector 23, giving it a total length 
+of 64 sectors.
+
+Structure of a directory entry.
+
+The first byte of the 32 byte directory entry (byte 0) serves a 
+dual purpose. In an active file, or one that has not been erased, 
+it represents the user number of a file.
+
+In the Eureka this is almost always 0 unless you have been 
+playing with NSWP or other utilities capable of placing files in 
+other user areas.
+
+This byte is set to the number e5 hex if a file is erased. Bytes 
+1 to 8 are the filename. This should be left justified, and in 
+uppercase letters. If a filename is less than 8 characters long 
+the spare characters to the right of the name are spaces, 
+represented by 20 hex.
+
+Bytes 9, 10, and 11 form the 3 byte extension field and the same 
+rules apply here as in the filename.
+
+Byte 12 is the extent number. Extent will be discussed in detail 
+later in this document, but it is worth mentioning here that each 
+directory entry can only allocate 16K of file and some big files 
+need multiple directory entries or extents. This byte, byte 12, 
+identifies the sequential number of a particular extent. Once 
+again the first one is numbered 0, the second is 1 etc.
+
+Bytes 13 and 14 are usually set to zero and should NEVER be 
+touched under any circumstances. Any attempt to play with these 
+will almost invariably corrupt the directory entry.
+
+Byte 15 of the directory entry is the record count. A record is 
+128 bytes long and matches the length of a logical sector. Any 
+given extent record count in the Eureka can never exceed 080 hex 
+or 128 since 128 * 128 = 16K and this is the most that a single 
+extent can allocate.
+
+Bytes 16 to 31 inclusive, the rest of the directory entry, are 
+the block allocation table. Which brings us to why a particular 
+directory entry can only allocate 16K, but first:
+
+The block.
+
+In the Eureka the logical sectors are grouped together in lots of 
+16 to form 2 K blocks. This makes it easier to manage them since 
+if we had to point to each sector of 128 bytes individually, the 
+directory would be huge! Using blocks we can group known lots of 
+sectors together and manage them with far less effort.
+
+The block is the smallest unit of disk space that can be 
+allocated to any given file. You may have noticed that even a 
+tiny file will always claim a length of 2K and all files have a 
+length of a multiple of 2K.
+
+The Eureka disk being 800K in total size supports 400 such 
+blocks, being, once again numbered from 0. Since the first 8K of 
+the disk is reserved for directory blocks 0, 1, 2, and 3 must 
+never be allocated so the first file you write to a newly 
+formatted disk will start at block 4.
+
+In the block allocation section of our 32 byte directory extent 
+each block is pointed to by a 2 byte number, therefore because we 
+have 16 bytes of this table to play with we can only ever 
+allocate 8 blocks. 8 blocks each of 2K in length totals 16K which 
+explains the need for multiple extents for large files.
+
+Here is an example of a typical directory entry as would be 
+viewed by DiskEdit in hex mode. Lets call the file HELLFIRE.TXT 
+and have it 8K in length.
+
+00 48 45 4c 4c 46 49 52 45 54 59 54 00 00 00 40
+04 00 05 00 06 00 07 00 00 00 00 00 00 00 00 00
+
+The first character of the top line of hex is the user byte. The 
+file is in user area 0 so the byte is obviously 0. The next 11 
+bytes are the filename and extension namely the hexadecimal 
+equivalent of HELLFIRETXT.
+
+Byte 12 is 0 since this is the first and because the file is less 
+than 16K, the only extent for the file.
+
+Byte 15, the record count, contains 40 hex ,meaning 64 decimal 
+which means we have used all available logical sectors in the 
+four 2K blocks we have used. This counter can give a more 
+accurate reading of actual file length than blocks of 2K, but 
+it's rarely used for displaying length. It is generally used in 
+the loading of files from disk in order not to read unused parts 
+of blocks into memory unnecessarily.
+
+You may have noticed something interesting about the block 
+numbering, that is, that the low order digits are represented 
+first, for example block 0006 on disk has been written as 06 00 
+in two byte numbers often referred to as data words. This has 
+been a convention dating back to and possibly before the early 
+days of the first 8080 CP/M systems and still going strong in the 
+latest PS/2 systems. It is well known to anyone using assembly 
+code on any Intel based micro processors that they store data 
+words in memory exactly the same way and I suspect the convention 
+has stuck. The hex number 0130 would be stored here as 30 01.
+
+Other notes.
+
+Any not yet used data areas of a disk are filled during format 
+with the character e5 hex which translates to a lower case e with 
+bit 7 set. 
+
+When a Eureka writes to a disk it will always look for the first 
+free extent and will allocate the first available blocks it can 
+find on a disk to the new file. 
+
+Thus a work disk with many files constantly being updated and 
+added to in random order can mean that any given file can be 
+scattered in blocks right across the disk. Saving, for example 
+our HELLFIRE.TXT file to a well used disk, we may end up having 
+its block allocation section looking like this.
+
+04 00 0f 00 db 00 8f 01 00 00 00 00 00 00 00 00
+
+This may make the file rather difficult to get off the disk if 
+anything was to go wrong with the directory.
+
+Sector skew.
+
+On Eureka disks the physical sectors are not accessed in numeric 
+order. They are in fact accessed in steps of 3. Don't worry too 
+much about this since DiskEdit will look after all this for you.
+
+The reason for skewing sectors is that it makes it possible for 
+slower drive controllers to access sequential data on a disk 
+without having to do a whole revolution for a single physical 
+sector read.
+
+To explain this more clearly, imagine you wish to read sector 1. 
+So you send the appropriate commands to the drive controller and 
+sector 1 is located and read into memory. 
+
+Now as you may imagine this processing may take some time, and 
+meanwhile the drive is still spinning. So you have got sector 1 
+and you now want sector 2. Oh dear! While you were looking after 
+the first sector sector 2 has spun right past the drive heads and 
+you'll have to wait for a whole revolution of the disk for it to 
+come back again. The result would be that it would take 10 
+revolutions of the disk to get a single track read.
+
+The answer is to offset the sectors so that you are not wanting 
+them in order. As you pull off logical sectors 0 to 3 you are 
+actually reading physical sector 2. When you then read logical 
+sectors 4 to 7 you are actually reading physical sector 5, and so 
+forth. While you may still miss physical sectors 3 and 4 you will 
+be ready to grab physical sector 5 as it comes by on the same 
+revolution. Thus a whole track can be read off in about 3 or 4 
+revolutions instead of 10. As a track of a Eureka disk is read 
+off from logical sector 0 to 39 sequentially the physical sectors 
+are read in the following order:
+
+2 5 8 1 4 7 10 3 6 9
+
+The gap between each sector number is 3 thus we have a skew 
+factor of 3.
+
+
+For a dscussion of DOS disks, please refer now to the file 
+DOS.DOC.
+
+To examine DiskEdit solutions to particular problems, refer to 
+the file PROBLEMS.DOC.
+
+
+

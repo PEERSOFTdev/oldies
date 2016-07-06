@@ -1,0 +1,158 @@
+Program SMLSRC.COM
+verze 1.4
+
+
+     Tento program slou‘¡ program tor–m jako utilita pro zhu¨tˆn¡
+(zkomprimov n¡) zdrojov˜ch text–. Uplatnˆn¡ nalezne sp¡¨e na
+osobn¡m po‡¡ta‡i Eureka A4 ne‘ na IBM PC, proto‘e Eureka m  k
+dispozici daleko m‚nˆ voln‚ pamˆti pro zdrojov˜ text. Program tor
+m  proto ‡asto probl‚m, jak p©elo‘it program, kdy‘ kompil tor
+hl s¡ "compiler overflow".
+
+Historie programu
+
+verze 1.0 - z kladn¡;
+verze 1.1 - nepublikov na;
+verze 1.2 - mo‘nost sledovat pomˆr komprese bˆhem ‡innosti pomoc¡
+k¢d–;
+verze 1.3 - zlep¨eno ‡ten¡ ‡¡sel, upraveno pro knihovnu A4LIB;
+verze 1.4 - mo‘nost nastaven¡ parametr– komprese, roz¨¡©ena
+kone‡n  statistika.
+
+
+Spu¨tˆn¡ a ovl d n¡ programu
+
+     Program SMLSRC.COM se spust¡ z hlavn¡ho menu po stisku
+p©e©azen‚ funk‡n¡ kl vesy 7, naps n¡ jeho jm‚na a stisku kl vesy
+"nov˜ © dek".
+Po £vodn¡m hl ¨en¡ m te mo‘nost zvolit sv‚ nastaven¡ podle
+nab¡zen˜ch voleb tak, ‘e nap¡¨ete ‡¡slo p©¡slu¨n‚ volby a ©¡d¡te
+se pokyny programu. Zde je vysvˆtlen¡ tˆchto voleb:
+
+1 - p–vodn¡ nastaven¡: tato volba m–‘e b˜t pou‘ita pouze v tom
+p©¡padˆ, ‘e jste nˆkterou volbu nenastavili dob©e a chcete se
+vr tit k p–vodn¡m hodnot m. Chcete-li komprimovat sv‚ programy
+podle p–vodn¡ho nastaven¡, nemus¡te jinak tuto volbu pou‘¡vat,
+proto‘e p–vodn¡ hodnoty jsou ji‘ na po‡ tku nastaveny.
+
+2 - vlastn¡ nastaven¡: zde v m program nab¡z¡ r–zn‚ parametry.
+Po vysloven¡ jm‚na volby v m bude polo‘ena ot zka "ano nebo ne?".
+Pokud chcete nab¡zenou volbu nastavit, napi¨te p¡smenko "Y" nebo
+"A", jinak cokoli jin‚ho. Po nastaven¡ hodnot v¨ech osmi
+parametr– se program vr t¡ k seznamu funkc¡ v nastaven¡.
+
+3. ozn mit aktu ln¡ nastaven¡: touto volbou se m–‘ete p©esvˆd‡it,
+‘e jste zvolili spr vn‚ hodnoty pro parametry. V‘dy v m bude
+ozn men druh parametru a potom jeho nastaven¡ ("nastaveno" nebo
+"nenastaveno").
+
+4 - nahr t p©edchoz¡ nastaven¡: tuto volbu m–‘ete pou‘¡t pro
+nahr n¡ d©¡ve nastaven˜ch parametr–. To v¨ak vy‘aduje, aby na
+zalo‘en‚m disku byl d©¡ve ulo‘en˜ soubor SMLSRC.CFG.
+
+5: ulo‘en¡ nastaven¡: jste-li spokojeni s va¨im nastaven¡m, tato
+funkce v m umo‘n¡ ulo‘it jej pro pozdˆj¨¡ znovunahr n¡. Pokud sv‚
+nastaven¡ neulo‘¡te, bude platit pouze p©i n sleduj¡c¡ kompresi.
+Po opu¨tˆn¡ programu se z pamˆti vyma‘e.
+
+6 - za‡ni komprimovat: pokud nechcete nic nastavovat, tuto volbu
+m–‘ete zvolit ihned. Po zvolen¡ t‚to funkce program opust¡
+nastaven¡ a vyzve V s ke vlo‘en¡ jm‚na souboru.
+
+
+Po ukon‡en¡ nastaven¡ v s program po‘ d , abyste vlo‘ili jm‚no
+komprimovan‚ho souboru. P©¡pona souboru je povinn . Pokud jste
+v nastaven¡ zvolili parametr "dovolit pr–bˆ‘n‚ zobrazov n¡",
+program tak‚ ozn m¡, jak‚ kl vesy m–‘ete bˆhem komprese pou‘¡vat.
+
+
+
+
+
+
+Vysvˆtlen¡
+ jednotliv˜ch parametr–
+
+     Tato ‡ st dokumentu detailnˆ popisuje v˜znam jednotliv˜ch
+parametr–, kter‚ m–‘ete volit na za‡ tku programu v nastaven¡ ve
+funkci "vlastn¡ nastaven¡":
+
+Komprimovat koment ©e: umo‘n¡ komprimovat koment ©e ve va¨em
+programu. Direktivy, a‡koli jsou v koment ©ov˜ch z vork ch,
+nebudou nikdy komprimov ny. Tento parametr je implicitnˆ
+nastaven.
+
+Komprese ©¡d¡c¡ch znak–: umo‘¤uje kompresi znak–, jako nap©¡klad
+tabel tor– ("  ")
+nebo mˆkk˜ch konc– © dku, tu‡n‚ho tisku, kurz¡vy atd. Tento
+parametr implicitnˆ nen¡ nastaven.
+
+Komprese pr zdn˜ch © dk–: umo‘n¡ komprimovat v¨echny pr zdn‚
+© dky (i na konci souboru) a v koment ©¡ch. Tento parametr je
+implicitnˆ nastaven.
+
+Komprese mezer" komprimuje tolik mezer, kolik jen m–‘e.
+Komprimuj¡ se hlavnˆ mezery na za‡ tku a konci © dku, mezi
+znam‚nkem a hodnotou (nap©. "1 + 2" bude "1+2"), je-li jich nˆkde
+p©ebyte‡nˆ mnoho (nap©. "procedure   tisk ;" bude "procedure
+tisk;") a mezi symboly a textem (nap©. "if (a=1) or (a=2)" bude
+"if(a=1)or(a=2)").
+
+Komprese mezer v ©etˆzc¡ch: zat¡mco p©edchoz¡ parametr umo‘¤¡
+kompresi mezer vnˆ apostrof–, tento parametr umo‘¤uje, pokud
+chcete, komprimovat vˆt¨¡ mno‘stv¡ mezer v ©etˆzc¡ch na jednu.
+Nap©¡klad:
+writeln('tyto   t©i mezery budou zkomprimov ny na jednu'); =>
+writeln('tyto t©i mezery budou zkomprimov ny na jednu.');
+
+Komprimovat podtr‘¡tka: tento parametr umo‘¤uje v krajn¡m p©¡padˆ
+vynech vat podtr‘¡tka v textu. Mnoho program tor– pou‘¡v 
+podtr‘¡tka pro oddˆlen¡ slov v n zvech identifik tor–. Pokud
+budou tato podtr‘¡tka vynech na, nic se nestane, pouze budou
+v¨echna slova vcelku.
+
+Zobrazov n¡ kone‡n‚ statistiky: parametr zap¡n  nebo vyp¡n 
+zobrazov n¡ kone‡n‚ statistiky. Pokud je nastaven, program ohl s¡
+po‡et testovan˜ch a komprimovan˜ch © dek, p–vodn¡ a kone‡nou
+velikost souboru a procento £spˆ¨nosti komprese. Procento
+komprese vyjad©uje, jak  ‡ st souboru z–stala (nap©. 99 % znamen 
+velmi slabou kompresi).
+Je-li parametr vypnut, program jako d–kaz £spˆ¨n‚ho ukon‡en¡
+operace sdˆl¡ "komprese dokon‡ena".
+
+Dovolit pr–bˆ‘n‚ zobrazov n¡: je-li parametr zapnut, kdykoli
+bˆhem kompresn¡ho procesu m–‘ete stisknout ur‡it˜ k¢d, kter˜ nˆco
+znamen . Prozat¡m jsou pouze implementov ny tyto dva k¢dy:
+  L = oznam ‡¡slo pr vˆ testovan‚ho © dku;
+  P = oznam dosavadn¡ procento komprese.
+Tento parametr je implicitnˆ zapnut.
+
+
+
+Z vˆrem
+
+     Tento program je dod v n zat¡m pouze v knihovnˆ A4LIB.ARC,
+kterou m–‘ete nal‚zt na BBS Brailnet.
+Tento program m–‘e b˜t, jako i jin‚ programy z knihovny, volnˆ
+¨¡©en, av¨ak bez £prav. Budete-li cht¡t nˆco na programu
+pozmˆnit, vylep¨it nebo jakkoliv doporu‡it, kontaktujte mne
+tˆmito zp–soby:
+a) p¡semnˆ  (bˆ‘n  adresa):
+            Petr žeh k
+            Na Vypichu 174
+            417 25  Laho¨Ÿ
+b) p¡semnˆ  (E-mailov  adresa):
+            prehak@tereza.fjfi.cvut.cz
+c) £stnˆ   (telefon):
+            (0417)+836,193.
+
+
+
+       
+
+
+
+
+
+
+

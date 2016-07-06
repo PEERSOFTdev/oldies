@@ -1,0 +1,468 @@
+                         Peer–v spreadsheet
+                              verze 1.21
+
+
+1. —vod
+
+Peer–v spreadsheet (‡ti spred¨¡t) je mal˜ tabulkov˜ kalkul tor pro Eureku
+A4. V jedn‚ tabulce m–‘ete vyu‘¡t 10 sloupc– a 31 © dk–. Do ka‘d‚ bu¤ky
+m–‘ete ulo‘it text nebo vzorec o maxim ln¡ d‚lce 70 znak– nebo ‡¡slo. €¡sla
+jsou p©esn  na 11 platn˜ch ‡¡slic.
+
+Ve vzorc¡ch m–‘ete pou‘¡vat ‡¡sla, ozna‡en¡ bunˆk, oper tory a funkce.
+Automaticky je na po‡ tku zapnut re‘im p©epo‡¡t v n¡, kter˜ zajist¡, ‘e
+v¨echny vzorce budou p©i sebemen¨¡ zmˆnˆ v tabulce p©epo‡¡t ny a v¨echny
+£daje budou tak aktu ln¡.
+
+
+
+2. Ovl d n¡ programu
+
+Peer–v spreadsheet je program s p©¡jemn˜m ovl d n¡m. Samoz©ejmost¡ jsou
+z kladn¡ kurzorov‚ p©¡kazy, n povˆda pro funk‡n¡ kl vesy a  dal¨¡ p©¡jemn‚
+vlastnosti, kter‚ by nemˆl program pro Eureku A4 postr dat.
+
+
+2.1 Orientace v tabulce
+
+Tabulku si m–‘eme p©edstavit jako list pap¡ru rozdˆlen˜ vodorovn˜mi a
+svisl˜mi ‡arami do mno‘stv¡ ok‚nek obd‚ln¡kov‚ho tvaru. Tˆmto ok‚nk–m
+©¡k me bu¤ky. Ka‘d  bu¤ka m  sv‚ ozna‡en¡ podle pozice v © dku a sloupci.
+Sloupce jsou ozna‡eny p¡smeny, © dky ‡¡sly. Tak nap©¡klad v programu Peer–v
+spreadsheet je takov˜ pomysln˜ list pap¡ru rozdˆlen do 31 © dk– a ka‘d˜
+takov˜ © dek obsahuje 10 bunˆk. Bu¤ka v lev‚m horn¡m rohu m  ozna‡en¡ A1,
+bu¤ka vedle n¡ ve stejn‚m © dku m  ozna‡en¡ B1 atd. Naproti tomu bu¤ka v
+prav‚m doln¡m rohu m  ozna‡en¡ J31 a bu¤ka nalevo od n¡ m  ozna‡en¡ I31.
+
+Po takov‚to tabulce se m–‘eme snadno pohybovat za pomoci kurzorov˜ch ¨ipek.
+Peer–v spreadsheet n m pro tento £‡el poskytuje tyto kurzorov‚ p©¡kazy:
+lev  ¨ipka - p©edchoz¡ sloupec
+prav  ¨ipka - n sleduj¡c¡ sloupec
+horn¡ ¨ipka - p©edchoz¡ © dek
+doln¡ ¨ipka - n sleduj¡c¡ © dek
+lev  + prav  + horn¡ ¨ipka - na prvn¡ bu¤ku (A1)
+lev  + prav  + doln¡ ¨ipka - na posledn¡ bu¤ku (J31)
+
+Pokud pot©ebujeme informace o pozici nebo o aktu ln¡ bu¤ce, pou‘ijeme
+n sleduj¡c¡ vyslovovac¡ p©¡kazy:
+mezern¡k + horn¡ ¨ipka - p©e‡ti obsah aktu ln¡ bu¤ky
+funk‡n¡ kl vesa 2 - kde jsem (©ekni sou©adnice bu¤ky)
+funk‡n¡ kl vesa 8 - ©ekni informace o bu¤ce (typ £daje a obsah)
+
+
+2.2 Z klady editace
+
+Vˆt¨ina tabulkov˜ch kalkul tor– nem  speci ln¡ re‘im editace. Chcete-li
+zapsat hodnotu do bu¤ky, jednodu¨e se na n¡ p©em¡st¡te a za‡nete ps t. Tato
+metoda je pro Peer–v spreadsheet a pro Eureku v–bec velmi nepraktick  a jen
+bych ztratil ‡as, kdybych se pokou¨el nˆco takov‚ho naprogramovat.
+
+Chcete-li vlo‘it data do bu¤ky, p©em¡stˆte se na n¡ a stisknˆte funk‡n¡
+kl vesu 3. Na zn mou komunika‡n¡ © dku napi¨te po‘adovan˜ obsah bu¤ky.
+Jistˆ ocen¡te, ‘e pokud v bu¤ce ji‘ nˆco bylo, tento p–vodn¡ obsah v m bude
+nab¡dnut k editaci.
+
+Zvl ¨tˆ p©i zad v n¡ v˜raz– (viz dal¨¡ kapitola) budete pot©ebovat vlo‘it
+symboly oper tor–. Nˆkter‚ z nich se p¡¨¡ obt¡‘nˆ. Z tohoto d–vodu jsou v
+t‚to funkci naprogramov ny funk‡n¡ kl vesy podobnˆ jako v kalkul toru
+Eureky. Symboly jsou tedy kl ves m p©i©azeny takto:
+Nep©e©azen‚ funk‡n¡ kl vesy:
+F1 - plus
+F2 - m¡nus
+F3 - kr t
+F4 - dˆleno
+F5 - mocnina
+F6 - vyma‘ p©edchoz¡ znak
+F7 - vyma‘ znak pod kurzorem
+F8 - ukon‡en¡ vkl d n¡ dat
+P©e©azen‚ funk‡n¡ kl vesy:
+F1 - lev  z vorka
+F2 - prav  z vorka
+F5 - odmocnina
+F6 - vyma‘ cel˜ © dek
+F7 - vyma‘ do konce slova
+
+Po ukon‡en¡ editace se program rozhodne, jak bude vlo‘en˜ £daj
+interpretovat. Nemus¡te mu tedy ©¡kat, zda jste zadali ‡¡slo, vzorec nebo
+text. A podle ‡eho se program rozhoduje?
+1. €¡seln‚ £daje za‡¡naj¡ ‡¡slic¡, znam‚nky plus nebo m¡nus nebo levou
+   kulatou z vorkou. Za textovou hodnotu je pova‘ov n ©etˆzec, kter˜
+   neza‡¡n  nˆkter˜m z tˆchto znak–.
+2. Pokud se jedn  o ‡¡seln˜ £daj, zkus¡ jej program vyhodnotit jako v˜raz.
+   Bˆhem tohoto kroku se rozhodne, zda se jedn  o ‡¡selnou konstantu nebo
+   vzorec. Vzorce se poznaj¡ podle toho, ‘e obsahuj¡ odkazy na jin‚ bu¤ky.
+   Pokud takov‚ odkazy nalezeny nejsou, vypo‡ten  hodnota se ulo‘¡ jako
+   konstanta.
+
+Pozn mka: P©ejete-li si, aby textov  hodnota za‡¡nala jedn¡m z numerick˜ch
+        znak–, p©ed©aƒte hodnotˆ apostrof. Po ukon‡en¡ editace bude
+        p©¡padn˜ apostrof ze za‡ tku ©etˆzce odstranˆn, tak‘e p©i editaci
+        t‚to hodnoty mus¡te apostrof p©ed ©etˆzec napsat znovu.
+        Chcete-li, aby ©etˆzec za‡¡nal apostrofem, jednodu¨e napi¨te
+        apostrofy dva.
+
+P©¡klady zad n¡ a n sledn‚ interpretace:
+1. X - text
+2. 3.14159 - ‡¡seln  konstanta
+3. 1+2^3 - ‡¡seln  konstanta (9)
+4. sin(a1) - text (©etˆzec neza‡¡n  ‡¡slic¡, znam‚nkem nebo z vorkou)
+5. (sin(A1)+cos(rad(a2))) - vzorec
+6. (exp(ln(5)*3)+3) - ‡¡seln  konstanta (128)
+7. '3.4.2001 - text (v tomto p©¡padˆ datum)
+
+Pozn mka: Jak vid¡te, ne v¨e, co je v˜raz, mus¡ b˜t vzorec. V˜razy bez
+        odkaz– na dal¨¡ bu¤ky se daj¡ vyhodnotit v‘dy na konstantn¡
+        hodnotu. Naproti tomu vzorce produkuj¡ v‘dy jin‚ hodnoty v
+        z vislosti na obsahu odkazovan˜ch bunˆk, a proto musej¡ b˜t
+        p©epo‡¡t v ny.
+
+
+2.3 V˜razy
+
+V˜razy jsou v˜znamnou sou‡ st¡ ka‘d‚ho tabulkov‚ho kalkul toru. Ka‘d˜ v˜raz
+m–‘e b˜t tvo©en nˆkolika oper tory a operandy. Oper tory ur‡uj¡ druh
+operace, operandy jsou pak jednotliv‚ ‡leny, kter‚ se dan‚ operace
+£‡astn¡. Tak nap©¡klad ve v˜razu "3+5" se znam‚nko "+" st v  oper torem a
+ur‡uje, ‘e dojde k sou‡tu dvou operand–. Hodnoty 3 a 5 ur‡uj¡, co se bude
+s‡¡tat.
+
+Peer–v spreadsheet podporuje n sleduj¡c¡ typy operand–:
+- €¡sla
+- Ozna‡en¡ bunˆk
+- Funkce
+
+Peer–v spreadsheet d le podporuje tyto oper tory:
+- '+' (s‡¡t n¡, 1)
+- '-' (ode‡¡t n¡, 1)
+- '*' (n soben¡, 2)
+- '/' (dˆlen¡, 2)
+- '^' (umoc¤ov n¡, 3)
+- '`' (odmoc¤ov n¡, 3)
+- '>' (sou‡et obsahu bunˆk, 4)
+
+Pozn mky k operand–m:
+1. €¡sla mohou b˜t cel  i desetinn . M¡sto desetinn‚ ‡ rky se zde pou‘¡v 
+   te‡ka. €¡sla lze rovnˆ‘ zapisovat v exponenci ln¡m tvaru, tedy nap©¡klad
+   "1.5E+2", co‘ je to sam‚ jako "1.5*10^2".
+   Kromˆ bˆ‘n˜ch vyj d©en¡ ‡¡seln‚ hodnoty podporuje Peer–v spreadsheet i
+   stav, kdy je v˜sledek operace nedefinovan˜. Toho je mo‘n‚ dos hnout
+   nap©¡klad tehdy, vydˆl¡te-li nˆco nulou. Program pak nam¡sto skute‡n‚ho
+   ‡¡sla ©ekne "nedefinov no", kdykoliv jej m  vyslovit. €¡slo
+   nedefinovan‚ho typu nelze nijak zapsat, je to jen vnit©n¡ o¨et©en¡
+   aritmetick˜ch chyb.
+2. Odkazy na bu¤ky jsou v tradi‡n¡m tvaru, tedy nap©¡klad "A1" nebo "J31".
+3. Funkce jsou vyvol v ny sv˜m jm‚nem, za kter˜m n sleduje jejich argument
+   uzav©en˜ v kulat˜ch z vork ch. Funkce vracej¡ hodnotu vypo‡tenou z
+   argumentu. Tak nap©¡klad funkce "ABS(-5)" vrac¡ absolutn¡ hodnotu ‡¡sla
+   -5. Funkce mohou b˜t vno©en‚, jako argument mohou m¡t tedy dal¨¡ funkce
+   i s cel˜mi v˜razy. Tak nap©¡klad vzorec "(SIN(RAD(A1)))" zavol  funkci
+   RAD, kter  p©evede hodnotu v bu¤ce A1 na radi ny a tuto hodnotu pak
+   p©ed  funkci SIN, ze kter‚ je vol na.
+
+Pozn mky k oper tor–m:
+1. Oper tor '^' umoc¤uje sv–j lev˜ operand na hodnotu prav‚ho operandu.
+   Tedy v˜raz '5^3' = 5 na t©et¡ = 125. P©esnˆ opa‡n˜m zp–sobem funguje
+   oper tor '`', tak‘e t©et¡ odmocnina z ‡¡sla 125 se zap¡¨e jako '125`3'.
+2. €¡slo uveden‚ v z vorce za slovn¡m popisem £konu vyjad©uje prioritu
+   oper toru. Peer–v spreadsheet rozdˆluje oper tory do ‡ty© £rovn¡,
+   p©i‡em‘ priorita 4 je nejvy¨¨¡. Pou‘it¡ v˜razu s oper tory r–zn˜ch
+   priorit vyjad©uje nap©¡klad vzorec "5+3*2^A1>B4", p©i‡em‘ pr–bˆh v˜po‡tu
+   je v tomto p©¡padˆ zprava doleva, proto‘e oper tor '>' m  nejvy¨¨¡
+   prioritu a za n¡m n sleduj¡ oper tory '^', '*' a '+'.
+   Pokud pot©ebujete zmˆnit po©ad¡ vyhodnocov n¡ jednotliv˜ch ‡ st¡ v˜raz–,
+   pou‘ijte z vorky. Tak nap©¡klad v˜raz "5+3*8" by za norm ln¡ch okolnost¡
+   produkoval ‡¡slo 29, kde‘to z pis "(5+3)*8" zmˆn¡ po©ad¡ vyhodnocov n¡
+   oper tor–, tak‘e v˜sledkem je nyn¡ ‡¡slo 64.
+
+Seznam funkc¡, kter‚ Peer–v spreadsheet podporuje, n sleduje. Seznam je
+abecednˆ set©¡dˆn a doplnˆn o popisy funkc¡.
+ABS(X) - absolutn¡ hodnota
+ACOS(X) - arcuscosinus £hlu (X je v radi nech)
+ASIN(X) - arcussinus £hlu (X je v radi nech)
+ATAN(X) - arcustangens £hlu (X je v radi nech)
+COS(X) - cosinus £hlu (X je v radi nech)
+EXP(X) - exponenci ln¡ funkce (opak k LN)
+FACT(X) - X faktori l
+INT(X) - vrac¡ celou ‡ st X
+LN(X) - p©irozen˜ logaritmus
+LOG(X) - des¡tkov˜ logaritmus
+PI - jedin  funkce bez argumentu vrac¡ konstantu PI
+RAD(X) - p©evede X ze stup¤– na radi ny
+RAND(X) - n hodn‚ ‡¡slo v rozsahu 0 a‘ !%D1x -1!%D0
+SIN(X) - sinus £hlu (X je v radi nech)
+SQR(X) - druh  mocnina
+SQRT(X) - druh  odmocnina
+
+Pozn mka: Funkce RAND je v˜jime‡n  v tom smˆru, ‘e aŸ je uvedena v
+        jak‚mkoli v˜razu, v˜raz se pova‘uje za vzorec. Je to proto, ‘e
+        funkce RAND jako jedin  generuje poka‘d‚ jinou hodnotu a v˜razy,
+        kter‚ ji obsahuj¡, mus¡ b˜t znovu p©epo‡¡t ny, aby produkovaly
+        jinou hodnotu. Zde tedy nez le‘¡ na tom, zda v˜raz obsahuje
+        odkazy na jin‚ bu¤ky. Sta‡¡, ‘e obsahuje vol n¡ t‚to funkce a u‘
+        je pova‘ov n za vzorec.
+
+
+2.4 Kop¡rov n¡ bunˆk
+
+Peer–v spreadsheet nab¡z¡ omezen‚ mo‘nosti kop¡rov n¡ bunˆk. M–‘ete v‘dy
+okop¡rovat jednu bu¤ku do jedn‚ ze sousedn¡ch bunˆk. Kop¡rov n¡ provedete
+tak, ‘e se p©em¡st¡te na bu¤ku, kterou chcete kop¡rovat a stisknete
+p©e©aƒova‡ + jednu z kurzorov˜ch ¨ipek podle toho, do kter‚ sousedn¡ bu¤ky
+se m  aktu ln¡ bu¤ka okop¡rovat. Pokud v c¡lov‚ bu¤ce ji‘ nˆco je, ozve se
+varovn˜ sign l. Tak nap©¡klad, chcete-li okop¡rovat obsah bu¤ky A1 do bu¤ky
+B1, nastav¡te kurzor na bu¤ku A1 a stisknete p©e©aƒova‡ + pravou ¨ipku.
+
+Pozn mky:
+1. Pokud kop¡rujete ‡¡seln‚ konstanty ve svisl‚m smˆru, hodnota v c¡lov‚
+   bu¤ce se sn¡‘¡ nebo zv˜¨¡ o 1.
+2. Kop¡rujete-li vzorce ve svisl‚m smˆru, ‡¡sla odkazovan˜ch bunˆk se
+   p©¡slu¨n˜m zp–sobem uprav¡ tak, aby bylo mo‘n‚ pou‘¡t bu¤ku na nov‚m
+   © dku.
+
+
+2.5 Nulov n¡ bunˆk
+
+Tato funkce je opˆt dosti omezen , umo‘¤uje tedy nulovat pouze aktu ln¡
+bu¤ku. Vynulov n¡ provedete stiskem funk‡n¡ kl vesy 7. Obsahuje-li bu¤ka
+vzorec, nulov n¡ bude p©edch zet dotaz. Celou tabulku m–‘ete vynulovat po
+stisku p©e©azen‚ funk‡n¡ kl vesy 7.
+
+
+2.6 €¡seln˜ form t
+
+Peer–v spreadsheet umo‘¤uje nastavit pro ka‘dou bu¤ku po‡et desetinn˜ch
+m¡st pro zobrazov n¡ jej¡ hodnoty, pokud je ‡¡seln .
+
+Budete-li cht¡t zmˆnit po‡et desetinn˜ch m¡st zobrazovan˜ch pro nˆkter‚
+bu¤ky, um¡stˆte kurzor na nˆkterou z tˆchto bunˆk. Potom stisknˆte
+p©e©azenou funk‡n¡ kl vesu 3. Program se v s zept  na po‡et desetinn˜ch
+m¡st. Zde m–‘ete zadat ‡¡slo od 0 do 11. D le budete vyzv ni k zad n¡
+‡¡sla po‡ te‡n¡ho a koncov‚ho © dku mˆnˆn˜ch bunˆk. Jak jste jistˆ
+pochopili, zmˆna se provede na zadan‚m rozsahu © dk– pouze ve sloupci, ve
+kter‚m se p©ed stiskem funk‡n¡ kl vesy nach z¡te.
+
+Pozn mka: Na po‡ tku jsou v¨echny bu¤ky nastaveny pro zobrazov n¡ dvou
+        desetinn˜ch m¡st.
+
+
+2.7 Pr ce se soubory
+
+Peer–v spreadsheet umo‘¤uje ukl dat tabulky a znovu je nahr vat do pamˆti.
+Ka‘d  tabulka ulo‘en  v tomto programu m  p©¡ponu .PSF. Tabulku ulo‘¡te po
+stisku funk‡n¡ kl vesy 5, zpˆt ji nahrajete po stisku funk‡n¡ kl vesy 5
+spolu s p©e©aƒova‡em. P©i ukl d n¡ tabulky v m Peer–v spreadsheet nab¡dne
+jm‚no naposledy na‡ten‚ tabulky a vy jej m–‘ete pouze potvrdit funk‡n¡
+kl vesou 8 nebo jej p©ed potvrzen¡m upravit.
+
+
+2.8 P©epo‡¡t n¡ vzorc–
+
+Jakmile se v tabulce cokoli zmˆn¡, Peer–v spreadsheet automaticky provede
+p©epo‡¡t n¡ v¨ech bunˆk. Kdybych mˆl vyb¡rat, kter‚ bu¤ky p©epo‡¡t vat a
+kter‚ ne, jistˆ bych t¡m vypl˜tval dost ‡asu i pamˆti pro program a v–bec
+by to nebylo lehk‚. V‘dy se toti‘ m–‘e st t, ‘e se v tabulce zmˆn¡ hodnota,
+kter  se moc ‡asto nemˆn¡, ale p©itom se na n¡ odkazuje nˆkolik vzorc–. Je
+rovnˆ‘ mo‘n‚, ‘e vzorce se budou odkazovat samy na sebe. Proto jsem zvolil
+tuto metodu p©epo‡¡t v n¡.
+
+Je zde ale jeden probl‚m: jedna vˆc je m¡t v¨e plnˆ pod kontrolou, druh 
+vˆc je v¨ak ztr ta ‡asu ‡ek n¡m na p©epo‡¡t n¡ vzorc–. Nap©¡klad tabulka,
+kterou v m zde d v m jako uk zku, se p©epo‡¡t v  snad 9 sekund, a to i p©i
+kop¡rov n¡! Je t¡m sice zaji¨tˆna aktu lnost dat, ale ka‘d˜ to tak t©eba
+nechce. Proto m te v‘dy mo‘nost p©epo‡¡t v n¡ vypnout, a to stiskem funk‡n¡
+kl vesy 4 + p©e©aƒova‡. Bylo-li p©epo‡¡t v n¡ ji‘ vypnuto, znovu se obnov¡.
+AŸ je ‡i nen¡ p©epo‡¡t v n¡ zapnuto, celou tabulku m–‘ete nar z p©epo‡¡tat
+stiskem funk‡n¡ kl vesy 4 bez p©e©aƒova‡e. A kone‡nˆ nastaven¡
+p©epo‡¡t v n¡ se dozv¡te po stisku p©e©azen‚ funk‡n¡ kl vesy 8.
+
+
+2.9 V˜pis tabulky (program PSLIST)
+
+Tento program byl vytvo©en hned po dokon‡en¡ prvn¡ ve©ejn‚ verze Peerova
+spreadsheetu. Program slou‘¡ k v˜pisu tabulek vytvo©en˜ch t¡mto programem
+do textov‚ho souboru. M  mnoho nastaven¡ a v¨echny parametry jsou dob©e
+pops ny v samotn‚m programu. M–‘ete dokonce i p©ehodit po©ad¡ sloupc– nebo
+nˆkter‚ sloupce z tabulky £plnˆ vynechat.
+
+
+2.9.1 Menu programu
+
+Pot‚, co program nastartuje a vyslov¡ £vodn¡ hl ¨en¡, octnete se v jeho
+mal‚m a jednoduch‚m menu. V menu se pohybujete ¨ipkami (je jedno jestli
+levou a pravou nebo horn¡ a doln¡), funk‡n¡ kl vesou 8 vol¡te aktu ln¡
+polo‘ku a p©¡kazem "ahoj" opou¨t¡te program. Program lze rovnˆ‘ opustit po
+zvolen¡ posledn¡ polo‘ky.
+
+Menu obsahuje tyto polo‘ky:
+1. Nahr n¡ tabulky
+2. Nastaven¡ v˜pisu
+3. V˜pis tabulky
+4. V˜pis podle ¨ablony
+5. Konec
+
+
+2.9.2 Nahr n¡ tabulky
+
+Tato volba v m umo‘n¡ nahr t tabulku z disku do pamˆti. Pokud v pamˆti ji‘
+tabulka je, budete dot z ni, zda chcete nahr t jinou tabulku. P©i vkl d n¡
+jm‚na souboru nemus¡te p©¡ponu .PSF uv dˆt.
+Nalezne-li program soubor stejn‚ho jm‚na, ale s p©¡ponou .CFG, zkus¡ ho
+na‡¡st jako soubor nastaven¡ parametr– tabulky. Pokud tedy takov˜to soubor
+existuje, nemus¡te p©ed zah jen¡m v˜pisu tabulky nic nastavovat.
+
+
+2.9.3 Nastaven¡ parametr– v˜pisu
+
+Zde si m–‘ete volit r–zn  nastaven¡. V¨echna nastaven¡ jsou lehce
+pochopiteln  a z©ejmˆ nepot©ebuj¡ del¨¡ho vysvˆtlen¡. Jen tak nam tkou,
+m–‘ete volit nap©¡klad p©¡tomnost titulk–, jejich oddˆlovac¡ ‡ ry a
+svisl˜ch ‡ar v tabulce, po‡et a rozm¡stˆn¡ sloupc– v tabulce, ©etˆzec pro
+nedefinovan‚ hodnoty atd.
+Nastaven¡ si m–‘ete ulo‘it do souboru, kter˜ m  ka‘d  tabulka jin˜. M–‘ete
+tak ka‘dou tabulku pravidelnˆ vypisovat r–zn˜m zp–sobem. Tento soubor m 
+p©¡ponu .CFG a na‡¡t  se automaticky s tabulkou.
+
+
+2.9.4 V˜pis tabulky
+
+Tato volba vede k samotn‚mu v˜pisu tabulky. Tato vypisovac¡ funkce je
+ur‡ena pro ka‘dodenn¡ pou‘it¡ a v˜pis prob¡h  automaticky. Abyste mˆli
+mo‘nost v˜pis ovlivnit, m–‘ete prov‚st nastaven¡ nˆkter˜ch parametr– v
+polo‘ce probran‚ v p©edchoz¡ kapitole.
+
+Program nejprv zjist¡ ¨¡©ku v¨ech sloupc– a vypo‡¡t  ¨¡©ku cel‚ tabulky.
+Bude-li tabulka ¨ir¨¡ ne‘ 80 znak–, budete na to upozornˆni a dot z ni,
+chcete-li p©esto tabulku vypsat.
+
+Tabulka je pak vyps na do souboru, jeho‘ jm‚no zvol¡te. Pokud stisknete
+pouze funk‡n¡ kl vesu 8, v˜pis bude proveden do souboru stejn‚ho jm‚na jako
+nahran  tabulka, ov¨em s p©¡ponou .LST.
+
+Tabulky vytvo©en‚ touto funkc¡ jistˆ v mnoha p©¡padech posta‡¡. Ov¨em pro
+ty n ro‡nˆj¨¡ z v s jsem vyvinul novou funkci, kter  je popsan  n¡‘e.
+
+
+2.9.5 V˜pis podle ¨ablony
+
+Zde m te mo‘nost vypsat tabulku p©esnˆ podle va¨ich pot©eb. Soubor s
+nastaven¡m v˜pisu tabulky se v t‚to funkci moc nepou‘¡v , proto‘e v˜pis si
+©¡d¡te sami. Jedin‚, co se bere v potaz je nastaven¡ titulk– a ©etˆzec pro
+nedefinovan‚ hodnoty.
+
+Z kladem pro cel˜ v˜pis je ¨ablona, kterou si vy sami p©iprav¡te. ›ablona
+nen¡ nic jin‚ho, ne‘ oby‡ejn˜ textov˜ soubor obsahuj¡c¡ p©¡kazy.
+Ka‘d˜ p©¡kaz ©¡k  programu, jak  bu¤ka se m  na dan‚ m¡sto vypsat a jak m 
+b˜t zarovn na. To znamen , ‘e p©¡kazy mohou b˜t um¡stˆny kdekoli v textu a
+a‘ je program p©e‡te a vyhodnot¡, nahrad¡ je skute‡n˜mi hodnotami bunˆk.
+
+Ka‘d˜ p©¡kaz je ©etˆzec znak– um¡stˆn˜ mezi znaky "%". Platn‚ p©¡kazy mohou
+b˜t nap©¡klad "%A1%", "%B5C%", ale ne "%C3" (chyb¡ zakon‡ovac¡ "%"). Jak u‘
+bylo ©e‡eno, p©¡kazy se mohou vyskytovat kdekoli, dva p©¡kazy mohou tedy
+tˆsnˆ navazovat na sebe. ’ dn˜ p©¡kaz ale nem–‘e b˜t rozdˆlen do dvou
+© dek.
+
+Pokud chcete vypsat titulek, tedy nadpis sloupce, jako prvn¡ mus¡te v
+p©¡kazu uv‚st p¡smeno "T", aby program vˆdˆl, ‘e se jedn  o titulek.
+P¡smeno "T" mus¡ b˜t uvedeno jako prvn¡ sou‡ st p©¡kazu.
+
+Povinnou sou‡ st¡ p©¡kazu je jm‚no vypisovan‚ bu¤ky. Jako obvykle je nejprv
+zaps n sloupec a za n¡m © dek, tedy nap©. "A1" nebo "J31". Pokud bylo p©ed
+jm‚nem bu¤ky uvedeno p¡smeno "T", ‡¡slo bu¤ky se neuv d¡ a p¡smeno ozna‡uje
+sloupec, jeho‘ titulek se m  vypsat.
+
+D le p©¡kaz m–‘e (ale nemus¡) obsahovat zp–sob zarovn n¡ obsahu bu¤ky a
+¨¡©ku sloupce. Zp–sob zarovn n¡ m–‘e b˜t tedy vyj d©en n sleduj¡c¡mi
+p¡smenn˜mi k¢dy:
+C - centrov n¡ (um¡stˆn¡ hodnoty na st©ed)
+L - lev‚ zarovn n¡
+R - prav‚ zarovn n¡
+N - bez zarovn n¡
+Pokud chcete bu¤ku zarovnat tak, jak je zarovn v na bˆ‘nˆ, nahraƒte tento
+k¢d mezerou. Pokud byste mezeru neuvedli, program by nemohl rozpoznat, kde
+kon‡¡ ‡¡slo © dku bu¤ky a kde za‡¡n  £daj o ¨¡©ce bu¤ky.
+Pokud uvedete mezeru, bu¤ky se zarovnaj¡ n sledovnˆ:
+- ‡¡sla: vpravo
+- text: vlevo
+- titulky: na st©ed
+
+A posledn¡m parametrem, kter˜ m–‘e p©¡kaz obsahovat, je ¨¡©ka bu¤ky, kter 
+se m  pou‘¡t. Nen¡-li ¨¡©ka uvedena, program pou‘ije ¨¡©ky sloupc–, kter‚
+si zjistil p©ed v˜pisem. Tyto ¨¡©ky jsou zji¨Ÿov ny podle nej¨ir¨¡ch hodnot
+ve sloupc¡ch a budou v m vyhovovat, pokud sestavujete tabulku. Chcete-li
+ale um¡stit £daj z tabulky do souvisl‚ho textu, mus¡te zadat k¢d "N", aby
+program vˆdˆl, ‘e hodnoty nem  zarovn vat. P©i platn‚m k¢du "N" je tedy
+uv dˆn¡ ¨¡©ky bu¤ky zbyte‡n‚, ale nen¡ to chyba. M–‘ete nap©¡klad cht¡t
+zadat ¨¡©ku bu¤ky a pak st©¡dat zp–soby zarovn n¡ a pozorovat, jak˜ to m 
+£‡inek.
+Pozn mka: Na velikosti p¡smen uv dˆn˜ch v p©¡kazech nez le‘¡.
+
+Douf m, ‘e jste form t p©¡kazu spr vnˆ pochopili. Pokud ne, zkuste si
+p©e‡¡st kapitolku pomalu je¨tˆ jednou. Vˆ©te, ‘e s takov˜mto z pisem
+p©¡kazu se d  tabulka vypsat v¨emi mysliteln˜mi zp–soby. Okolo p©¡kaz–
+m–‘ete nap©¡klad pou‘¡t semigrafick‚, tedy r me‡kov‚ znaky, kter‚ program
+s m o sobˆ nepodporuje. M–‘ete rovnˆ‘ napsat rozs hlou zpr vu o va¨¡
+‡innosti a p©itom na nˆkolika m¡stech textu vyu‘¡t £daje z pr–bˆ‘nˆ
+sestavovan‚ tabulky.
+
+
+
+3. Historie programu
+
+Peer–v spreadsheet je do jist‚ m¡ry zalo‘en na p©¡kladu jednoho tabulkov‚ho
+kalkul toru, kter˜ byl dod v n s p©eklada‡em Turbo Pascal 3.0. Tabulkov˜
+kalkul tor v t‚to verzi v¨ak ne¨el na Eurece pou‘¡vat a mˆl velmi
+nep© telsk‚ ovl d n¡, proto‘e po‡¡tal s pou‘¡v n¡m v syst‚mu CP/M. Program
+obsahoval funkci v˜pisu tabulky, ale j  jsem j¡ zru¨il a ©ekl jsem si, ‘e
+nap¡¨u daleko lep¨¡ vypisovac¡ program, kter˜ se bude samostatnˆ volat
+nez visle na p©¡tomnosti Peerova spreadsheetu, a to jsem tak‚ splnil.
+P©epo‡¡t v n¡ bylo dˆl no s ‡ ste‡n˜m v˜bˆrem bunˆk, kter‚ se maj¡
+p©epo‡¡t vat, ale tento v˜bˆr nebyl v ‘ dn‚m p©¡padˆ dosta‡uj¡c¡ a tak jsem
+tuto mo‘nost tak‚ zru¨il. Zlep¨en¡ p–vodn¡ho programu tedy vid¡m v tˆchto
+bodech:
+1. Form t tabulkov‚ho souboru byl vylep¨en do t‚ m¡ry, ‘e nyn¡ se zapisuj¡
+   pouze bu¤ky s daty, zat¡mco d©¡ve se zapisovaly bu¤ky v¨echny.
+2. P©id no kop¡rov n¡ a maz n¡ bunˆk.
+3. Program je nyn¡ p©¡jemn˜ na ovl d n¡.
+4. Peer–v spreadsheet m  v¨echny hl ¨ky v ‡e¨tinˆ.
+5. P©id no nˆkolik funkc¡ a cel˜ vyhodnocova‡ v˜raz– byl trochu vylep¨en.
+6. P©id no o¨et©en¡ aritmetick˜ch chyb.
+
+Zmˆny od verze 1.1 do verze 1.11:
+1. P©id no zpracov n¡ apostrofu na za‡ tku ©etˆzce (viz kapitola 2.2).
+2. Nyn¡ program nedovol¡ Eurece p©i ‡ek n¡ na kl vesu usnout. To v¨ak
+   neplat¡, jste-li na komunika‡n¡ © dce, na kter‚ nap©¡klad zad v te
+   hodnoty, proto‘e tu program nem–‘e m¡t pod kontrolou.
+3. Odstranˆna hloup  chyba, kdy se nuly na konci ‡¡seln˜ch ©etˆzc– mazaly,
+   pokud ‡¡sla byla desetinn . Pokud jsem tedy mˆl nastaven v˜pis bunˆk na
+   2 desetinn  m¡sta, v‘dy se vypsalo t©eba 3,6 m¡sto 3,60.
+
+Zmˆny od verze 1.11 do verze 1.21:
+1. Provedeny drobn‚ vnit©n¡ optimalizace programu.
+2. Peer–v spreadsheet si nyn¡ pamatuje jm‚no naposledy na‡ten‚ho souboru a
+   toto jm‚no pak nab¡z¡ p©i ukl d n¡ tabulky.
+3. Pokud to je pro v s pohodlnˆj¨¡, m–‘ete nyn¡ v ‡¡slech pou‘¡vat
+   desetinnou ‡ rku m¡sto te‡ky. Peer–v spreadsheet v¨ak p©i vyhodnocov n¡
+   v˜raz– pou‘¡v  te‡ku, tak‘e v mi zapsan  ‡ rka bude na te‡ku p©evedena.
+
+Zmˆny v programu PS Lister od verze 1.0 do verze 1.1:
+Program nyn¡ obsahuje dal¨¡, a to velice pokro‡ilou funkci, kter  v m
+umo‘n¡ vypsat tabulku podle v mi vytvo©en‚ ¨ablony. Program byl d¡ky tomu
+rozdˆlen do dvou soubor–: PSLIST.COM a PSLIST.OVR. Druh˜ jmenovan˜ soubor
+mus¡ b˜t p©¡tomen na disku s hlavn¡m programem, proto‘e obsahuje
+konfiguraci a obˆ vypisovac¡ funkce.
+V¡ce o t‚to skvˆl‚ funkci si p©e‡tˆte v kapitole 2.9.5.
+
+
+4. O programu a autorovi
+
+Peer–v spreadsheet je volnˆ ¨¡©iteln˜ program. Za jeho pou‘¡v n¡ autorovi
+nic neplat¡te. Jako takov˜ je ov¨em bez jak˜chkoliv z ruk. V¡ce si p©e‡tˆte
+v licen‡n¡ch podm¡nk ch (soubor LICENSE.TXT).
+
+Budete-li m¡t n pady na zlep¨en¡ programu, v˜tky k jeho funk‡nosti nebo
+cokoliv okolo nˆj, pros¡m vyu‘ijte jeden z n sleduj¡c¡ch zp–sob– spojen¡
+se mnou:
+1. E-mail: rehakp@volny.cz
+2. Telefon: 604-860877
+
+

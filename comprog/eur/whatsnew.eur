@@ -1,0 +1,225 @@
+Zmˆny v syst‚mu Eur od verze 6.02 do verze 6.1:
+
+
+Tak mo‘n  ‘e se v m bude zd t, ‘e je tady toho a‘ moc. No je fakt, ‘e na
+Eur jsem u‘ hodnˆ dlouho ne¨ hl a sp¡¨e jsem ho zatracoval. Ale teƒ jsem
+objevil jeho hlavn¡ nedostatek - nefunk‡nost p©¡kazu GOTO, co‘ je pro d vky
+dost d–le‘it‚. A hlavnˆ kv–li tomu jsem se t¡mto programem za‡al v–bec
+zab˜vat znovu. No a proto‘e m m zrovna dost ‡asu, tak ho celej proch z¡m a
+kouk m, co je kde ¨patnˆ. Jako ne ‘e by Eur dos hl popularity, jakou m 
+t©eba Pasm, DDisk, Mem nebo MCode, no ale tak jednou jsem to u‘ udˆlal a
+tak se o to musim taky trochu starat, proto‘e je to dost velkej program a
+prostˆ tak.
+
+
+U‘ivatelem post©ehnuteln‚ vˆci:
+- P©¡kaz PROMPT nyn¡ postr d  k¢dy $G, $L, $Q a $B, proto‘e ty lze ps t
+  norm lnˆ. D©¡ve tam byly proto, ‘e jsem je vidˆl v syst‚mu MS-DOS, ale
+  tam mˆly opodstatnˆn¡, proto‘e by je jinak nebylo mo‘n‚ vlo‘it norm ln¡mi
+  znaky. Zde to lze. Naproti tomu p©ibyl k¢d $H pro backspace, $_ pro novou
+  © dku (to je asi nejlep¨¡) a $$ pro dolar samotn˜. Tak‚ se zmˆnila
+  interpretace k¢du $V. D©¡ve se v‘dy vlo‘il cel˜ ©etˆzec "Syst‚m Eur,
+  verze x.yy", nyn¡ se jen okop¡ruje ©etˆzec ‡¡slic na konci.
+- V p©¡kazu LEN lze ji‘ ‡¡slem 3 zadat pamˆŸ Counter jako c¡l, kam se m 
+  zaznamenat d‚lka ©etˆzcov‚ pamˆti. (zji¨Ÿuji, ‘e pamˆŸ Counter nen¡ je¨tˆ
+  dostate‡nˆ implementov na v¨ude, tak‘e se okolo n¡ je¨tˆ lecos stane)
+- Pokud se v p©edchoz¡ch verz¡ch testovala hodnota ‡¡ta‡e pomoc¡ podp©¡kazu
+  IF s danou hodnotou, jednalo se o test rovnosti. Nyn¡ se testuje, je-li
+  hodnota ‡¡ta‡e vˆt¨¡ nebo rovna zadan‚ hodnotˆ.
+- V p©¡kazu GETYN se ji‘ jako v˜sledek nezaznamen v  p¡smeno odpovˆdi (to
+  by mohlo p–sobit probl‚my, pokud by bylo mal‚), ale ‡¡slo. Odpovˆƒ "ano"
+  je 1, odpovˆƒ "ne" pak 0.
+- S t¡mto je spojeno tak‚ to, ‘e v¨echny hl ¨ky generovan‚ t¡mto p©¡kazem
+  byly fixn¡ a ne z bufferu hl ¨ek. Nyn¡ se jim tedy p©i©adily p©¡slu¨n‚
+  pozice a hl ¨ka "P©¡kaz zru¨en" nebyla v seznamu v–bec, tak‘e byl
+  roz¨¡©en i soubor EUR.MSG.
+- P©id n nov˜ p©¡kaz INTMSG, kter˜ vyslov¡ hl ¨ku dan‚ho ‡¡sla. Jedn  se o
+  po©adov‚ ‡¡slo hl ¨ky ze souboru EUR.MSG. Podobn˜ p©¡kaz jsem vidˆl v
+  nov‚ verzi p©¡kazov‚ho interpretu 4DOS pro PC. P©¡kaz se m–‘e hodit,
+  p¡¨ete-li d vky a chcete m¡t hl ¨ky kompatibiln¡ se v¨emi prost©ed¡mi.
+  Bude-li tedy teoreticky (hmm, asi ne) spou¨tˆt va¨i d vku nˆmec a bude
+  m¡t soubor EUR.MSG p©elo‘en˜ do nˆm‡iny, bude m¡t hl ¨ky nˆmecky.
+- Nˆkter‚ hl ¨ky byly zobecnˆny tak, aby se daly l‚pe pou‘¡t
+- Nev¡m pro‡, ale nˆjak se stalo, ‘e v n povˆdˆ se u p©¡kazu BEEP psalo o
+  tom, ‘e p¡sk n¡ se zaznamen v  do ©etˆzcov‚ pamˆti. K¢d programu tomu
+  v¨ak neodpov¡dal. Kdy‘ jsem to zkou¨el, zjistil jsem, ‘e to program
+  nedˆl . No v¨ak je to taky dob©e. To je p©ece blbost, aby se p¡sk n¡
+  zaznamen valo. Jako ne ‘e by to ne¨lo, ale zbyte‡nˆ by se t¡m p©epsala
+  nˆjak  p©ede¨l  hl ¨ka, kter  by mohla b˜t u‘ite‡n .
+- Nyn¡ doch z¡ k t‚ zmˆnˆ, ‘e p©¡kaz RND vygeneruje n hodn‚ ‡¡slo do pamˆti
+  Total, nikoli do ©etˆzcov‚ pamˆti. N hodn‚ ‡¡slo ji‘ tak‚ nen¡ desetinn‚,
+  ale cel‚ a to v rozsahu 0 a‘ X - 1, kde X je zadan˜ parametr. Snad je to
+  tak lep¨¡ i pro v s.
+- Nyn¡ jsem zjistil, ‘e Eur 6.02 umo‘¤uje pou‘¡t kl¡‡ov‚ho slova MES v
+  p©¡kazu CLEAR. V n povˆdˆ o tom ale nic nebylo. Nyn¡ je to ji‘ opraveno.
+- A kdy‘ u‘ jsem u kl¡‡ov‚ho slova MES, zd  se mi, ‘e zrovna "MES" nen¡ ta
+  nejlep¨¡ zkratka slova "message". Nyn¡ se tedy kl¡‡ov‚ slovo mˆn¡ na "MSG".
+- V n povˆdˆ se u p©¡kazu OPEN psalo o tom, ‘e slou‘¡ k z pisu do souboru.
+  A co takhle ‡ten¡? Opraveno.
+- P©¡kazem PUT se nyn¡ d  zapsat i pamˆŸ Counter.
+- Dal¨¡ ‡achry s n povˆdou. Teƒ jsem zase zjistil, ‘e Eur 6.02 m  pro v˜pis
+  voln‚ho m¡sta v pamˆti p©¡kaz MEMFREE, ale n povˆda st le uv dˆla p©¡kaz
+  FREE. To byly tenkr t asi zmatky, kdy‘ jsem to dˆlal, na dost takov˜chto
+  mali‡kost¡ jsem zapomnˆl.
+- Pokud se p©¡kazu CALL zadala adresa, mˆl na n¡ zavolat podprogram.
+  Nam¡sto toho na ni v¨ak jen sko‡il. Teƒ u‘ se prov d¡ regul‚rn¡ vol n¡ s
+  mo‘nost¡ n vratu.
+- P©¡kaz ORD byl p©ejmenov n na ASC. ORD bylo z Pascalu, ale zde to trochu
+  pozb˜v  smyslu. ASC je prostˆ lep¨¡.
+- Teƒ jsem zjistil, ‘e p©¡kaz (teƒ u‘ ASC) vr cenou ASCII hodnotu do pamˆti
+  Total p©i‡te. Nejd©¡v jsem si ©¡kal, ‘e je to blbost, ale kdy‘ jsem
+  uv ‘il, ‘e s trochou £sil¡ by se daly pomoc¡ Euru zji¨Ÿovat kontroln¡
+  sou‡ty ©etˆzc– (tedy i soubor–), nechal jsem to a doplnil jsem radˆji
+  n povˆdu. A‘ tedy naraz¡m na p©¡kaz SAYMSG a n slednˆ i SAYORD (bude
+  SAYASC), je¨tˆ dopln¡m to, ‘e nam¡sto ‡¡sla vyslovovan‚ho znaku bude
+  dovoleno pou‘¡t p¡smeno C, ‡¡m‘ se aktivuje pou‘it¡ obsahu pamˆti
+  Counter. Pak takov  d vka na v˜po‡et kontroln¡ho sou‡tu textov‚ho souboru
+  bude vypadat t©eba takto:
+  Open Input a.txt
+  clear
+  :hlavni
+  counter 1
+  get
+  :pocitej
+  sayasc c
+  counter inc
+  counter ifl l goto pocitej
+  if not (eof) goto hlavni
+  say Kontroln¡ sou‡et souboru A.TXT je
+  total
+  Jo a jestli nev¡te, co je to L v p©¡kazu "COUNTER IF", tak to jsem si
+  teƒ uvˆdomil, ‘e by vlastnˆ byla pot©eba testovat Counter s d‚lkou
+  ©etˆzcov‚ pamˆti, tak‘e L bude v‘dy d‚lka ©etˆzcov‚ pamˆti. A podm¡nka
+  asi nebude "pokud je Counter >= N", ale sp¡¨ "pokud Counter <= N". Snad
+  to bude lep¨¡.
+- A tak ne. Rozhodl jsem se, ‘e podm¡nky budou dvˆ - IFG a IFL. V¡c si ale
+  p©e‡tˆte v n povˆdˆ.
+- Teƒ jsem s hr–zou zjistil, ‘e Eur celou tu dobu obsahoval p©¡kaz COPY,
+  ale ten nikdy nemohl fungovat, proto‘e hled  na disku program COPY.EXE,
+  kter˜ m  kop¡rov n¡ zajistit. No co se d  dˆlat, budu ho muset udˆlat.
+  Snad se u toho nep©ed©u.
+- Pokud byl u p©¡kazu REN zad n jenom jeden parametr (co‘ je chyba), Eur
+  p¡pl, ne‘ chybu vyslovil. Nyn¡ je p¡pnut¡ zru¨eno.
+- Z ‡innosti byly vy©azeny p©¡kazy MEM, READ a TYPE. Prvn¡ zav dˆl pamˆŸov˜
+  editor, dal¨¡ dva ‡tec¡ program READ.EXE. Je to stejnˆ jedno, proto‘e ty
+  programy si m–‘ete z Euru spustit stejnˆ, akor t ‘e nemaj¡ p©¡ponu .EXE a
+  nejsou tak sou‡ st¡ syst‚mov‚ho vybaven¡. Do syst‚mov‚ho vybaven¡ pat©¡
+  pouze CHKDSK.EXE, COPY.EXE, EUR_HLP.EXE a SORT.EXE.
+- Vy©azeny p©¡kazy MBASIC a GRAPH (stejn˜ probl‚m jako p©edchoz¡ bod)
+- Je to zvl ¨tn¡, co jsem to za zmatk ©e. Zase v n povˆdˆ u p©¡kazu MSRfunc
+  bylo naps no, ‘e se m–‘e vlo‘it nˆkolik funkc¡ najednou a ‘e do pamˆti
+  Total se zaznamen  v˜sledek naposledy vykonan‚ funkce. No a v programu to
+  vypadalo v¨elijak, tak nap–l. Nejd©¡v tam byl test na prvn¡ znak
+  parametru, ale pak jako kdyby to bylo rozdˆlan˜ nebo co. No a nav¡c ty
+  v˜sledky se do pamˆti Total p©i‡¡taly, a to je p©ece kravina. No a tak u‘
+  se bere jenom prvn¡ p¡smeno parametru a hodnoty se do Totalu norm lnˆ
+  zaznamen vaj.
+- U p©¡kazu KEYB jsem zase na¨el u chyby p¡pnut¡, tak u‘ je to pry‡.
+- Na po‡ tku, kdy‘ Eur nastartoval, byla ©etˆzcov  pamˆŸ naplnˆna ©etˆzcem
+  "No message". Nyn¡ se regul‚rnˆ vy‡ist¡ a neobsahuje nic.
+- Opravena skryt  chyba, kdy Eur nebral posledn¡ znak v promptu, pokud ten
+  nebyl sou‡ st¡ k¢du s dolarem. Norm lnˆ byla © dka "$N$G", tak se to
+  nepoznalo.
+- Teƒ jsem udˆlal to, ‘e v¨echny testy v podm¡nk ch IF jsou prov dˆny bez
+  ohledu na velikost p¡smen.
+- No, to byla teda pˆkn  fu¨ka, ale e¨tˆ ‘e to u‘ je hotov˜. A co? No p©ece
+  to, kv–li ‡emu jsem se t¡mhle programem vlastnˆ za‡al zab˜vat. Na dne¨ek
+  jsem si dal z vazek, ‘e mus¡m rozchodit p©¡kaz GOTO. No a ten u‘ chod¡.
+  Vlastnˆ to bylo zp–sobeno takovou blbost¡, ‘e kdy‘ by ten p©¡kaz byl o
+  samotˆ, tak by fungoval, ale kdy‘ byl t©eba v podm¡nce IF, tak z t˜
+  rutiny, kter  podm¡nku zpracov vala, se znovu zavolala rutina, kter 
+  zpracov v  v¨echny p©¡kazy (to je je¨tˆ v po© dku), no a kdy‘ skon‡ila,
+  skon‡ila i rutina podm¡nkov , ale ten p©¡kaz z–stal platn˜ a prostˆ se to
+  GOTO provedlo podruh˜, tentokr t ale se ¨patn˜m parametrem. Tohle
+  ohro‘ovalo v¨echny p©¡kazy, kter˜ ze sebe volaj p©¡kaz, jako "IF",
+  "STRFUNC EXEC", "COUNTER IF" a tak. No tak‘e ta d vka k Euru u‘ docela
+  funguje, jenom takov˜ mali‡kosti musim doladit.
+- P©¡kaz SQR p©ejmenov n na ROOT, a to proto, ‘e SQR je zkratka ze "Square
+  Root", co‘ je druh  odmocnina a tenhle p©¡kaz um¡ i t©et¡ a vy¨¨¡
+  odmocniny.
+- A zase dal¨¡ zmatky. V n povˆdˆ se psalo, ‘e p©¡kaz CHR vyslov¡ a do
+  ©etˆzcov‚ pamˆti ulo‘¡ znak reprezentovan˜ ASCII hodnotou parametru. V
+  praxi se v¨ak dan˜ znak jen ulo‘il a tak je to i spr vn‚. Pro‡ by se mˆl
+  vyslovovat? Kdy‘ jsem si teƒ proj¡‘dˆl tu demonstra‡n¡ d vku a koukal, co
+  je kde v rozporu s novou verz¡, zjistil jsem, ‘e bych pot©eboval do
+  ©etˆzcov‚ pamˆti p©idat mezeru, ale jeliko‘ Eur neohrani‡uje parametry
+  t©eba apostrofy nebo uvozovkami, nelze po© dnˆ vlo‘it mezeru na konec
+  © dku. A nebo by to asi ¨lo a ta d vka j¡ tam asi mˆla, kdy‘ jsem j¡
+  dˆlal na Eurece, ale na PC, kde dˆl m teƒ v¨echno, to textov‚ editory
+  nepovol¡. A tak jsem i pro p©¡padn‚ dal¨¡ probl‚my udˆlal to, ‘e CHR bude
+  dan˜ znak do pamˆti p©id vat. Je to ur‡itˆ lep¨¡ ne‘ furt opakovanˆ pamˆŸ
+  z lohovat a pak j¡ vracet a tak p©ipojovat dal¨¡ text.
+- Teƒ jsem udˆlal takovou dobrou zmˆnu, ‘e kdy‘ se p©¡kaz–m MUL a DIV
+  nezad  parametr, bere se 2. D©¡v bylo v‘dy 1, nebyl-li parametr, ale teƒ
+  jsem usoudil, ‘e u n soben¡ a dˆlen¡ je to blbost, proto‘e to nem  ‘ dnej
+  efekt. Takhle bude dvojka dobr , kdy‘ bude parametr >32767 a u‘ nep–jde
+  SHL a SHR.
+- P©e‡¡slov ny polo‘ky u p©¡kazu PUT.
+- To, co plat¡ novˆ pro p©¡kazy MUL a DIV nyn¡ plat¡ i pro p©¡kazy PWR a
+  ROOT.
+- Teƒ jsem zjistil, ‘e pokud se do podm¡nky IF dalo jako koment © kl¡‡ov‚
+  slovo EOF, tak se nemohla pou‘¡t negace. Tak u‘ je to opraven˜.
+- Povedla se mi dobr  vˆc, a to takov , ‘e funguje spou¨tˆn¡ d vek z d vek.
+  D©¡v bylo v n povˆdˆ ps no, ‘e to nen¡ doporu‡ov no, vlastnˆ to ani
+  ne¨lo, ale teƒ jsem to udˆlal a nen¡ tedy pot©eba nic jako CALL v
+  MS-DOSu.
+- Zmˆnˆno form tov n¡ n povˆdy. Nˆkde bylo t©eba 5 mezer a to je blbost.
+
+
+Intern¡ z le‘itosti:
+- A‘ doteƒka se v‘dy p©¡kazov  © dka konvertovala na mal  p¡smena (pro‡, to
+  u‘ fakt nev¡m), nyn¡ se konvertuje na p¡smena velk . Je to lep¨¡, proto‘e
+  s m Pascal podporuje p©evod znaku na velk  p¡smena a i jinak se t¡m lecos
+  u¨et©¡.
+- V p©¡kazu CALL se d©¡v v¨echny funkce volaly instrukc¡ CALL. To v¨ak
+  ztr c¡ smysl a tak jsem p©ikro‡il k prost‚mu JP. Tak‚ program
+  DATABASE.COM se nyn¡ zav d¡ podprogramem LOAD, tak‘e se tam snad i nˆjak‚
+  chyby o¨et©¡.
+- Kdy‘ jsem v p©¡kazu CALL chtˆl, aby v¨echny ‡ty©i kurzorov‚ kl vesy
+  stisknut‚ dohromady vyply Eureku, vy¨el jsem z toho, ‘e jak˜koliv p©¡stup
+  na port 184 Eureku vypne. No a tak jsem jeho hodnotu vypsal proceduru
+  WRITELN. P©irozenˆ se v¨ak nic neozvalo. No a tak jsem si ©ekl, ‘e to je
+  p©ece blbost vypisovat to, kdy‘ se ni‡eho nedo‡k m, sta‡¡, kdy‘ provedu
+  jednu OUT instrukci, kter  na ten port cokoliv zap¡¨e. No, ur‡itˆ
+  takovejch 20 bajt– jsem t¡m u¨et©il.
+- No a dal¨¡ minioptimalizace: m¡sto instrukce JP 0 ukon‡¡m program
+  instrukc¡ RST 0.
+- No a spousta jin˜ch optimalizac¡.
+
+
+Zmˆny od verze 6.1 do verze 6.11:
+- Kompletnˆ p©eps n program pro ‡ten¡ n povˆdy. D©¡ve se ‡etl text n povˆdy
+  od za‡ tku do konce. Teƒ si buƒ m–‘e ‡lovˆk vy‘ dat n povˆdu k p©¡kazu
+  p©ips n¡m parametru "/?" za jeho jm‚no a nebo spustit n povˆdu p©¡kazem
+  HELP, na‡e‘ Eur na‡te index n povˆdy ze souboru EUR_HLP.INX a vy m te
+  n slednˆ mo‘nost vybrat si kter˜koliv p©¡kaz kurzorov˜mi ¨ipkami. Po
+  stisku kl vesy F8 bude p©¡kaz vyhled n a n povˆda k nˆmu bude p©e©¡k na.
+  Takto si m–‘ete naj¡t n povˆdu k nˆkolika p©¡kaz–m bez nutnosti spou¨tˆt
+  n povˆdu znovu.
+- Doplnˆna n povˆda k p©¡kazu INTMSG
+- P©esunuty nˆkter‚ hl ¨ky v souboru EUR.MSG
+- Provedeny tyto zmˆny v z pisn¡ku (p©¡kaz CREATE):
+  1. Po zad n¡ p©¡kazu ".b" m te nyn¡ mo‘nost editovat obsah p©edchoz¡
+     © dky. V p©edchoz¡ch verz¡ch v m Eur nab¡zel st le jen pr zdnou © dku
+     a vy jste museli napsat celou © dku s opravami znovu.
+  2. Nyn¡ Eur vyslovuje ‡¡slo © dku pouze po zaps n¡ nov‚ho textu.
+- P©id ny dva nov‚ p©¡kazy, a to CONFIRM a ABORT. V¡ce v n povˆdˆ.
+- Nˆkter‚ podprogramy p©esunuty do p©ekryvn‚ho modulu EUR.000
+- U p©¡kazu FORMAT doplnˆna v˜zva pro vlo‘en¡ syst‚mov‚ diskety po
+  dokon‡en¡ form tov n¡
+- Pokud se v p©¡kazu syst‚mu pou‘ije kl¡‡ov‚ slovo FILENAME a u‘ivatel zad 
+  nam¡sto jm‚na souboru jen otazn¡k nebo masku, vyvol  se funkce "adres ©
+  disku" a u‘ivatel si m–‘e vybrat soubor ze seznamu nab¡zen˜ch.
+- Provedena drobn  optimalizace, tak‘e nyn¡ se jm‚no p©¡kazu nep©ed v 
+  programu EUR_HLP.EXE v souboru, ale na p©¡kazov‚ © dce. P©ece jen,
+  zbyte‡n‚ hrab n¡ na disk zabere nˆjak˜ ten ‡as.
+- Jak jsem tedy objevil tu fintu, jak p©ed vat v Pascalu p©¡kazov‚ © dky,
+  p©idal jsem tuto mo‘nost i na samotnou © dku syst‚mu, aby u‘ivatel mohl
+  spou¨tˆt programy s parametry.
+- Dal¨¡ optimalizace syst‚mu, hlavnˆ za £‡elem zvˆt¨en¡ prostoru v pamˆti
+- Dal¨¡ £pravy n povˆdy, hlavnˆ byla £plnˆ p©eps na n povˆda k p©¡kazu CALL
+- Vypu¨tˆna mo‘nost p©¡kazu CALL volat podprogramy na zadan‚
+  adrese
+- Z p©¡kazu CALL je¨tˆ odebr no kl¡‡ov‚ slovo RET, proto‘e je p©ece blbost,
+  aby se syst‚m jen tak vracel, kdy‘ vlastnˆ nic volat nechtˆl
+

@@ -1,0 +1,80 @@
+                         U‘ite‡n‚ rutiny
+
+
+Programujete alespo¤ ob‡as v Assembleru a chyb¡ v m komfort, na kter˜ jste zvykl¡ z vy¨¨¡ch programovac¡ch jazyk–? Pokud nejsou obˆ podm¡nky splnˆny, nem  pro v s n sleduj¡c¡ text v˜znam!
+
+
+Zde uv d¡m jednu zaj¡mavou a velice efektivn¡ rutinu, kterou jsem na¨el v k¢du aplikace Hudebn¡ editor. C¡lem t‚to rutiny je p©ev‚st ¨estn ctibitovou hodnotu ve tvaru ASCII ©etˆzce na ‡¡selnou reprezentaci v bin rn¡m tvaru.
+
+Jm‚no: Val16
+Vstup: DE = ukazatel na ASCIIZ ©etˆzec (tvar "xxxxx",0)
+V˜stup: HL = v˜sledn  hodnota
+Val16: ; za‡ tek rutiny
+Ld HL,0000H ; inicializuj HL na nulu
+Loop:
+Ld A,(De) ; vyjmi znak z adresy v DE
+Cp '0' ; Je to ‡¡slice?
+Ret C ; Ne, n vrat s nulou v HL a nastaven˜m p©¡znakem Carry
+Cp ':' ; test i na druhou stranu ASCII tabulky od '9' v˜¨
+Ret NC ; Tento znak nen¡ ‡¡slice, vraŸ HL=0 a Carry=0
+Push HL ; z lohuj HL
+Add HL,HL ; c¡lem tˆchto ADD instrukc¡ je vyn sobit HL deseti
+Add HL,HL
+Pop BC ; vylov HL do BC
+Add HL,BC
+Add HL,HL
+Sub '0' ; p©eveƒ ASCII ‡¡slici na bin rn¡ ‡¡slo
+Add A,L ; p©idej ji k ni‘¨¡mu © du v˜sledku
+Ld L,A
+Ld A,H ; zvy¨ © d ‡¡sla, pokud do¨lo k p©ete‡en¡
+AdC A,0 ; Tady!
+Ld H,A ; nyn¡ u‘ je cifra kompletnˆ p©i‡ten 
+Inc De ; zvy¨ ukazatel na dal¨¡ cifru
+JR Loop ; jdi znovu
+
+Pozn mky:
+1. Tato rutina nen¡ asi ta nejlep¨¡. Ur‡itˆ by se dala upravit,    to u‘ je ale na v s. Jej¡ hlavn¡ nev˜hoda spo‡¡v  v tom, ‘e je    tak jednoduch , ‘e neobsahuje spr vn‚ o¨et©en¡, pokud nastane    chyba v ‡¡seln‚ konstantˆ. Rutina nap©¡klad nedok ‘e    rozhodnout, zda ©etˆzec ‡¡slic obsahuje jen spr vn‚ znaky.    Nap©¡klad ©etˆzce "500" a "500ABCD" budou p©elo‘eny v‘dy jako    500.
+2. Pokud se v m zd  divn‚, ‘e instrukce JR sk ‡e rovnou a    neobsahuje ‘ dn˜ podm¡nˆn˜ skok, je to t¡m, ‘e konec prov dˆn¡    rutiny se vyvol  na jej¡m za‡ tku, kde se testuje znak na    ‡¡slici. Je to neobvykl‚, ale tak‚ to jde. Ur‡itˆ je to    nejrychlej¨¡ zp–sob, jak se z cyklu dostat.
+3. Jak vid¡te, rutina je cel  okomentovan . Je to t¡m, ‘e v n¡    nen¡ instrukce, jej¡‘ v˜znam bych nech pal. A‡koliv takov˜ch    instrukc¡ jistˆ p r bude, nikdy jsem se s nimi nesetkal v praxi a    d  se ©¡ct, ‘e Assembleru tak nˆjak rozum¡m. Tak si toho va‘te!
+
+
+N sleduje dal¨¡ rutina, kterou jsem na¨el pro zmˆnu v Diskov˜ch funkc¡ch. Jej¡m £kolem je vyslovit ‡¡slo v HL. Rutina v¨ak pou‘¡v  tak zvl ¨tn¡ a p©itom efektivn¡ algoritmus, ‘e to nen¡ mo‘n‚ vysvˆtlit v koment ©¡ch. Proto aŸ si s t¡m ka‘d˜ pohraje, pokud bude cht¡t. Pro pou‘¡v n¡ to ale nen¡ t©eba, jen sta‡¡ zadat ‡¡slo do HL a pak u‘ jen zavolat rutinu.
+
+Convert:
+Push BC
+Push De
+Push HL
+Ld BC,0FFF6H
+Ld De,0FFFFH
+AddLoop:
+Add HL,BC
+Inc De
+JR C,AddLoop
+SbC HL,BC
+Ex De,HL
+Ld A,H
+Or L
+Call NZ,Convert
+Ld A,E
+Or '0'
+Ld E,A
+Ld C,2
+Call BDOS
+Pop HL
+Pop De
+Pop BC
+RET
+
+
+N sleduj¡c¡ rutina se vyskytuje s mal˜mi obmˆnami v pamˆti EPROM mnohokr t. Jej¡m £kolem je vyslovit ASCIIZ ©etˆzec (©etˆzec zakon‡en˜ znakem 00H), kter˜ bezprost©ednˆ n sleduje vol n¡ rutiny.
+
+Print:
+Pop HL ; dej n vratovou adresu do HL
+Push De ; z lohuj pou‘¡van‚ registry
+Push BC
+Ld BC,0B00H ; B = ‡¡slo za©¡zen¡ (ovl dac¡ panel), C = ‡¡slo funkce
+Call 0C142H ; zavolej slu‘bu BIOSu pro ovl d n¡ za©¡zen¡
+Pop BC ; obnov z lohovan‚ registry
+Pop De
+Jp (HL) ; sko‡ na adresu za ©etˆzcem
+

@@ -1,0 +1,107 @@
+******************* PROGRAM WFP.COM VERZE 4.01*******************
+****************** COPYRIGHT PR SOFT (C) 1996 ******************
+
+
+1. Nˆco mal‚ho na £vod
+
+1.1. €¡m m–‘e tento program poslou‘it?
+
+     Program WFP (zkratka z "Wave File Player") um¡ pracovat se soubory typu .WAV. Tyto soubory obsahuj¡ tzv. k©ivku, kter  vyjad©uje tvar zvukov‚ vlny, nap©. sinusovku. Tyto soubory mohou b˜t jakkoli dlouh‚ (ne v¡ce jak 768K), ale program p©ehraje prvn¡ch 32K. Je to zp–sobeno nedostatkem pamˆti pro zaveden¡ del¨¡ho souboru.
+     Program nejprve prohled  cel˜ adres © a zaznamen  do pamˆti v¨echny soubory s touto extenz¡. Pak tyto soubory set©¡d¡ a za‡ne fungovat jako diskov‚ funkce, tak‘e vyslov¡ jm‚no prvn¡ho souboru v set©¡dˆn‚m seznamu. Extenze .WAV nen¡ vyslovena. Stiskem kl vesy "Nov˜ © dek" m–‘ete zav‚st jak˜koliv z nab¡zen˜ch soubor–. Pomoc¡ tohoto programu m–‘ete tak‚ vytv ©et cel‚ zvukov‚ knihovny.
+
+
+1.2. Programov˜ bal¡k
+
+     Program je zabalen v souboru WFP.ARC, kter˜ si mus¡te programem UNARC.COM rozbalit. Bal¡k obsahuje tyto soubory:
+
+1. WFP.COM - hlavn¡ program
+2. WFP.DOC - tato dokumentace
+3. WFPMENU.EXE - p©ehr va‡ a menu programu
+4. WFPLIB.COM - program pro mixov n¡ sampl–
+5. WFPKEY.COM - p©i©azov n¡ zvuk– kl ves m
+6. demo zvuky
+7. DEMO.SDF - demo soubor pro program WFPKEY.COM, kter˜ m–‘ete zav‚st a zahr t si na kl vesy pro pohyb po textu.
+
+
+
+2. P©¡kazy
+
+     V tomto programu se kromˆ funk‡n¡ kl vesy 8 nepou‘¡vaj¡ ‘ dn‚ funk‡n¡ kl vesy. Jsou zde v¨ak zavedeny z kladn¡ p©¡kazy pro pohyb po adres ©i, zav dˆn¡ soubor– a zmˆnu rychlosti p©ehr v n¡.
+
+2.1. Z kladn¡ p©¡kazy
+
+Lev˜ kurzor = o znak zpˆt
+Prav˜ kurzor = o znak vp©ed
+Horn¡ kurzor = o soubor zpˆt
+Doln¡ kurzor = o soubor vp©ed
+
+2.2. P©¡kaz p©ehr v n¡
+
+     Jak˜koliv soubor typu .WAV, na kter‚m stoj¡ kurzor, lze pomoc¡ kl vesy "Nov˜ © dek" zav‚st do pamˆti. Pokud soubor v pamˆti nen¡, je nahr n z disku, jinak je pouze p©ehr n. P©i zav dˆn¡ se kontroluje obsah hlavi‡ky souboru a existence souboru na disku. M–‘e se toti‘ st t, ‘e z nˆjak˜ch d–vod– vymˆn¡te disketu v mechanice. Pokud soubor nen¡ p©¡mo typu .WAV, program nedovol¡ jeho p©ehr n¡. Hlavi‡ka souboru b˜v  vˆt¨inou p–vodn¡ a kompatibiln¡ s hlavi‡kou sampl– na po‡¡ta‡¡ch typu IBM PC. V˜jimku v¨ak tvo©¡ mixovan‚ knihovny, jejich‘ hlavi‡ka v–bec neodpov¡d  standardn¡mu druhu hlavi‡ky. Tyto mixovan‚ soubory lze na po‡¡ta‡¡ch PC spou¨tˆt pouze tehdy, nedb -li p©ehr va‡ na spr vnost hlavi‡ky.
+     Pokud je sampl del¨¡ ne‘ d‚lka voln‚ pamˆti, program ozn m¡ nˆco jako toto: "Sampl je del¨¡, ne‘ alokovan  pamˆŸ. Stiskni mezern¡k, jestli‘e chce¨ posunout za‡ tek samplu.". Znamen  to, ‘e pokud stisknete mezern¡k, p©ehraje se ta polovina samplu, kter  by se jinak v–bec nemohla v tomto programu zav‚st. S touto druhou polovinou samplu m–‘ete d le pracovat stejnˆ, jako s tou prvn¡.
+
+2.3. P©¡kazy zmˆny tempa a v˜¨ky
+
+     Tyto p©¡kazy se vyvol vaj¡ p¡smeny.
+     Pro z kladn¡ zrychlen¡ zvolte p¡smenko "S". D le po v˜zvˆ programu zapi¨te ‡¡slo v rozsahu 1 a‘ 255. Plat¡, ‘e rychlost 1 je nejpomalej¨¡.
+Pokud se v m v¨ak nezd  proces dosti rychl˜, zvolte p©¡kaz "R" a zadejte hodnotu. Hodnota < 128 zp–sob¡ rychlej¨¡ p©ehr v n¡, jinak se navr t¡ implicitn¡ rychlost.
+     Tˆmito p©¡kazy m–‘ete velmi v˜raznˆ zv˜¨it rychlost p©ehr v n¡. Mus¡te v¨ak po‡¡tat s t¡m, ‘e zvl ¨tˆ p©i zpomalen¡ p©ehr v n¡ se v˜raznˆ zmˆn¡ i v˜¨ka zvuku.
+
+2.4. Opakovac¡ p©¡kaz
+
+     P©¡kazem "O" m–‘ete nastavit po‡et opakov n¡ sampl–. Tato hodnota plat¡ a‘ do nejbli‘¨¡ zmˆny, dokonce i p©i vytv ©en¡ mixovan˜ch sampl–.
+
+2.5. Vytv ©en¡ mixovan˜ch soubor–
+
+     Tyto mixovan‚ soubory lze vytv ©et jen v tomto programu. Obsahuj¡ £ryvky ze sampl–, kter‚ jsou aktivn¡ na disku. Mixov n¡m kousk– zvuk– m–‘eme vytvo©it zvuk, kter˜ bychom jinak museli nasamplovat na po‡¡ta‡i PC, a pak teprve p©ehr vat pomoc¡ Eureky A4.
+     Ka‘d˜ takov˜to mixovan˜ soubor se vytv ©¡ pomoc¡ programu WFPLIB.COM. Tento program vyu‘¡v  indexov˜ soubor ulo‘en˜ na disku. Indexov˜ soubor obsahuje £daje o p©id van‚m samplu.
+     P©¡kazy pot©ebn‚ k vytvo©en¡ mixovan‚ho souboru jsou n sleduj¡c¡:
+p¡smenko "Z" = ur‡en¡ po‡ te‡n¡ zna‡ky: tento p©¡kaz v s po‘ d  o vlo‘en¡ pozice v samplu, od kter‚ za‡¡n  p©id van˜ £ryvek zvuku. Implicitn¡ pozice je 1, tj. od za‡ tku samplu. Pozice je ud na v bytech. Konec £ryvku ozna‡¡me tak, ‘e v m¡stˆ skon‡en¡ £ryvku stiskneme p©i p©ehr v n¡ mezern¡k.
+     Pozn mka: Sampl se v‘dy p©ehr v  od po‡ te‡n¡ pozice do konce. Ur‡¡te-li tedy kone‡nou zna‡ku, mus¡te ihned z znam zapsat, proto‘e p©i dal¨¡m p©ehr n¡ se nastav¡ opˆt kone‡n  zna‡ka na £pln˜ konec.
+P¡smenko "I" = z pis: ka‘d˜ £ryvek ozna‡en˜ zna‡kami mus¡ b˜t spolu s dal¨¡mi £daji o souboru zaps ny do indexov‚ho souboru. Z pis se provede po zvolen¡ tohoto p©¡kazu.
+Potom m–‘ete opustit program WFP a spustit program WFPLIB po stisku p©e©azen‚ kl vesy F7. Po spu¨tˆn¡ programu a zad n¡ jm‚na se dan˜ sampl vytvo©¡.
+     Pozn mka: Pokud m te na disku indexov˜ soubor z p©edchoz¡ho mixov n¡ a chcete vytvo©it £plnˆ jinou knihovnu, sta‡¡ indexov˜ soubor jednodu¨e vymazat v diskov˜ch funkc¡ch nebo v adres ©i disku. Pokud byste soubor nevymazali, £ryvky by se p©id valy st le na jeho konec.
+
+
+
+
+
+2.6. P©i©azov n¡ zvuk–
+
+     Dal¨¡m dopl¤kem je program WFPKEY.COM. Tento program umo‘¤uje podle va¨eho p© n¡ jednotliv˜m kl ves m kl vesnice p©i©adit zvuky.
+     Po spu¨tˆn¡ se program zept , zda chcete zav‚st d©¡ve ulo‘en‚ nastaven¡. Pokud ano, do pamˆti se nahraje hodnota kl vesy a jm‚no zvuku k n¡ p©i©azovan‚ho.
+     AŸ jste tuto mo‘nost zvolili ‡i zam¡tli, program bude po‘adovat stisk kl vesy a jm‚no p©i©azovan‚ho samplu. Pokud nebudete cht¡t d le p©i©azovat, po v˜zvˆ "Zadej jm‚no p©i©azovan‚ho samplu" stisknete p©¡kaz "AHOJ". D le je na v s, zda ulo‘¡te aktu ln¡ p©i©azen¡ nebo ne. Po nahr n¡ v¨ech sampl– m–‘ete ma‡kat kl vesy a Eureka bude hr t. PamˆŸ pojme celkem a‘ 36K sampl–.
+Pozn mka: Bude-li po‘adovat program jm‚no souboru typu .SDF nebo .WAV, m–‘ete nam¡sto jm‚na zapsat otazn¡k a pak vybrat soubor v adres ©i disku.
+
+
+3. Upozornˆn¡
+
+     Tento program nen¡ jedin˜m, kter˜ mus¡te m¡t. Pot©ebujete:
+1. WFP.COM - program prohled  adres ©, zaznamen  jm‚na sampl– a zavede p©ehr va‡.
+2. WFPMENU.EXE - program obsahuj¡c¡ menu programu a povely pro p©ehr v n¡.
+3. WFPLIB.exe a WFPKEY.COM - mˆly by b˜t sou‡ st¡ v˜bavy pro pr ci se samply v tomto prost©ed¡, ale pokud nebudete nikdy cht¡t vytv ©et mixovan‚ samply a p©i©azovat samply kl ves m, nemus¡te si je kop¡rovat.
+
+
+4. Chyby
+     Pokud se objev¡ chyba, vˆt¨inou spad  do kategorie chyb v mi zavinˆn˜ch. Jsou to n sleduj¡c¡ chyby:
+"Nenalezen program WFPMENU.EXE"
+     Program MENU.EXE mus¡ b˜t na disku p©¡tomen spolu s programem WFP.COM a s p©ehr van˜mi samply. ’ dn˜ z tˆchto program– nesm¡ b˜t p©ejmenov n.
+"CHYBA na disku"
+     Pokud nen¡ program spou¨tˆn z velmi vadn‚ho disku, p©¡‡inou b˜v  chr nˆn  disketa.
+"Chyba disku"
+     Program ukl d  jm‚na sampl– do souboru, kter˜ je pot‚ p©e‡ten a z disku vymaz n. Tato chyba v s upozorn¡, ‘e nem te na disku dostatek m¡sta pro ulo‘en¡ jmen. Obvykle sta‡¡ 2 kilobyte.
+"Vymˆnˆn  disketa"
+     bˆhem ‡innosti programu byste mˆli m¡t v mechanice jen tu jednu disketu. Chyba se objev¡ tehdy, nem–‘e-li program naj¡t soubor, kter˜ p©edt¡m na¨el.
+"Soubor nenalezen"
+     Chyba se obvykle vyskytuje v programu WFPKEY.COM v p©¡padˆ, ‘e zapsan˜ sampl nebyl nalezen, anebo jste p©ed zad n¡m jm‚na samplu vymˆnili disketu.
+"I/O / RUN-TIME ERROR XX, pc=XXXXprogram aborted"
+     Toto jsou chyby programov‚, po kter˜ch se program ukon‡¡. Tyto chyby by se nemˆly v programu vyskytnout. Objev¡-li se v¨ak, kontaktujte mne na ‡¡sle (0417) 936,193 nebo p¡semnˆ na adrese:
+     Petr žeh k
+     Na Vypichu 159
+     417 25  Laho¨Ÿ
+
+
+5. A naz vˆr p r technick˜ch £daj–
+     Program lze pou‘¡t na po‡¡ta‡¡ch s procesorem Hitachi 64180 pro Eureku standard. Program vyu‘¡v  CCA 44K RAM. P©i prohled v n¡ adres ©e vyu‘¡v  slu‘eb BDOSu a pro p©ehr v n¡ soubor– je vyu‘it p©evodn¡k DAC (Digital to Analogue Converter). Z osmi port– v rozsahu $88 - $8F je vyu‘it port $88. P©i ‡ten¡ z disku se vyu‘¡v  techniky sekven‡n¡ho p©¡stupu. P©i ozna‡ov n¡ konce £ryvku samplu se vyu‘¡v  techniky skenov n¡ portu $89 pro informaci, jestli byl stisknut mezern¡k. Tento port v¨ak obsahuje status braillsk‚ kl vesnice, tak‘e stisk mezern¡ku na p©ipojen‚ extern¡ kl vesnici nem  ‘ dn˜ £‡inek. Pokud by se v¨ak vyu‘ilo skenov n¡ p©ijat˜ch znak– z jak‚hokoliv ovl dac¡ho za©¡zen¡, proces p©ehr v n¡ by byl rozhodnˆ pomalej¨¡.
+Program byl naps n v Turbo Pascalu s vyu‘it¡m assembleru.
+
