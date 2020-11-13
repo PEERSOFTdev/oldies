@@ -35,7 +35,7 @@ $C1);
 end;
 begin
 assign(f,'a4rom.dmp');
-{$i-} rewrite(f); {$i+]
+{$i-} rewrite(f); {$i+}
 if ioresult>0 then begin
 writeln('unable to create dump file');
 halt;
