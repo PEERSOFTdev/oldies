@@ -123,8 +123,8 @@ parametr, program se na jm‚no zept  s m.
 
 DISKEDIT - skvˆl˜ disk editor
 Tento program nen¡ p–vodnˆ m  pr ce. Ale je fakt, ‘e bez m‚ho p©i‡inˆn¡ by se
-mezi u‘ivatele nikdy nedostal. Tato verze programu byla p–vodnˆ jenom
-demonstra‡n¡, tedy i volnˆ ¨¡©iteln . J  jsem ten program cracknul, tak‘e
+mezi ‡esk‚ u‘ivatele nikdy nedostal. Tato verze programu byla p–vodnˆ jenom
+demonstra‡n¡, tedy i volnˆ ¨i©iteln . J  jsem ten program cracknul, tak‘e
 m¡sto p–vodn¡ho maxima dvaceti stop u‘ jich je mo‘n‚ prohl¡‘et a editovat
 pln˜ch 160. Taky jsem vylep¨il to, ‘e kdy‘ se prohl¡‘¡ disketa a zjist¡ se
 chyba a u‘ivatel d  volbu "A" (p©eru¨it operaci), nyn¡ to udˆl  to, co psali
@@ -1478,9 +1478,7 @@ Tak, a m te to za sebou! Tento seznam by v m mˆl podat informace o
 souborech v tomto bal¡ku. A proto‘e se z©ejmˆ chyst te opustit tento
 dokument, nezb˜v , ne‘ v m pop© t p©¡jemn‚ chv¡le s m˜mi programy. Vˆ©¡m,
 ‘e se v m alespo¤ nˆkter‚ budou l¡bit. Pokud budete m¡t nˆjak‚ n pady nebo
-p©ipom¡nky, m–‘ete mi zavolat na ‡¡slo
-604-860877
-nebo mi napsat na tuto e-mailovou adresu:
-rehakp@volny.cz
+p©ipom¡nky, m–‘ete mi napsat na tuto e-mailovou adresu:
+peersoft@seznam.cz
 
 
