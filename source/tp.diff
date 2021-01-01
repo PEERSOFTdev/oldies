@@ -1,0 +1,11 @@
+--- D:\OneDrive\Backups\Development\WorkingCopy\builds\A4emul\bin\a\2\tp.hex	Tue Dec 29 21:01:24 2020
++++ D:\OneDrive\Backups\Development\WorkingCopy\builds\A4emul\bin\a\2\tps.hex	Tue Dec 29 21:02:06 2020
+@@ -508,7 +508,7 @@
+ 1fb0	65 6e 6f 75 67 68 20 6d  65 6d 6f 72 79 00 cd 01
+ 1fc0	02 0d 0a 50 72 6f 67 72  61 6d 20 61 62 6f 72 74
+ 1fd0	65 64 0d 0a 00 3a d8 00  b7 ca e6 20 c3 00 00 e1
+-1fe0	d1 d1 e9 c3 2e 21 c3 00  00 2a 06 00 22 ac 5a c1
++1fe0	d1 d1 e9 c3 2e 21 c3 00  00 21 00 c0 22 ac 5a c1
+ 1ff0	f9 c5 11 00 fc 19 22 cf  26 21 79 5c 01 00 00 cd
+ 2000	65 03 cd 0b 03 cd 6c 02  c3 85 02 45 6e 74 65 72
+ 2010	20 6e 61 6d 65 20 6f 66  20 70 72 6f 67 72 61 6d
