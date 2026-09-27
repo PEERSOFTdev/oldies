@@ -1,184 +1,1 @@
-program DupDisk;
-type strn=string[8];
-buftype=array[0..maxint] of byte;
-var temp:array[1..128] of byte;
-buf:buftype;
-tbuf:array[0..8191] of byte absolute $D000;
-bufinx,tbufinx,track,sector:integer;
-code,begintrack,beginsec:byte;
-fullbuf:boolean;
-FUNCTION WrProt:BOOLEAN;
-VAR Protection:BOOLEAN;
-BEGIN
-InLine(
-$01/$01/$09/
-$CD/$42/$C1/
-$E6/$40/
-$28/$02/
-$3E/$01/
-$32/Protection
-);
-WrProt:=Protection;
-END;
-procedure setsec;
-begin
-InLine(
-$ED/$4B/track/
-$CD/$1E/$C1/
-$ED/$4B/sector/
-$CD/$21/$C1);
-end;
-procedure rsdrive;
-begin
-InLine(
-$0E/$0D/
-$CD/$05/$00);
-end;
-function getkey:char;
-begin
-getkey:=upcase(chr(bios(2)));
-end;
-procedure handle(var code:byte);
-var ch:char;
-begin
-case code of
-1: writeln('Vadn'#152' disk;');
-2: writeln('Chr'#160'n'#136'n'#160' disketa;');
-3: writeln('Disk nen'#161' zalo'#145'en;');
-4: writeln('baterie je slab ;');
-end;
-repeat
-writeln('P'#169'eru'#168'it, Znovu, Ignoruj');
-ch:=getkey;
-until (ch in ['P','Z','I']);
-case ch of
-'P': code:=1;
-'Z': code:=2;
-'I': code:=3;
-end;
-end;
-function readsec:byte;
-var errcode:byte;
-begin
-InLine(
-$CD/setsec/
-$CD/$27/$C1/
-$32/errcode);
-if errcode>0 then handle(errcode);
-readsec:=errcode;
-end;
-function writesec:byte;
-var errcode:byte;
-begin
-InLine(
-$CD/setsec/
-$0E/$02/
-$CD/$2A/$C1/
-$32/errcode);
-if errcode>0 then handle(errcode);
-writesec:=errcode;
-end;
-procedure inc_sec_count;
-begin
-sector:=succ(sector);
-if sector=40 then begin
-track:=succ(track);
-sector:=0;
-end;
-end;
-procedure insertdisk(disktype:strn);
-var b:boolean;
-begin
-repeat
-writeln('Vlo'#145' ',disktype,' disk');
-bios(2);
-b:=wrprot;
-if (disktype='zdrojov'#152) and not b then
-writeln('zdrojov'#152' disk nen'#161' chr'#160'n'#136'n proti z'#160'pisu');
-until ((disktype='zdrojov'#152) and b) or (disktype='c'#161'lov'#152);
-rsdrive;
-end;
-Procedure GenError(errortype,code:byte);
-begin
-InLine(
-$ED/$5B/code/
-$E1/
-$22/$CE/$00/
-$3A/errortype/
-$FE/$01/
-$CC/$7B/$20/
-$FE/$02/
-$CC/$70/$20/
-$FE/$03/
-$CC/$59/$20/
-$FE/$04/
-$CC/$A9/$20);
-end;
-begin
-writeln('DupDisk verze 2.0, program pro kop'#161'rov'#160'n'#161' cel'#152'ch disket');
-writeln('COPYRIGHT (C) 1996-97 Petr '#169'eh'#160'k');
-InLine($3E/$70/$ED/$39/$38);
-writeln('pozor! po zapo'#135'et'#161' kop'#161'rov'#160'n'#161' se sma'#145'ou');
-writeln('data ze z'#160'znamn'#161'ku, telefonn'#161'ho seznamu a di'#160#169'e.');
-writeln('stiskni mezeru chce'#168'-li opravdu pokra'#135'ovat.');
-if bios(2)<>32 then bdos(0);
-insertdisk('zdrojov'#152);
-track:=0;
-sector:=0;
-repeat
-
-bios(11, addr(temp));
-beginsec:=sector;
-begintrack:=track;
-bufinx:=0;
-tbufinx:=0;
-fullbuf:=false;
-repeat
-repeat
-code:=readsec;
-until code<>2;
-if code=1 then generror(2,$04);
-if code=3 then
-if not fullbuf then bufinx:=bufinx+128
-else tbufinx:=tbufinx+128
-else begin
-if not fullbuf then begin
-move(temp,buf[bufinx],$80);
-bufinx:=bufinx+$80;
-end
-else begin
-move(temp,tbuf[TBUFINX],$80);
-tbufinx:=tbufinx+$80;
-end;
-end;
-inc_sec_count;
-if bufinx=$8000 then fullbuf:=true;
-until tbufinx=8192;
-bufinx:=0;
-fullbuf:=false;
-tbufinx:=0;
-insertdisk('c'#161'lov'#152);
-track:=begintrack;
-sector:=beginsec;
-bios(11, addr(temp));
-repeat
-if not fullbuf then begin
-move(buf[bufinx],temp,$80);
-bufinx:=bufinx+$80;
-end
-else begin
-move(tbuf[TBUFINX],temp,$80);
-tbufinx:=tbufinx+$80;
-end;
-repeat
-code:=writesec;
-until code<>2;
-if code=1 then generror(2,$F0);
-inc_sec_count;
-if bufinx=$8000 then fullbuf:=true;
-until tbufinx=8192;
-insertdisk('zdrojov'#152);
-until (track=160) and (sector=0);
-writeln('Duplik'#160't vyhotoven.');
-bdos(0);
-end.
+program dupdisk;type strn=string[8];bufrec=recordad:integer;bank:byte;bufsize,datasize:integer;end;disktype=(source,target);const disktypestr:array[disktype] of strn=('zdrojov˜','c¡lov˜');var temp:array[1..128] of byte;buf:array[0..$6FFF] of byte;buffers:array[1..4] of bufrec;bufcount,bufinx,lastbuf:byte;inx,track,sector:integer;code:byte;begintrack,beginsec:byte;fullbuf,eod:boolean; {EOD = End Of Disk}function wrprot:boolean;var protection:boolean;begininline($01/$01/$09/$cd/$42/$c1/$e6/$40/$28/$02/$3e/$01/$32/protection);wrprot:=protection;end;procedure setsec;begininline($c5/$ed/$4b/track/$cd/$1e/$c1/$ed/$4b/sector/$cd/$21/$c1/$c1);end;procedure rsdrive;begininline($c5/$0e/$0d/$cd/$05/$00/$c1);end;function getkey:char;begingetkey:=upcase(chr(bios(2)));end;procedure handle(var code:byte);var ch:char;begincase code of1: writeln('Vadn˜ disk;');2: writeln('Chr nˆn  disketa;');3: writeln('Disk nen¡ zalo‘en;');4: writeln('Baterie je slab ;');end;repeatwriteln('P©eru¨it, Znovu, Ignoruj');ch:=getkey;until (ch in ['P','Z','I']);code:=pos(ch,'PZI');end;function readsec:byte;var errcode:byte;begininline($cd/setsec/$c5/$e5/$01/temp/$cd/$24/$c1/$cd/$27/$c1/$32/errcode/$e1/$c1);if errcode>0 then handle(errcode);readsec:=errcode;end;function writesec:byte;var errcode:byte;begininline($cd/setsec/$c5/$e5/$01/temp/$cd/$24/$c1/$0e/$01/$cd/$2a/$c1/$32/errcode/$e1/$c1);if errcode>0 then handle(errcode);writesec:=errcode;end;procedure inc_sec_count;beginsector:=succ(sector);if sector=40 then begintrack:=succ(track);sector:=0;eod:=((track=160) and (sector=0));end;end;procedure insertdisk(dt:disktype);var b:boolean;beginrepeatwriteln('Vlo‘ ',disktypestr[dt],' disk');bios(2);b:=wrprot;if (dt=source) and not b thenwriteln('Zdrojov˜ disk nen¡ chr nˆn proti z pisu');until (dt=target) or b;rsdrive;end;procedure findram;var rampages:array[1..2] of byte;beginInLine($F5/$C5/$D5/$E5/$3E/$35/$11/RAMPAGES/$21/$00/$D0/$ED/$39/$38/$77/$06/$0B/$80/$34/$10/$FD/$BE/$28/$01/$AF/$12/$13/$ED/$38/$38/$C6/$08/$FE/$45/$20/$E7/$E1/$D1/$C1/$F1);bufcount:=0;for bufinx:=1 to 2 do if rampages[bufinx]<>0 then beginbufcount:=succ(bufcount);with buffers[bufcount] do beginbank:=rampages[bufinx] shr 4;ad:=rampages[bufinx] and $0F shl 12;bufsize:=$8000;end;end;bufcount:=succ(bufcount);with buffers[bufcount] do beginbank:=5;ad:=$D000;bufsize:=$2000;end;bufcount:=succ(bufcount);with buffers[bufcount] do beginbank:=5;ad:=addr(buf);bufsize:=$7000;end;end;procedure dma0move(src,dest,bytecount:integer;srcbank,destbank:byte);begininline($f5/$e5/$d5/$c5/$2a/src/$ed/$5b/dest/$ed/$4b/bytecount/$ed/$01/$27/$ed/$09/$26/$ed/$11/$24/$ed/$19/$23/$ed/$21/$21/$ed/$29/$20/$3a/srcbank/$ed/$39/$22/$3a/destbank/$ed/$39/$25/$3e/$02/$ed/$39/$31/$ed/$38/$30/$e6/$ef/$f6/$40/$ed/$39/$30/$c1/$d1/$e1/$f1);end;function calcpercent:integer;begincalcpercent:=trunc((track*40+sector)/6400*100);end;begin {main}findram;writeln('DupDisk verze 3.0, program pro kop¡rov n¡ cel˜ch disket');writeln('copyright (c) 1996-2009 PEERSOFT, v¨echna pr va vyhrazena.');track:=0;sector:=0;repeatinsertdisk(source);bufinx:=1;begintrack:=track;beginsec:=sector;fullbuf:=false;eod:=false;inx:=0;repeatrepeatcode:=readsec;until code<>2;if code=1 then beginwriteln('Proces kop¡rov n¡ byl p©ed‡asnˆ p©eru¨en. Aby byl duplik t pou‘iteln˜,');writeln('doporu‡ujeme spustit proces kop¡rov n¡ znovu. Vyskytne-li se tato chyba znovu,');writeln('radˆji zkuste akci nˆkolikr t zopakovat a pot‚ ignorovat, aby byla obnovena');writeln('‡innost programu.');bdos(0);end;if code=3 then fillchar(temp,128,0);inc_sec_count;with buffers[bufinx] do begindma0move(addr(temp),ad+inx,128,5,bank);inx:=inx+$80;if pred(bufsize)-pred(inx)<128 then begindatasize:=inx;inx:=0;bufinx:=succ(bufinx);if bufinx>bufcount then fullbuf:=true;end;end;until fullbuf or eod;insertdisk(target);lastbuf:=pred(bufinx);track:=begintrack;sector:=beginsec;for bufinx:=1 to lastbuf do with buffers[bufinx] do begininx:=0;repeatdma0move(ad+inx,addr(temp),$80,bank,5);inx:=inx+$80;repeatcode:=writesec;until code<>2;if code=1 then beginwriteln('Proces kop¡rov n¡ byl p©ed‡asnˆ p©eru¨en. Duplik t nen¡ £pln˜.');writeln('Jestli‘e byla ohl ¨ena chyba "vadn˜ disk", radˆji vlo‘enou disketu d le');writeln('nepou‘¡vejte pro vytv ©en¡ duplik t–, proto‘e ty by pak nemusely b˜t funk‡n¡.');bdos(0);end;inc_sec_count;until inx=datasize;end;writeln(calcpercent,' % hotovo.');until eod;writeln('Duplik t vyhotoven.');bdos(0);end.
