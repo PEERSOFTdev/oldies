@@ -1,0 +1,1482 @@
+Právě se Vám na disk dostal balík programů firmy PEERSOFT. Protože
+tyto programy byly vyvinuty pro použití s počítačem Eureka A4 a ten je v
+dnešní době již méně používán než dříve, rozhodl jsem se uveřejnit všechny
+zdrojové texty těchto programů!!!!!!!!!!
+
+Celá tato kolekce je rozdělena do adresářů. Najdete zde jak programy, tak i
+jiné soubory, například hudební. Na Eureku je můžete přenést pomocí nějakého
+programu pro tento účel určeného, například EDISK.
+
+Poznámka 0: vy, kteří si stáhnete z Braillnetu 7 archivních balíčků, nemusíte
+nic instalovat, jen vše rozbalit. Až to rozbalíte, bude všechno na jedné
+hromadě, ne v adresářích. Pokud však někdo dostane PC variantu této kolekce,
+bude mít jak instalaci, tak adresáře.
+Poznámka 1: dost dlouho jsem si myslel, že když dostanu PC, tak že to mi
+sežere všechen můj volný čas a na Eureku mi žádný nezbyde. Nejprve tomu tak
+vskutku bylo, ale teď je situace taková, že oba počítače jsou odděleně
+(Eureka doma a PC v Praze). Protože domů jezdím pravidelně, můžu i svůj
+volný čas dělit mezi počítače. Proto se dá předpokládat, že se ještě lecos
+ve zde nabízených programech změní. To však do jisté míry záleží i na vás!
+Poznámka 2: pokud se Vám bude zdát divné, že v některých programech je jako
+autor uveden Petr Řehák a v některých firma PEERSOFT, je to v podstatě
+totéž, protože všechny tyto programy jsem vytvořil já.
+Poznámka 3: pokud se budete divit, jakto že u některých programů není
+zdrojový kód, pak věřte, že se divit nemusíte. To víte, každému se stane
+nejedno neštěstí. V několika případech se právě i mně stalo, že zdrojový kód
+nenávratně zmizel a já byl nucen program přepsat znovu (většinou ne) nebo
+tedy ponechat nejnovější verzi (většinou ale funkční a bez závažných chyb).
+Poznámka 4: tento soubor není nijak upravován. Popisy nejsou se jmény
+souborů zarovnávány, namísto toho jsou jednotlivé záznamy oddělené prázdným
+řádkem.
+Poznámka 5: historie tohoto balíku je velice zajímavá. První verze se dostala
+na svět tak, že jsem prostě všechno sesbíral a hodil to na Braillnet. Pak jsem
+napsal několik dalších programů a stávající vylepšil. Tak měla vzniknout verze
+druhá. No jo, když vtom bum, prásk, vodešel mi harddisk a s ním obrovská
+spousta dat. Pár prográmků pro překladač Basicu zmizelo nadobro, protože na
+Eurece jsem je smazal a zůstaly tedy jen v PC, ale mnoho dalších věcí se
+zachránit podařilo, protože třeba byly na Eurece. Instalace programů pro PC
+však dopadla o něco hůř.
+
+No takže už Vás nebudu nudit a začnu s tím, co je vlastně nejpodstatnější, no
+však víte. Takže jakmile skončí instalace, v adresáři EUREKA naleznete tyto
+adresáře:
+
+A4LIB_13 - kompletní a také poslední verze knihovny A4LIB, která je mezi
+programátory možná populární. Přináší mnoho podprogramů pro práci se všemi
+komponentami tohoto počítače. Podrobnější informace naleznete v souboru
+README.TXT v tomto adresáři.
+
+COMPROG - adresář plný .COM programů. Je-li pro nějaký program vyhrazen
+zvláštní adresář, je to asi proto, že je zde i samotný dokument nebo data
+nezbytná pro běh programu.
+
+DOC - dokumenty, které nelze jinam zařadit. Nejsou to návody k programům, ale
+dokumenty k úplně jiným věcem.
+
+GRAPHICS - zde jsou obrázky, které jsem nakreslil v mém programu GRAPH.COM .
+Některé z nich jsou docela dobré, jiné za moc nestojí, tedy alespoň podle
+mně. Ale když už to má být kompletní, tak tedy je.
+
+ICONS - tak to je takový trochu úlet. To jsem nasbíral na počítači IBM PC
+ikony z různých her a programů a dal jsem je sem. Hlavně proto, abyste mohli
+pořádně vyzkoušet program ICO97.
+
+M-BAS - zde jsou programy, které pro své spuštění potřebují program
+MBASIC.COM . Tento program je však přítomen i v této kolekci, takže je vše v
+pohodě. Pro ty, kteří program neznají, musím zřejmě popsat, jak spustíte
+nějaký program:
+1. Nejprve spusťte program MBASIC.COM .
+2. Napište příkaz RUN "soubor", kde "soubor" je jméno souboru i s příponou.
+Programy vytvořené tímto překladačem BASICu mají po uložení také příponu
+.BAS, ale já jsem je přejmenoval, aby nedošlo k chybám.
+Příklad: RUN "EDITOR.MBS"
+
+MUSIC - zde jsou jak hudební soubory s příponou .MEL, tak i jiné datové
+soubory pro mé programy. Skladby s příponou .SNG se nahrávají v programu
+SING.COM a skladby s příponou .SAV vlastně nejsou skladby, ale soubory akordů.
+Ty se zadávají jako parametr programu KLAVIR.COM . Jak zadat skladbu jako
+parametr?
+1. Najděte program CCP.COM, který budete mít pravděpodobně uložený na první
+disketě, kterou jste obdrželi s Eurekou. Můžete také použít program CCPCS.COM,
+který se nachází v adresáři A4LIB_13.
+2. Až se ozve něco jako "A:", vložte disketu s programem KLAVIR.COM a
+souborem .SAV (zde D-MOL.SAV) a napište příkaz uvedený v uvozovkách:
+"KLAVIR D-MOL.SAV", kde "D-MOL.SAV" musíte případně nahradit jménem Vašeho
+souboru.
+
+SOURCE - zde případní zájemci naleznou zdrojový kód skoro všech programů.
+Většina programů je psána v Turbo Pascalu 3.0, ale jsou tady i zdrojové kódy
+v Assembleru (překládejte mým programem PASM.COM).
+
+STD-BAS - pod tímto jménem se neskrývá nic záhadného. Je to zkrácenina slov
+"STanDard BASic". Ano. Zde jsou všechny programy, které jsem napsal pro
+standardní basic Eureky.
+
+
+
+Následující seznam obsahuje popisy všech adresářů a programů. Nejprve bude
+vždy uvedena neúplná cesta z adresáře OLDIES, pomlčka, krátký popis, to vše
+na jedné řádce. Na dalších řádkách bude delší popis souborů. Doporučuji Vám
+přečíst si tento soubor celý, protože se můžete lecos zajímavého dozvědět.
+
+A4lib\*.* - tyto soubory zde nebudu popisovat, od toho je soubor README.TXT v
+tomto adresáři, jak už bylo výše uvedeno.
+
+COMPROG\*.* - .COM programy
+---------------------------
+DASM - disassembler
+Tento program jsem vytvořil asi když mi bylo 17, 18, no ňák tak. Nechtěl jsem
+se s tím moc babrat, tak jsem všechen překlad strojových instrukcí do textové
+formy dělal pomocí datového souboru. Dlouho jsem ho nepovažoval za něco
+dobrýho, spíše jsem ho zatracoval. Později však, když se mi dostalo více
+času, upravil jsem ho, takže i ty nejmenší chybičky jsem odstranil. Teď už ho
+nezatracuji. A co tento program dělá? Překládá programy typu .COM do
+zdrojového kódu. Automaticky generuje symboly, takže by se tento výsledný
+program měl dát přeložit, to jsem však nezkoušel. Pokud ho spustíte s
+parametry, jako první parametr musí být skupina písmen "DSW". Každé z těchto
+písmen má svou funkci. Písmeno "D" (Dump) způsobí, že do výpisu se zařadí i
+strojový kód v hexadecimální podobě. Písmeno "S" způsobí generování symbolů,
+a konečně písmeno "W" (Wide) způsobí, že výpis bude prokládán mezerami a
+tabelátory, zkrátka docela hezky formátovaný. Jako druhý parametr může být
+uvedeno jméno programu. Pokud se nezadá nebo pokud není uveden žádný
+parametr, program se na jméno zeptá sám.
+
+DISKEDIT - skvělý disk editor
+Tento program není původně má práce. Ale je fakt, že bez mého přičinění by se
+mezi české uživatele nikdy nedostal. Tato verze programu byla původně jenom
+demonstrační, tedy i volně šiřitelná. Já jsem ten program cracknul, takže
+místo původního maxima dvaceti stop už jich je možné prohlížet a editovat
+plných 160. Taky jsem vylepšil to, že když se prohlíží disketa a zjistí se
+chyba a uživatel dá volbu "A" (přerušit operaci), nyní to udělá to, co psali
+v manuálu - vrátí se do menu programu. Ta původní verze vracela Eureku do
+hlavního menu. No a co jsem musel nejvíc předělávat? Hlavně jsem musel
+program přizpůsobit naší standardní Eurece (byl psán pro pokročilou anglickou
+Eureku). To samé platí i pro následující program.
+A co program dělá? Umožní Vám naprosto svobodně modifikovat data na Vašich
+disketách. Pomocí něho si můžete obnovit adresář, když si ho zničíte. Program
+je však dost technicky zaměřen, takže je vhodný pro pokročilejší uživatele.
+Kdybyste ho i vy chtěli používat, přečtěte si nejprve všechny dokumenty a
+dokud jim neporozumíte, nepoužívejte ho!
+Tento adresář obsahuje i dokumenty k programu. Protože není jen tak snadné
+pro běžného uživatele program používat, je jich poněkud více. Děkuji
+neznámému autorovi, který přeložil skoro všechny dokumenty z angličtiny do
+češtiny. Akorát základní popisy důležitých pojmů jsou v angličtině.
+
+DOSREAD - DOS disk reader
+Oproti předchozímu programu je tento velice snadno ovladatelný a
+pochopitelný. Umí kopírovat soubory mezi disketami Eureky a MS-DOSu. Ale
+platí zde jedno omezení: to platí jen pro diskety double density (720 KB),
+protože diskety MS-DOSu s vysokou hustotou záznamu není Eureka s to přečíst.
+To proto, že na to nemá potřebné technické vybavení. Ale jinak je to program
+skvělý. Ovládá se stejně jako diskové funkce Eureky.
+Tento program jsem také musel předělat pro naší Eureku. Než jsem přišel na
+to, jak tyto programy předělávat, pár měsíců to trvalo. Musel jsem šáhnout i
+do operačního systému Eureky. Za všechny služby velice děkuji mé Eurece a
+programu MEM, který jsem také vytvořil.
+
+DUPDISK - fyzické kopírování disket
+... ano, čtete dobře. Tento program umí fyzicky kopírovat diskety.
+Kopírování je vždy stejně dlouhé, protože se nekopírují jednotlivé soubory,
+ale opravdu všechna data z magnetického média na jiné magnetické médium.
+Celé kopírování probíhá ve dvaceti disketových výměnách (cílový, zdrojový).
+Tento program, aspoň co vím, měl také docela velký úspěch, což jsem ani tak
+nečekal. Hlavně umožnil kopírovat programy, které jsou chráněné proti
+kopírování. A také hlavně kvůli tomu si ho lidi oblíbili. Já jsem však tento
+program kvůli tomu nedělal, jen jsem chtěl, aby se lidem pracovalo lépe. To,
+jaký má důsledek uvolnění programů, nemůže vědět žádný autor, proto za nic
+neručí.
+
+EUR - systém pro Eureky
+Toto je spíše takový úlet. Mezi uživateli Eureky není rozšířen, snad ho nemá
+nikdo. A vlastně proč? No v té době jsem byl okouzlen systémy jako MS-DOS a
+těmi příkazy, co v nich jsou. Tak jsem chtěl udělat něco podobnýho. No, je
+pravda, že tento systém má mnoho příkazů, dá se v něm i určitým způsobem tak
+nějak programovat. No tak abychom se dostali hlavně k tomu, co to vlastně je.
+Je to něco jako program CCP.COM, avšak mnohem větší a s mnohem větším
+množstvím příkazů. Dají se v něm psát i jednoduché poznámky, příkazové dávky,
+akorát to má takovou zvláštní vadu, že při vykonávání příkazu "GOTO" nelze
+nalézt návěští skoku. To vám prozatím, dokud to neopravím, znemožní spustit si
+dávkový soubor přiložený k programu jako ukázka.
+Poznámka: no tak už jsem to opravil a lecos jiného jsem vylepšil.
+
+EUREKA - emulátor Eureky
+Ano, to je asi nejzvláštnější program, co jsem kdy napsal. Je divné, jak může
+Eureka napodobovat chování Eureky. Ano, to jistě je. No zkrátka tento program
+je jakýsi pokus o zajímavou hru. Z Vaší Eureky se stane taková poblázněná
+Eureka. Pokud Vám můžu jen trochu napovědět, snažte se po spuštění programu
+dostat do funkce "režim" jako normálně na Vaší normální Eurece. Zkuste
+nápovědu mezerník + funkční klávesa 6. Jestli Eureka řekne "zvol hardware",
+jste v divném režimu. Stiskněte tuto klávesu. Právě jste zvolili přídavný
+hardware a můžete tedy dělat více věcí. Doporučuji vyzkoušet diskový editor a
+obslužné prográmky. V diskovém editoru je hlavně dobré zvolit funkční klávesu
+ a rozdělit si disk. Pokud zadáte parametry tak, že vypočtená délka stopy bude
+jiná než 5120, spustí se asi to nejzajímavější, rychlostní test.
+
+FUTIL - File Utilities
+Docela Vám i věřím, že Vám ten název sám o sobě nic neříká. Ale tento program
+se docela rozšířil a zdá se být k užitku. Například p. Antal na Slovensku v
+nějakém klubu, nebo někde tam, používá tento program pro obnovování souborů
+ostatních návštěvníků. A nejen on si program oblíbil. Proto se také program
+dlouhou dobu vyvíjel (a ještě bude).
+
+GRAPH - GRAPHics
+Nevěříte, že s trochou představivosti můžete i na Eurece kreslit obrázky? No
+jo, už je to tak. Já jsem vždycky toužil alespoň trochu se přiblížit světu
+těch vidících, takže i obrázky jsem chtěl dělat. Když už mi nestačila tužka a
+papír na vyrývání obrysů, musela tuto funkci plnit Eureka. Omezení nejen
+tohoto programu, ale celé znakové sady používané počítači jako standard je
+to, že obrázky jsou pouze "čárové". To znamená, že obrázek se skládá z čar,
+rohů, křížků, výplní. Tento editor většinu těchto znaků přiřadí různým
+braillským kombinacím tak, aby si všichni dokázali co nejlépe představit, jak
+čára, roh, výplň či jiný znak vypadá. Ke svým obrázkům můžete psát v omezené
+míře i text. Je Vám umožněno ukládat, nahrávat a tisknout obrázky, vyhledávat
+a nahrazovat libovolné znaky, kopírovat několik předchozích řádků atd. No
+rozhodně nedáte nic za to, když si přečtete dokumentaci a zkusíte si nějaký
+ten obrázek. Několik jednoduchých i složitějších obrázků je v adresáři
+"GRAPHICS".
+Poznámka: celý tento program je psán v Turbo Pascalu, ale například funkce
+pro výpočet volného místa v paměti je ve strojovém kódu. To si neumíte
+představit, jaký je to rozdíl, když napíšete to samé v Pascalu a přímo ve
+strojovém kódu. Teď skoro ani nepoznáte, že program počítá. Předtím to
+takovou slabou vteřinku trvalo.
+Poznámka 2: Tento grafický editor jsem psal už před dost lety. K dispozici
+jsem měl mojí tiskárnu a přístroj nazvaný Optacon na prohlížení
+černotiskových materiálů hmatem. Pomocí těchto věcí jsem zjišťoval, jak
+vytištěné znaky vypadají a jaké jim tedy odpovídají ASCII kódy. Moje
+tiskárna měla ale nastavenou ňákou divnou kódovou sadu a některé znaky možná
+nebudou odpovídat přesně. Navíc, i když budou odpovídat, grafika, i když je
+čárová, nevypadá asi hezky, protože chybí podpora mnoha znaků pro spojování
+čar, takže neuděláte tak hezkej roh, když dáte vodorovnou čáru a vedle ní hned
+čáru svislou. Možná se k tomu někdy dostanu, že zjistim kódy všech
+potřebných znaků ve standardní sadě 437 a trochu obměním znaky zadávané
+pomocí klávesnice. Hlavně třeba dost fatální je, že teď se roh vykresluje
+jednou svislou čarou, puntíkem a jednou vodorovnou čarou. Takže uvidíme, jak
+to dopadne.
+
+HOCKEY - hokej
+Tak tohle je asi moje nejvymakanější hra, kterou jsem udělal. No možná bych
+to tak nepřeháněl, třeba na Eurece jsem se taky dost namakal, ale ten hokej
+je asi tak poslední. To víte, když rád sleduju hokej v televizi, tak to je
+přece jen málo. Těch kvalitních zápasů není přes ten rok tolik, abych to mohl
+mít hned (naší extraligu sleduju jenom ze zpravodajství). No a tak jsem si to
+musel udělat i na Eureku. Měl jsem udělaný i takový demo, který bych určitě
+dal i sem, ale to se mi vymazalo (a kvalitní to bylo).
+Návod k tomuto programu už je. Dřív to byl jenom soubor HSOUNDS.TXT, který
+obsahoval zvuky, abyste věděli, co to má bejt. Když jsem se však do tohoto
+souboru koukal včera, zjistil jsem, že jsem tam dal pak i textový popisky
+používaných kódů, no a tak jsem to přejmenoval na "HOCKEY.DOC". Zkuste i
+vy udělat si svůj zápas. Tento program je k tomu přímo určený. Kdo si až do
+této chvíle myslel, že bude hrát hokej, tak je na omylu. S trochou
+představivosti bude vytvářet své vlastní zápasy jako demíčka. Ale opravdu to
+stojí za to. Eureka se jako komentátor osvědčila. Není to sice jako v rádiu,
+kdy Vám říkají, že hráč se přesunuje na levé křídlo, ale spíš jako v
+televizi, kde říkají spíše jména hráčů a je slyšet více té hokejové atmosféry.
+K tomuto programu byly i sestavy. Ty se však také nedochovaly. Máte zde však
+soubor sestavy.txt, kde jsou jména hráčů z mistrovství světa. Můžete si tedy
+s pomocí jiného zařízení sestavy opsat a pak je postupně vkládat do tohoto
+programu.
+Poznámka: nemáte-li k Eurece externí klávesnici, bude se vám docela špatně
+dělat. S ní je to fakt lepší.
+
+ITEXT - interaktivní text
+Tento balíček vznikl nedávno. Je to taková žhavá novinka. Jeho účelem je
+dát vám možnost vytvářet texty, které budou prokládány jinými programovými
+řádky. K tomuto vám pomůže program TXT2PAS, který převede textový soubor na
+příkazy WRITELN do Pascalu. Knihovna Itext nabízí jednoduché funkce a
+procedury pro interaktivní vstupy, např. práci s menu.
+
+KKS - Konvertor Kódových Stránek
+Tak tenhle program si vyžádala snad doba. Vlastně to bylo tak, že na MCI
+Braillnet se rozhodlo, že se budou všechny texty převádět do kódování Windows,
+protože hodně postiženek pracuje pod Windows. No a tak jsem měl udělat
+program, kterej převede text z Windows do Kamenických. Takovej program jsem
+sice udělal, ale na PC a překládal jsem ho ještě k tomu v emulátoru a pak si
+uživatelé stěžovali (samozřejmě právem), že jim to nejde spustit, protože to
+hlásí "nedostatek paměti". No a to ještě považte, jak by tu chybu asi
+charakterizovali, kdybych to kompiloval normálním překladačem TP.COM? Jenže já
+to kompiloval mou modifikací TPA.COM, která je plně česká, a tak to šlo. No
+ale rozhodně se něco muselo udělat, abych to odčinil. A tak jsem původní
+program Winkam začal totálně předělávat. Pak mě vlastně napadlo, že by nebylo
+od věci, kdybych tam implementoval víc kódových stránek, a tak už by uživatelé
+Eureky mohly na všechny ostatní Eurečí konvertory zapomenout! No a tak se
+zrodilo KKSko.
+Jak asi tušíte, KKS je absolutní bomba, hit, přímo trhák! Jeho ovládání je
+samozřejmě pomocí funkčních kláves a silně se podobá Diskovým funkcím. Můžete
+si tedy označovat soubory, které chcete konvertovat a výběr můžete nakonec i
+obrátit. No a podporuje ty základní tabulky: Kamenických, Latin2, Windows a
+"bez diakritiky" (tedy ořezání háčků a čárek). Program bude doufám oblíben, je
+to také můj nejnovější produkt. No zkrátka si myslím, že za to rozhodně stojí
+a do top 10 by se určitě dostal. Budete-li chtít o KKSku vědět víc, přečtěte
+si dokumentaci.
+
+MAT - matematický procesor
+Tento program jsem si jednou vytvořil na střední škole a rovněž si ho 
+vyžádala doba, tedy lépe řečeno situace. Bylo mi řečeno, že nestačí, když 
+výstup při hodině matematiky realizuju až na jejím konci, že by paní 
+profesorka ráda věděla i během ní, co si zapisuju. Tak jsem vytvořil tohle. 
+Věděl jsem, že Eureka má ve své tabulce znaků i nějaká řecká písmena, 
+matematické znaky a i tiskárna je dokázala vytisknout, takže jsem vytvořil 
+prográmek, který mi umožňoval v primitivním textovém editoru vkládat tyto 
+znaky na řádky a pomocí dosti zvláštních kombinací kurzorových kláves 
+dokázal jednotlivé části zápisníku i tisknout, takže jsem třeba napsal 
+jednu řádku, zadal příkaz a řádka se ihned vytiskla.
+Až donedávna jsem program dosti zatracoval a v této kolekci figuroval pouze 
+jako zdrojový kód. No, není divu, když obsahoval veliké množství chyb. 
+Hlavně tomu bylo proto, že tento způsob zápisu matematiky jsem používal 
+jenom chvíli a pak se zase přešlo na tisk všeho na konci hodiny. Nedávno 
+jsem se ale na prográmek podíval detailněji, zavedl jsem do něj pokročilé 
+programovací techniky a rázem jsem opravil mnoho chyb a přidal různá 
+vylepšení. Můžete si tedy tento prográmek vyzkoušet bez toho, abyste na 
+každém kroku naráželi na něco nefunkčního. Určitě bude stát za to, když 
+vyzkoušíte nápovědu funkčních kláves (většina jich je obsazena 
+matematickými znaky pro vkládání do textu), rovněž můžete zkoušet mačkat 
+mezerník spolu s různými kombinacemi kurzorových kláves (třeba mezerník + 
+pravá + horní šipka) a také se dozvíte víc o významu těchto šipkových 
+příkazů mačkaných normálně bez mezerníku. Ten se používá jenom jako 
+nápovědná klávesa. Také si můžete o změnách v tomto programu přečíst víc v 
+souboru historie této kolekce.
+
+PASM - Peer's Assembler
+No tak tenhle program patří taky mezi ty, co mám nejradši a kterých si moc
+vážím. Je to opravdu dost kvalitní assembler. Bohužel k němu není návod, tak
+sem napíšu to, co byste asi měli vědět:
+Tento program překládá Vaše programy v jazyku Assembler (Z80 mnemoniky) do
+spustitelného .COM tvaru. Pokud jako parametr na příkazové řádce zadáte
+programu přepínač "/I", místo .COM souboru se vygeneruje .INC soubor, který
+se pak může použít v Pascalu. Než budete překládat svůj program, měli byste
+vědět toto:
+1. implicitní relativní adresa je 100H, protože se předpokládá tvorba .COM
+souboru.
+2. assembler podporuje jak normální, tak i nedokumentované Z80 instrukce.
+Podpora pro 64180/Z180 instrukce je zde také.
+3. chcete-li mít v programu konstanty, jako obvykle se to dělá příkazem
+"EQU". Zde však tento příkaz má následující tvar: "EQU symbol,hodnota". Tuto
+formu jsem viděl v jednom assembleru, ale docela se mi líbí. Samozřejmě že
+forma "symbol EQU hodnota" je přirozenější a stejně lepší, ale ta předchozí
+je líp naprogramovatelná.
+4. Znak "$" uvedený na místě čísla nebo symbolu představuje aktuální hodnotu
+registru PC (Program Counter).
+5. Tento program vždy pracuje ve dvou průchodech. V tom prvním si prohlíží
+kód a zapisuje adresy a hodnoty symbolů, v druhém průchodu sestavuje kód.
+6. Chcete-li se detailněji podívat na to, co tento assembler zvládá,
+prostudujte si soubor "PDEMO.ASM". Tento soubor můžete přeložit, avšak po
+spuštění výsledku dojde pravděpodobně k zakousnutí či inicializaci Eureky. Je
+to jenom ukázka možných technik.
+7. Když chcete vyměnit registr AF s registrem AF', v běžném assembleru
+byste museli napsat striktně "EX AF,AF'". PASM vám ten apostrof promine.
+Psal jsem to v době, kdy jsem ještě nevěděl, že tam ten apostrof má být. Když
+ho tam napíšete, PAsm se kousne.
+8. Objevil jsem jednu chybu: symboly, které měly na konci písmeno 'H' a
+sestávaly z písmen a čísel byly brány vždy jako hexadecimální číslo, i když
+první znak byl písmeno. To neumožňovalo pracovat se symboly "CH", "EH" a
+tak podobně. Teď už musíte napsat nulu před první písmeno, aby se to bralo
+jako hexadecimální číslo, takže třeba "0BH".
+9. Nedávno jsem pro PAsm (a hlavně pro vás) sestavil lepší demo - TB. Je to
+malinký prohlížeč paměti, disku, souborů a portů. Zdroják je samozřejmě
+přiložen a je bohatě komentován.
+10. Pokud se při zadání parametru "/?" v nápovědě dočtete něco o optimalizaci,
+tak to není tak docela pravda. Jo, chtěl jsem do assembleru začlenit kód pro
+optimalizaci výsledného kódu, ale nějak mi to nešlo pořádně udělat, a tak
+PAsm pouze říká při překladu čísla řádků, které se mohou zoptimalizovat.
+Optimalizací se myslí třeba to, že instrukci JP můžete nahradit JR.
+11. A teď něco, co by měl zvládat snad každý assembler: kromě EQU podporuje
+PASM následující nejnutnější pseudoinstrukce:
+DB (Define Byte) - definice bajtů nebo řetězce: DB 'Já jsem PASM',13,10
+DW (Define Word) - to samé, ale každá hodnota se reprezentuje jako slovo.
+Pozor, i řetězce lze takhle vkládat!
+DS (Define Storage) - definuje (rezervuje) paměť. Tato oblast bude zahrnuta
+do výsledného souboru. Normálně, podporuje-li nějaký assembler tuto
+pseudoinstrukci, jako jediný parametr se zadává počet bajtů, které se mají
+rezervovat. Fakticky se přitom přidají bajty o hodnotě 00H do výsledného
+souboru a příslušně se zvýší i PC, jako kdyby se zapsaly nové instrukce. PASM
+nabízí ještě druhý, nepovinný parametr, který musí být v rozsahu 0 až 255 a
+představuje kód znaku, kterým se definovaný úsek vyplní. Můžete to použít
+třeba k předdefinování počátečního obsahu bufferu, pokud je malý. Pro větší
+buffery se samozřejmě vyplatí specifikovat buffer jinak, třeba jako ukazatel na
+část paměti za programem. Jak byste asi zjistili, parametry se oddělují
+čárkou, ostatně jako ve všech instrukcích.
+EQU - definování konstant, viz výše
+ORG (Origin) - definuje novou hodnotu PC. Normálně je PC=100H, protože se
+předpokládá stavba programu typu .COM.
+12. Co asi při psaní programů oceníte - PASM podporuje výrazy s konstantami.
+Například pokud si definujete konstantu "ADDR" jako "EQU ADDR,5000", pak
+instrukce "LD HL,ADDR+100H" uloží do HL "5000+256" = 5256. Když už jsme u
+čísel, normálně zapsaná čísla PASM interpretuje jako desítková. Šestnáctkové
+číslo můžete zapsat buď jako řetězec číslic předřazený znakem '$' (tedy např.
+$F0), nebo jako řetězec zakončený písmenem 'H' (tedy např. 0FFFFH). Jak je
+vidět, šestnáctková čísla, před nimiž je dolar, mohou začínat i písmennou
+číslicí bez úvodních nul. Tato nejnovější verze PASMu umožňuje zadávat i
+binární čísla zakončená písmenem B (například 00111010B).
+Pozor: PASM vyhodnocuje výrazy striktně zleva doprava. Závorky nejsou
+povoleny. Tímto se možná liší od assemblerů vyšší kvality.
+No a konečně, PASM podporuje tyto operátory:
+'+' - plus
+'-' - minus
+'*' - krát
+'/' - děleno
+'%' - zbytek po dělení (M % N = zbytek po M/N)
+'<' - posuv o n bitů doleva (m<n = posuv M o N bitů doleva = m*2^n)
+'>' = posuv o N bitů doprava
+'!' - NOT (negace následujícího operandu) - převrátí se hodnota každého bitu
+operandu
+13. PASM umožňuje používat symboly o maximální délce 20 znaků, přičemž
+všechny znaky jsou platné. Na velikost písmen symbolů (alespoň myslím), se
+nebere ohled. Symbol musí začínat písmenem a může obsahovat písmena A-Z,
+číslice 0-9 a speciální znaky '_' a '?'.
+14. Pokud jste někdy používali jiné assemblery než PASM, asi jste si všimli,
+že mnohé z nich po vás chtěly, abyste udržovali jakousi strukturu kódu. Tedy:
+návěští začínají od začátku řádku, instrukce musí být odsazeny minimálně
+jednou mezerou atd. PASM toto nemá. Návěští však proto musí končit dvojtečkou
+(což je však běžné) a instrukce mohou být kdekoliv, dokonce mohou přímo
+následovat návěští na tom samém řádku. Komentáře se uvozují středníkem a
+rovněž mohou začínat kdekoli na řádku, tedy i za návěštím nebo instrukcí.
+Komentář platí pro jednu řádku.
+15. Jako operand můžete použít i znakovou konstantu ohraničenou apostrofy na
+místě, kde má být hodnota typu byte. Například pro naplnění registru A
+písmenem 'x' (ASCII hodnota 120), zadejte: LD A,'x'.
+16. Překlad se dá kdykoli přerušit stiskem libovolné klávesy. PASM se potom
+zeptá, chcete-li skutečně přerušit překlad. Odpovíte-li písmenem 'Y§, program
+se ukončí.
+17. A teď jedna možná negativní zpráva: to, o čem zde není zmínka, PASM
+nezvládá. Například jsem neimplementoval žádné IF..ENDIF, MACRO..ENDM a tak
+podobně, takže PASM **NENÍ** makroassembler!.
+Poznámka: no je fakt, že jsem viděl i menší assemblery, které toho taky
+zvládali dost, ale tak musíte taky brát ohled na to, že tohle je psaný v
+Turbo Pascalu, ze kterýho na Eurece vždycky lezou strašně velký programy.
+Možná jsem taky zvolil blbý techniky, jak překládat, ale to je teď už
+jedno. Ale to, že je to v Pascalu je dost znát na rychlosti překladu. Pasm,
+stejně jako kompilátor do Pascalu, vydá po každé přeložené řádce takové
+prasknutí. Když ale srovnáte frekvenci toho prdění u Pasm a u TP, tak TP je
+jednoznačně lepší, a to musí ještě k tomu zvládat i ty nejsložitější
+programové řádky. Assembler je tak jednoduchej, že by měl bejt přeloženej
+za chviličku, ale tak to prostě nevyšlo. No taky TP je psanej v assembleru,
+aspoň myslim
+
+PS - Peerův spreadsheet
+Ano, je tomu už tak. Ovšem nečekejte žádné zázraky. Jde vlastně o to, že
+jednou byla v počítačové konferenci Fanda zmínka o tom, že se jeden eurekář
+chce pokusit napsat takovýto tabulkový kalkulátor v Basicu. Hned mi bylo
+jasné, že to je přinejmenším ztráta času o něco takového se v Basicu
+pokoušet. A tak mě napadla jedna věc.
+Při mých toulkách archivem CP/M programů na internetu jsem narazil na Turbo
+Pascal pro CP/M verze 3.0, ve kterém byl jako příklad tabulkový kalkulátor.
+A tak jsem ho vzal a začal jsem ho na Eurece předělávat k obrazu svému.
+Dnes již nikdo nemůže tvrdit, že jsem program jen tak "obšlehnul". Můj
+tabulkáč je na tomto programu jen založen a on vlastně měl sloužit k tomu,
+aby si s ním uživatelé Turbo Pascalu dělali co chtějí. No a tak se zrodil
+PS. Více si ale o něm přečtěte v samostatné dokumentaci.
+
+SPEAK - program pro mluvení
+Je to tak. Avšak tohle bych mezi své nejlepší programy nedal. Má to být
+anglický hlas, ale je to votřesný. Datový soubor jsem sestavoval programem WFP
+tak, že jsem z počítače IBM PC natahal samply z her, kde bylo mluvení, Pak
+jsem z těch samplů vysekával hlásky. Všechny jsem je narval do jediného
+souboru "SPEAK.DAT" a abych věděl, kde je pak hledat a jak jsou ty úryvky
+dlouhý, udělal jsem index "SPEAK.TAB". Tyto dva soubory ještě s .COM souborem
+musí být na jedné disketě spolu se souborem, který chcete vyslovit.
+V tomto adresáři najdete také ukázkový soubor "INTRO.SPK". V něm uvidíte, jak
+se zapisují jednotlivé hlásky. Soubor "KODY.LST" uvádí seznam všech
+použitelných kódů. Schválně si je vyzkoušejte, abyste věděli, jak to zní. No
+a jak se ten .SPK soubor přehraje? No zase ho musíte dát jako parametr.
+
+SYSUTIL - Systémové Utility
+Tyto dvě utility už možná budete odněkud znát. Ale také budete vědět, že
+nikdy nefungovaly. To proto, že byly dělány zase pro pokročilou anglickou
+Eureku. Jejich výhoda oproti těmto je ta, že tamty jsou o dost menší, protože
+byly psány asi v Assembleru a tyto v Pascalu. Jinak je ale všechno stejné.
+Najdete zde i dokument, který byl i u tamtěch utilit, ale není to překlad,
+napsal jsem ho jenom trochu podobně a udělal jsem to tak, abyste všechno
+dobře pochopili.
+Než tedy začnete číst dokument, můžu jen prozradid, že tyto utility umožňují
+ukládání a nahrávání Vašich dat a systémové paměti.
+
+TIMETEMP - měřící funkce
+Tento program kdysi napsal pro Basic Eureky advanced Keith Trevenar.
+Program byl ale dost jednoduchý a kvůli omezením samotného Basicu měl
+určité nedostatky.
+Nápad se mi ale velmi zamlouval, a tak jsem začal program předělávat.
+Dlouhou dobu jsem ho udržel v Basicu, ale pak už jsem to nevydržel a
+přepsal jsem ho do Pascalu. Teď už nemá žádná omezení. Funguje spolehlivě a
+má velikou kapacitu.
+A k čemu vlastně program je? Automaticky zaznamenává naměřenou teplotu
+spolu s časem a datem změny. Má spoustu funkcí včetně uložení teplot na
+disk, jejich tisku, nastavení teplotních a časových alarmů a spoustu
+dalších funkcí. Tato verze je dvoujazyčná - podpora je pro angličtinu a
+češtinu. To myslím bohatě stačí. Pokud by si někdo myslel, že je nutné
+přidat třeba slovenštinu, tak by musel asi vytvořit větší skupinu lidí,
+kteří by to chtěli. Myslím, že češtině je ale dobře rozumět. Angličtina je
+tam proto, protože když to udělal Keith, tak to bylo anglicky, no a co
+kdyby to někdo náhodou přenesl na anglickou Eureku nebo by se mu víc líbila
+angličtina.
+Poznámka: program už se rozrůstá a čím je větší, tím je méně záznamů. Proto
+jsem udělal to, že když se teploty ukládají na disk, tak se uloží v takovém
+speciálním formátu a k překladu tohoto formátu slouží přiložený program TCONV.
+Doporučuji vám přečíst si historii, TIMETEMP.HIS. Tam najdete i o tomto více
+informací.
+
+WFUTIL - Wave File Utilities
+No tak tento adresář neobsahuje nic co byste vůbec neznali. Je to program WFP
+a vše, co k němu patří.
+
+ASC2BAS - ASCII to Basic
+Tento program dělá přesně to co jeho název říká: překládá textovou formu
+basicového programu do formy srozumitelné standardním Basicem Eureky. Tento
+program se může hodit, je-li pro Vás výhodnější psát programy nejprve v
+textovém procesoru. Má to tu výhodu, že se líp upravují. Pokud byste chtěli
+zpětný překlad, použijte program dále zmiňovaný.
+poznámka k formátu textových souborů: programu nevadí mezery na začátku nebo
+konci řádku, dokonce ani řídící znaky pro tučný tisk, kurzívu, podtržení,
+tabulátor nebo měkký konec řádku. Měkký konec řádku však není považován za
+konec řádku a ignoruje se. V textovém procesoru se totiž lehce stane, že se
+řádek rozdělí na dva. Jako konec se tedy bere pouze tvrdý konec řádku a to
+v libovolné kombinaci znaků ASCII hodnoty 13 a 10. Programu rovněž nevadí
+prázdné řádky.
+
+BORDEL - disketový bordel
+Tento program měl ten účel, že dělal na disketě bordel. A to tak, že přemisťoval
+různě sektory na různá jiná místa. Nyní to dělá také, ale není to asi tak dobrý,
+protože ty různé finty se mi nepodařilo plně implementovat, takže třeba když
+chce Eureka provést něco zlého, tak to občas neprovede, protože jsou tam nějaké
+chybičky. Pokud chcete ale opravdu kvalitní destrukci dat, použijte můj
+nejnovější ničící program Destroy Disk.
+
+CLM - Mazání paměti
+Tak tohle není vytvořené za účelem úmyslného ničení. Program smaže obsah TPA,
+což je část paměti, do které se při spouštění nahrává program. Pokud z
+nějakého důvodu potřebujete, aby byla paměť prázdná, tohle se vám bude hodit.
+
+COMMUN - dvoueureková komunikace
+Viděli jste dvě Eureky spojené komunikačním kabelem pracovat opravdu na úrovni?
+Ano, v komunikačních funkcích možná. Ale toto je také docela dobrý nápad. Tento
+program umožní dvoum eurekářům, aby si navzájem posílali text do záznamníků.
+Tato komunikace přirozeně vyžaduje, aby obě Eureky byly řádně připojeny, obě
+měly nastaveny shodné komunikační parametry a ještě k tomu musí na každé z nich
+běžet tento program. Pak může každý z vás psát text a ten druhý ho dostane do
+záznamníku. Psát můžete současně!
+
+CONVERT - několik konverzí
+No tak tohle se mi moc nepovedlo. Je to vlastně zplácanina několika malých
+prográmků do jednoho. Jste-li ale kámoši s programem CCP.COM, bude používání
+tohoto programu pro vás hračka. Ovšem že musíte umět taky tak trochu anglicky,
+protože v angličtině je nápověda, možná i hlášky. No zkrátka, až program
+spustíte, poslouchejte, jakou má syntaxi a jaké typy konverzí podporuje.
+
+CSPR.COM - tisk háčků a čárek
+Program jsem jednou kdesi našel jako zdrojový text v Pascalu. Program měl
+dost parametrů na příkazovou řádku, ale nikde nebyla nápověda. Teď jí
+program má. A v čem může posloužit? Máte-li tiskárnu, na níž z jistých
+důvodů nevytisknete český text v kódování bratří Kamenických (to používá
+sama Eureka), tento program vám může být užitečný, protože písmena tiskne
+normálně bez háčků a diakritická znaménka tiskne pak zvlášť nad ně. K tomu
+se využívá grafického režimu tiskárny.
+Poznámka: program spolupracuje s tiskárnami Epson.
+
+DDISK - Destroy Disk
+Tak a je to, dlouho očekávaný hit. Máte-li alespoň trochu smyslu pro zábavu, tak
+si připravte jednu disketu, kterou momentálně nepoužíváte, nejlépe prázdnou.
+Je-li to možné, naformátujte jí, prosím, a připravte na ní minimálně jeden
+soubor, abyste mohli pak pozorovat změny.
+Tento program provede několik operací, něco přes dvacet, možná i třicet. Po
+každých pěti operacích ohlásí, kolik už jich provedl celkem. V programu je
+použit speciální algoritmus, který by měl vést ke zničení diskety. Já vůbec
+nerozumím přístupu na disketu na nízké úrovni pomocí portů, protože nemám zdroj
+informací. Ale věřte mi, že dosavadní zkušenosti stačí bohatě. Nevím sice, co
+ty používané služby dělají, ale vím jistě, že alespoň někdy tu disketu zničí.
+Dosavadní výsledky ukazují, že destrukce se ve většině případů povede. Pokud
+však ne, udělejte, co vám program říká na konci. Pokud se rozhodnete kontaktovat
+mne, pokusím se algoritmus ještě vylepšit. Ale myslím, že jeho nynější síla
+je natolik velká, že vám bude bohatě stačit. Pokud chcete zažít ještě něco s
+disketou, spusťte si program EUREKA a v něm diskový editor. Ten obsahuje i
+takový dost promakaný rychlostní test ve funkci Rozdělení disku.
+Poznámka: Tento program neublíží disketě, ale datům. Měla by jít naformátovat
+normálně.
+
+DELETE - erase disk contents
+Tento program jsem napsal když jsem se začal trochu zajímat o strojový kód.
+Samozřejmě by šel nějak optimalizovat, ale tenkrát jsem byl rád, že jsem ho
+vůbec napsal. Tento program má jednu jedinou funkci - smaže obsah disku, o který
+vás požádá. Není to třeba tak, že by přemazal adresář, to by bylo možné dnes a
+bylo by to také nejjistější a byla by jistota, že se smaže úplně všechno a
+nepůjde to obnovit. Ale tenhle program používá normální BDOS funkci, který se dá
+zadat jméno souboru plné otazníků, takže to, že se smaže disketa, ta funkce
+obstará už sama, stačí jediné volání. Ale tak to víte, na tu dobu to šlo.
+Poznámka: nedávno mě napadlo, že bych mohl k tomuto programu vytvořit zdroják.
+On totiž nikdy neexistoval, psal jsem to přímo ve strojovém kódu a ne
+v Assembleru. Nyní mám na PC dobré disassemblery, které umí ze strojového kódu
+i pro procesor Z80 udělat čitelný zdroják. Tak si ho tedy užijte a překládejte
+pomocí Pasmu.
+
+DFMT - DOS disk formatter
+Tento program patří do sady tenkrát ještě nefunkčních programů firmy Califferon
+technology. Tedy jim to fungovalo, protože to dělali na svojí Advanced English
+eureku. No a všechny tyto programy (Dosread, Diskedit a právě DFMT) jsem
+předělal. Ten DFMT měl ještě takovou zvláštnost. Nevím, jestli se jednalo o trik
+nebo zda byla tato verze jen rozpracovaná, ale zkrátka je jisté, že ty funkce,
+které už počítaly s trochu větší znalostí diskového formátu MS-DOSu, byly
+skryté. Já jsem tedy udělal to, že jsem k programu přidal kód, který vytvoří
+pod jednou nepoužitou funkční klávesou podmenu, ve kterém se dají ty funkce
+zvolit. Vyzkoušel jsem je a zdá se, že fungujou. No a kdo nepochopil účel
+programu, tak napíšu, že program formátuje vaší DD (double density) disketu na
+formát použitelný v operačním systému MS-DOS na IBM PC a kompatibilním počítači.
+
+ED.COM - základní editor
+Nejedná se o editor textový, ale diskový. Je to něco jako Diskedit, ale
+samozřejmě trochu slabší. Ale zase je fakt, že na to, co jsem dělal, mi to
+bohatě stačilo. To se mi jednou stalo, že jsem na jednom PC spustil program
+EDISK, abych si naformátoval jednu disketu. No a dvě diskety měly dost podobný
+vzhled, tedy vlastně jsem je asi od sebe nepoznal, no a zaměnil jsem je. Takže
+jsem začal formátovat poznámky do školy. Uvědomil jsem si to asi po
+naformátování osmi stop, což je ještě relativně brzy a se strašným výrazem ve
+tváři a děsným řevem jsem disketu div nevytrhl z mechaniky za chodu. Program
+sice řval, ale já měl alespoň něco zachráněnýho. No a tak jsem si udělal tenhle
+editůrek, abych mohl chodit po disketě, hledat soubory, ke kterým nebyly už
+nikde záznamy v adresáři, hledat, v jakých stopách pokračují a vytvářet si novou
+adresářovou strukturu. No byl to děs, ale když se mi to stalo podruhé, byl jsem
+už v tom zběhlejší a tak jsem to dokázal.
+Poznámka: nedávno jsem byl docela překvapen, když mi jeden uživatel Eureky
+řikal, že se mu s mým editůrkem pracuje líp než s Diskeditem. Když jsem mu
+řikal, že ED je přeci jenom slabší, poukázal na fakt, že Diskedit, jak je
+vytvářen pro obec anglicky mluvících lidí, neumožňuje kloudně zapisovat
+do sektoru česká písmena. No, to je fakt a mám z tohoto názoru přirozeně radost.
+
+GETFCON - Get File Contents
+To byl jakýsi předchůdce programu FUTIL. Tedy předchůdce, vlastně byl navržen
+jen k tomu, aby se pokusil vykopírovat data z vymazaných souborů. Abych řekl
+pravdu, nevím, jestli funguje. Vím ale, že dost souborů nezachrání. Můžete si ho
+tak maximálně vyzkoušet a divit se, jak málo jsem v té době věděl o
+nízkoúrovňovém přístupu na disk pod BIOSem.
+Poznámka: minulý víkend jsem ho zkoušel a zjistil jsem, že mu to trvá poněkud
+dlouho. Soubor velikosti 16 KB udělal asi za dvě minuty. Byl to .COM soubor,
+takže jsem i vyzkoušel, jestli ty dvě minuty aspoň za něco stály. No věřte že
+ne, protože když jsem program spustil, fungoval jen zdánlivě. Když jsem
+spustil originál, bylo vše OK.
+
+ICO97 - Icon images printer
+Tento program původně běhal a stále ještě běhá na počítačích řady PC, ale já
+jsem ho předělal k obrazu svému. A hlavně, on zobrazoval ikony v grafickém
+režimu a můj program je tiskne. Ikony jsou vlastně takové malinké grafické
+obrázky používané v grafických prostředích jako jsou Windows, OS/2 atd. Tyto
+ikony vlastně mají za účel ukázat, jaká akce se provede, když se na ně klepne
+myší. No a tento program dokáže tyto malinké obrázky tisknout na tiskárně Epson,
+která se s Eurekou normálně dodává. Ikony se tisknou do malých rámečků. Aby se
+využila plocha papíru, tisknou se všechny obrázky do jednoho řádku, když se
+řádek zaplní tak zas do dalšího řádku atd. Ikony si nejdřív vyberete z adresáře
+disku v menu programu a až si vyberete všechny ikony a dáte povel k tisku, začne
+jejich hromadný tisk.
+Poznámka: Ikon je víc druhů, například ikony ve Windows mají trochu jinou
+strukturu než ikony v OS/2. Tento program dokáže rozeznat jen ikony pro Windows,
+které mají (většinou) velikost 766 bajtů.
+
+K602 - konverze 602
+Když jsem ještě studoval na Obchodní akademii, spolužáci mi dávali soubory
+uložené v textovém editoru T602. Já jsem je sice na Eurece mohl číst tak jak
+byly, ale s obtížemi. Proto jsem jednoho dne vyzkoumal několik odlišností od
+formátu Eureky a udělal jsem tento konverzní program, který tedy ne určitě
+dokonale, ale alespoň přijatelně zkonvertuje text z formátu T602 do formátu
+textového editoru Eureky. Dobrý, ne?
+
+KLAVIR - Znáte lepší klavír?
+Už mnoho programátorů se pokusilo udělat z Eureky dětský klavírek. Všichni si
+ale neuvědomovali, že dělat dětský klavírek z braillské klávesnice je dost
+omezující. Máte k dispozici jen sedm klapek a pokud snímáte přijaté znaky z
+klávesnice na normální znakové úrovni, nepodaří se vám ani přes veškerou snahu
+dosáhnout třeba toho, aby hrály tóny všech klávesových kombinací najednou. No
+třeba považte, co se stane, když v tom vašem klavírku stisknete mezeru a bod 1.
+No dostanete se jenom do Režimu Eureky.
+Neříkám, že jsem si nějaký ten "braillský" klavírek nezkusil udělat, dokonce asi
+dva nebo tři, ale na poslední chvíli v mém programátorském nadšení jsem přišel
+na to, že mnohem lepší je snímat externí klávesnici. Ta má přece řady 4 a v
+každé řadě jednu volnou klapku pro samostatný tón a takových klapek je v té řadě
+nejméně 12. No a když ještě k tomu přijdete jako já na to, jak to udělat, aby
+hrály dva tóny najednou, když stisknete dvě nebo více klapek najednou, máte
+vyhráno. Tedy ovšem ale jen napůl, protože všechny tóny budou mít stejnou délku,
+ať klapky držíte jak dlouho chcete. To je však obecný problém Eureky, ten se
+nedá jen tak vyřešit.
+Schválně si tedy tento klavír zkuste. Zkuste si také na všech osm funkčních
+kláves nahrát několik akordů. To provedete tak, že stisknete s příslušnou
+f. klávesou přeřaďovač, tedy shift a až program řekne, abyste zadali akord, tak
+prostě zahrajte jeden nebo více tónů současně. Pokud pak stisknete tuto klávesu
+bez shiftu, daný akord se vám zahraje. Když se program ukončuje (klávesa ESC
+nebo příkaz "ahoj"), na disk se uloží soubor KLAVIR.SAV. Zde jsou uloženy
+všechny akordy přiřazené ke klávesám. Tento soubor si pak přejmenujte na cokoliv
+jiného, co danou množinu akordů vystihuje, například Disco. Přípona SAV by však
+měla zůstat. No a pokud nevíte, jak soubor nahrát zpět, přečtěte si poznámky na
+začátku tohoto dokumentu.
+Poznámka: pokud program při svém spuštění najde nepřejmenovaný soubor
+KLAVIR.SAV a pokud jste nezadali žádné parametry, nahraje ho automaticky.
+A ještě jedna poznámka: dřívější verze klavíru měly tu nepříjemnou
+vlastnost, že když jste mačkali klapky, vždy se spolu s tóny ozývaly zvuky
+mačkaných kláves, tedy jako když normálně píšete. V nejnovější verzi už byl
+tento problém odstraněn, takže klapky nevydávají žádnou odezvu, samozřejmě
+kromě tónů.
+
+KOMB - Komprimace Basicu
+Komprimace, jiným slovem zhuštění. Tento program dokáže velice dobře a
+spolehlivě zkomprimovat programy v Basicu Eureky. Komprese se dělá tak, že v
+programových řádcích se vynechávají přebytečné mezery mezi příkazy a
+matematickými znaménky. Samozřejmě že pokud se řádka zkomprimuje, musí se také
+přepočítat její délka a její umístění, relativní pozice, no zkrátka offset. Také
+se nakonec zapíše jiná velikost souboru. O toto vše se však nemusíte starat.
+Program se vám spustí jako vždy, jen bude o něco menší. Pokud mají někteří
+programátoři rádi přehlednější řádky, budou do svých programů jistě dávat více
+mezer. To je však někdy na obtíž, zvláště tehdy, jste-li uživatelem programu a
+nehodláte v něm nic měnit. No zkrátka doporučuji vyzkoušet.
+
+KONV - Konverze programů
+Tento program převádí basicové programy standardní, ale i anglické
+pokročilé Eureky do textové podoby. Chodí docela dobře, má i možnost
+překladu pro M-BASIC. Jediné, co určitě neoceníte, je imbecilní syntaxe. Při
+pouhém spuštění programu se vypíše cosi jako nápověda, ale někomu to stačit
+nemusí. Já ale nebudu tady tu syntaxi rozebírat. Jenom vám řeknu, že musíte
+program spouštět z příkazové řádky programu CCP.COM. Počet parametrů je
+volitelný, ale tři minimálně. První z nich je jméno souboru, druhý je 'M'
+pokud chcete překlad pro M-BASIC nebo 'N', další je 'I' pro vypnutí
+kontroly syntaktických chyb nebo 'N' no a o těch dalších si přečtěte. Každý
+z parametrů musí být na svém místě, takže třeba nejde, abyste vynechali
+čtvrtý parametr a napsali až ten pátý za ten třetí. No prostě je to síla.
+Ale zase na druhou stranu, překlad je slušnej.
+
+MBASIC - Microsoft Basic
+Tento interpret Basicu je dost slušnej. Má o moc víc příkazů než Basic
+standardní, i když je fakt, že některé postrádá. Kdysi jsem o tom napsal
+několik "knih", ale žádná se mi nedochovala.
+
+MEM - Paměťový editor
+Jo, už je tu! Dost dlouho jsem ho nemohl získat, z čehož jsem byl dost
+nešťastnej. Ale p. Milan Antal mi velice pomohl, když mi ho zaslal, za což
+mu velice děkuji. No a teď co říct o tomhle editoru? No je toho dost:
+Program se ovládá funkčními klávesami, funguje v něm nápověda s mezerníkem
+a fungují i další kurzorové kombinace. Protože si prohlížíte a editujete
+paměť, mají samozřejmě jiný význam než třeba v textovém procesoru, takže
+třeba šipka doprava jede o adresu v paměti dál. Jedna dost zajímavá
+kurzorová kombinace, mezerník + dolní šipka, by se vám mohla občas hodit.
+Vysloví totiž ASCII kód znaku, na kterém stojíte.
+Nedávno jsem si s MEMem hrál zase trochu víc, takže jsem zjistil i další
+kurzorové kombinace:
+kurzor dolů a nahoru skáče po 256-bajtových stránkách příslušným směrem.
+No a konečně přeřaďovač s šipkou doleva nebo doprava vyhledá a kurzor
+umístí na nejbližší znak signalizující konec řádku (ASCII hodnoty 13, 10
+nebo 24). Samozřejmě že hledání se provádí příslušným směrem.
+No a teď něco k funkčním klávesám a jejich významům:
+F1 vyhledává. Zadáte ASCII kód hledaného znaku a editor ho najde. Tato
+klávesa stisknutá s přeřaďovačem funguje asi tak, jak byste čekali, no
+prostě vyhledá tento znak znovu. Pokud nebyl žádný znak zadán, funguje
+stejně jako F1 samotná.
+F2 ohlásí pozici. V základním režimu jste v paměti RAM, ve které je každá
+pozice jako jedna relativní adresa v bance vyhrazené pro RAM. Ti kdo vědí,
+jak je paměť organizovaná, nebudou mít problémy. Takže to co se ozve jako
+adresa je třeba to, co se v Basicu zadává funkcím PEEK, PEEK$ a POKE. No a
+když se vám podaří přepnout se do paměti EPROM, ve které je operační systém
+a kterou nelze softwarově přepsat, řekne vám editor těch údajů víc. Abych
+nějaké vyjmenoval, tak řekne třeba logickou adresu v aktuální bance,
+fyzickou adresu v rámci celé paměti, číslo banky no a tak dále. Proč se
+těch údajů vysloví víc, tak to je pochopitelné, protože v paměti RAM se
+editor chová jinak než když jste v nějaké jiné bance. No zkrátka, když jste
+v RAMce, tak nic jiného než adresu v ní nepotřebujete.
+F3 zapisuje zadaný text do paměti. U této funkce musím hlavně vysvětlit,
+co a jak zapisovat. No takže tato funkce umí zapisovat všechno, tedy ASCII
+hodnoty i textové řetězce. Když chcete zapsat text, napíšete apostrof, ten
+váš text a buď enter pro ukončení editace nebo čárku pro další složku
+zapisovaného řetězce. Možná se divíte, proč to není udělané tak, aby se
+text ohraničoval apostrofy, ale na to už vám teď neodpovím. Ale prostě když
+už nemám zdroják, tak asi nemůžu nic s tim udělat, takže respektujte to co
+editor přikazuje. Takže z toho co jsem napsal vyplývá, že zapsat můžete
+najednou více složek. Buď teda ASCII kódy a nebo text. Pokud budete všechny
+složky oddělovat čárkou a řádně dodržovat pravidla psaní, budete jistě s
+výsledkem spokojeni. Snad ale nemusím dodávat, že za poslední složkou se
+čárka nedělá.
+F4 nabízí tyto paměťové funkce:
+písmeno S = přejdi na jinou stránku. Je zvláštní, že editor vás vyzve,
+abyste napsali číslo 0 až 255, ale přitom to udělat nemůžete. Je tam tedy
+nějaký jiný omezený rozsah a asi ne bezdůvodně. Spíš bude chyba v hlášce.
+Poznámka: když místo zadání stránky stisknete pouze enter, jste zpátky v
+RAMce.
+M = změň mapování. Tak tohle je zajímavý přepínač a zřejmě se vám bude
+líbit. Když totiž jste na počátku práce v RAMce, editor nic nedělá, jenom do
+ní vleze. Ta RAMka, do které se dostanete třeba z Basicu nebo z jiného .COM
+programu včetně MEMu, má ve svých posledních dvanácti KB namapovanej kód
+překladače Basicu a jinýho systému. No a kvůli tomuhle standardnímu
+mapování vy nevidíte ty věci, které po přemapování tohodle jsou vidět. Taky
+jestli jste zkoušeli někdy do tý oblasti psát, tak jste asi přišli na to,
+že se nic nestalo, protože jste zapisovali sice na adresy, na kterých by
+měla bejt RAMka, ale protože ta neviditelná oblast je přemapovaná jinýma
+věcma, tak jste vlastně zkoušeli psát do EPROMky. No a víte vy vůbec, co
+tam je? No tak abych tak vyjmenoval, tak třeba záznamník, telefonní seznam
+(tedy myslím ta data), diář, virtuální obrazovka, buffer pro jeden fyzickej
+sektor diskety no a takový. Možná se mi to povedlo vyjmenovat všechno,
+možná ne.
+V = výplň bloku znakem. Tak tahle funkce předpokládá, že jste si označili
+blok pomocí F5. Když ho najde, dá vám možnost vložit ASCII kód znaku,
+kterým se oblast vyplní. Teď nevim, k čemu to může bejt dobrý, ale vy si už
+určitě pro tuto funkci uplatnění najdete.
+F5 je klávesa pro blokové operace. Pokud ji stisknete dvakrát, nastavíte si
+dvě značky bloku. Stisknete-li ji potřetí, bude vám umožněno takovýto blok
+uložit.
+Pro ukládání jsou zde dvě volby:
+A=binární ukládání, B=ASCII. Škoda že mi nezůstal zdrojáč,
+bejval bych to obrátil, protože by to akorát pasovalo na počáteční písmena.
+Ale je možný, že to najdu v tom .COM souboru a opravim to. No ale teď to
+podstatný. Binární ukládání, to je jasný. Ukládá znaky jak jsou. No ale to
+ASCII ukládání, to už mi teda opravdu neni jasný. Ale je asi fakt, že když
+jsem to zkoušel, tak u všech znaků byl bit 7 vyclearovanej, tedy off, takže
+by to mohlo ukládat třeba takhle. A nebo to vynechává řídící znaky. Ať tak
+či onak, ukládání v ASCII volbě by mělo být opravdu ASCII bez žádnýho
+binárního bordelu.
+Poznámka: Škoda, že když už jsem nezachránil zdroják, tak že jsem aspoň
+nezachránil ten .COM soubor, protože ta poslední verze byla fakt vymakaná
+a hlavně bez chyb. Tahle verze se mi potulovala na některém jiném disku,
+ale zase na druhou stranu, zaplať pánbůh i za ni. Ale právě v tom ukládání
+má jednu chybu. Když totiž označíte blok, ve kterém je mezi značkami adresa
+32768, tak to nebere v úvahu tu koncovou značku a ukládá až do bůhví kam.
+Tohle vás ale vůbec nemusí trápit, protože jsem udělal prográmek, kterej
+tuhle chybu opraví tak, že prostě ukládá paměť RAM bez chyby. Jenom se mu
+musí zadat adresa počátku a počet bajtů.
+F6 a F7 - obvyklý význam.
+F8 - hexadecimální výpis. No tak tahle funkce by byla skvělá, kdyby ale
+fungovala. Tedy ona vypadá, že funguje, ale když si označíte blok, kterej
+chcete vyjet v hexu, tak pak zjistíte, že v celým souboru neni nic jinýho
+než první znak bloku okopírovanej místo těch ostatních. Vůbec mi neni
+jasný, jakto že se to stalo, ale prostě už to tak je. To je docela velká
+chyba, kterou ale už bohužel nemůžu napravit, ledaže bych se šťoural ve
+strojáku toho MEMu. Jenže jak je to přeložený Pascalovským kompilátorem,
+tak je to strašnej a složitej kód. Jo kdyby to bylo v Assembleru, tak to by
+bylo žůžo. No ale nezoufejte. Když jsem se do výsledku díval, ten opakující
+se hex znak tam byl furt, ale jako poslední slovo (4 hexačíslice) na jednom
+řádku znamenalo kontrolní součet všech šestnácti bajtů. To je dost dobrá
+funkce a už jenom kvůli tomu jsem rozhodnutej s tim něco udělat. Asi
+napíšu program, kterej veme soubor a udělá jeho dump. Takže byste pak mohli
+udělat to, že byste si uložili normálně klávesou F5 data a pak je dali tomu
+programu. Takový podobný program už je, ale přece ho nebudu kopírovat. Za
+to, že jsem to v MEMu takhle zkurvil, vám to musim nějak vynahradit.
+(ale houby houby, houbičky) Tak si představte, že jsem se tedy v tom MEMu
+hrabal tak dlouho, až jsem to opravil. Program pro dump souboru jsem měl už
+rozpracovanej, ale smazal jsem ho. Kromě tohodle jsem taky opravil to, že
+když mačkáte třeba kurzory rychle, tak to tak rychle nejde, protože se to
+jakoby zasekává. Teď už můžete posouvat kurzorem jak rychle chcete.
+Shift F2 - skok na adresu
+Tady se zadává buď adresa v RAMce nebo relativní adresa ve stránce EPROMky.
+Když místo adresy napíšete otazník, jste v RAMce a máte nastaveno mapování na
+odkrytí těch horních oblastí, tak si pak můžete na nějakou z těch zmiňovaných
+částí skočit napsáním jednoho z vyjmenovaných kódů.
+Shift F3 - volání podprogramu. Tak tohle opravdu funguje, dokonce občas i v
+EPROMce. Pokud budete chtít, aby editor chvilku počkal zatímco vy půjdete
+na kafe, tak si někam do RAMky (to je jedno kam, ale hlavně nad adresu
+21000) dejte program WAIT.COM a stiskněte tuto klávesu. Program bude
+spuštěn.
+Jeho činnost je popsána níže. A nebo třeba zkuste stránku 0 a na prvním
+bajtu dejte tohle a poslouchejte.
+Shift F4 překopíruje označený blok na místo kurzoru.
+Shift F5 nahraje soubor do paměti. Tady myslím není žádná chyba s adresou
+32768. Ale pozor: editor nic nekontroluje, takže když přepíšete adresy
+Sysram, může vám Eureka zatuhnout.
+Shift F6 zruší značky bloku.
+Shift F7 je doplněk k F3. Umožní na zadanou adresu (případně i o adresu
+dál) zapsat šestnáctibitovou hodnotu, tedy v rozsahu 0 až 65535. Když si
+stoupnete na první bajt nějaké adresy, zvolíte tuto funkci a namísto
+vložení hodnoty k zápisu stisknete pouze enter, adresa na kurzoru se
+spočítá a vysloví.
+No a poslední Shift F8 podá stavové informace.
+
+MIX - Míchání samplů
+Tento program Vás požádá o vložení dvou jmen souborů se samplama, které se
+pak pokusí smíchat. Není to špatný, ale zase ne tak dobrý. No prostě
+vyzkoušejte a uvidíte. Uživatelé PC a jiní pokročilejší uživatelé tim asi
+pohrdnou, protože znají lepší prostředky.
+
+OKIPRN - Setup tiskárny
+Tento program je původně napsán pro IBM PC a kompatibilní počítače. Já jsem
+ho stáhl na internetu a líbilo se mi, že umí nastavovat tiskárny Epson,
+které se s Eurekami dodávají. Měl ale docela imbecilní ovládání, takže jsem
+ho přepsal pro Eureku s využitím funkčních kláves. Program je sice
+anglicky, ale mnozí z vás si jistě poradí. Například program od Milana
+Antala na nastavování je určitě lepší, ale jak já řikám, tohle taky
+funguje. Navíc to umí nastavovat tiskárny IBM, které se s Eurekami
+nedodávají, ale ta možnost tam vždycky je.
+
+PASSWRD - Chraňte si svá data
+Program napsal Ondřej Fránek, mě dobře známý člověk. Program měl sloužit
+spíše jako ukázka, ale mě se líbil. Zdroják jsem sice neměl, ale ideu jsem
+pochopil a tak jsem to napsal. Jeho jméno tam možná taky někde je. Pokud
+budete tedy chtít ochránit si vaše data heslem, zadejte tomuto programu
+jméno souboru a on ho spolehlivě zakóduje. Heslo si musíte pamatovat,
+protože program ho nikam neschovává. Když teda při dekódování zadáte špatné
+heslo, program to nekontroluje, ale podle toho taky bude vypadat výsledný
+soubor. No ale funguje to dobře. Program má tu výhodu, že kóduje bajt po
+bajtu a nepotřebuje tak žádné dočasné soubory k ukládání dat. Takže pokud
+budete mít na disku všech 792 KB obsazených programy a budete přesto chtít
+některý z nich zaheslovat, půjde to. A další výhodou programu je, že
+používá velkou část paměti, takže je dost rychlý.
+
+RD - read
+No tak tohle není bůhví co. Je to malej primitivní prográmek, kterej vezme
+soubor a čte ho. Čtení je ale přizpůsobené pro písaře. No prostě to funguje
+tak, že mezi jednotlivými slovy textu dělá program takovou pauzu. Konec
+řádku se ohlašuje takovým hudebním signálem. Vyslovování znamének se
+nastavuje na "všechna", abyste pořádně věděli, kdy je mezera nebo jiné
+znaménko. No a nakonec i ta pauza se dá měnit.
+No já vím, žádný zázrak, ale jednou jsem to napsal, tak to tady musí taky
+bejt. A to jsem to musel trochu vylepšovat. Původní verzi bych sem ani
+nemohl dát, protože ta by byla nepoužitelná. Nezapínala totiž vyslovování
+všech znamének, jako konec slova brala jenom mezeru, prodleva byla
+konstantní a vůbec se nedala přerušit. Tato nová verze se snad dá přerušit
+pomocí ESC nebo pozastavit pomocí jiné klávesy. Ale asi to budete muset
+zkoušet víckrát, protože to není spolehlivé.
+Poznámka: ta dřívější verze dělala pauzu konstantní, vždy asi jednu vteřinu
+za slovem. Tato verze se snaží být trochu chytřejší a dělá za každý znak
+slova 200 milisekund, takže třeba za 5 znaků jednu sekundu. Je to dost
+pomalé, ale jak už bylo řečeno, dá se to na začátku změnit.
+
+READ - další čtečka
+Pro Eureku bylo napsáno už mnoho programů, které umí číst soubory s
+velikostí omezenou jen kapacitou disku. Ale tento program má být převratnou
+věcí, protože obsahuje množství funkcí. Podporuje různé režimy vyslovování
+znaků, třeba i hexadecimální výpis nebo ASCII 7-bitový. Dokáže vyslovovat
+pozici v souboru nejrůznějšími způsoby, třeba v procentech, jako číslo
+řádky nebo jako Eureka, tj. sloupec, řádek, strana. Za tyto a jiné funkce se
+však platí pomalostí třeba při vyhledávání. Ale stejně to je ještě
+snesitelné, takže až bude program po úplném dokončení zařazen, hned sedněte
+k Eurece a zkoušejte.
+Poznámka: program umožňuje také přepisování znaků v souboru v přepisovacím
+režimu, takže nejde vložit nic nového. Ale můžete přepisovat čímkoliv,
+dokonce i znakem s požadovanou ASCII hodnotou.
+
+S - slovník
+Proč je tento program tak malý? No přece protože to není celý slovník, ale
+jen program k němu. Jde totiž oslovník, který je mezi Eurekáři dost
+rozšířen. Je anglicko-český a je na třech disketách. Na té první je program
+S.COM a tohle je jeho další verze. Podařilo se mi totiž získat zdrojové
+texty, které jsem však po dokončení změn ztratil. No a co to umí navíc? Po
+stisku klávesy F4 to umožní do zvoleného souboru psát řádky textu, třeba
+výpis z právě slyšeného překladu slova. No a pokud stojíte na slově, na
+kterém příště chcete začít, ukončete program a budete dotázáni, zda chcete
+uložit poslední slovo.
+Poznámka: aby se slovo správně uložilo, musíte stisknout klávesu F2, aby
+Eureka vyslovila anglicky toto slovo.
+
+SAVEMEM - doladění chybičky
+Tento program je dost velký na to, co by měl umět, možná až příliš. Ale
+zase je tak malý, že nemůžete přemýšlet o tom, že byl vyroben v Pascalu. No
+jo, to je můj jediný program napsaný na Eurece v C, konkrétně Small C.
+Program opravuje chybičku paměťového editoru MEM, kde se nesprávně uloží
+blok paměti označený přes adresu 32768. Pokud budete tedy chtít blok
+uložit, ukončete paměťový editor a spusťte program. Tomu zadejte počáteční
+adresu a počet bajtů. Program pak uloží obsah paměti do vámi zvoleného
+souboru.
+
+SCAN - co dokáže externí klávesnice
+Toto je jenom taková blbost. Program, pomocí něhož můžete na externí
+klávesnici psát braillovým písmem. Jednotlivé body jsou písmenům na
+klávesnici přiřazeny takto: 'S' = bod 3, 'D' = bod 2, 'F' = bod 1, 'J' =
+bod 4, 'K' = bod 5, 'L' = bod 6. Mezerník zůstává jak je.
+
+SING - zpěv
+Už jste slyšeli Eureku zpívat? Já až v době, kdy jsem dokončil tento
+program. Návod je přímo v něm. Můžete skládat vlastní skladby. Nejdřív se
+zadávají noty a pak slabiky, které se mají vyzpívat na těch notách. Myslím,
+že návod je pochopitelný. Znám totiž jednu uživatelku, která moc počítačům
+nerozumí a taky to zvládla. Takže, hodně zábavy a ať se vám příjemně
+skládá.
+
+SM - Split Music
+Nedávno jsem se rozhodl, že si na kazetu nahraju skladby z hudebního editoru
+Eureky. Protože však mám PC a můžu si ten zvuk všelijak upravovat, chtěl jsem,
+že u skladeb, které využívají ke hraní nějak rovnoměrně horní i dolní osnovu,
+si ty osnovy od sebe oddělím a pak to nahraju na PC a každá osnova bude
+jeden kanál. No a to je také funkce tohoto programu. Veme soubor typu .MEL a
+rozdělí ho na dva. Každý pak bude obsahovat skladbu o stejné délce a v jednom
+bude horní a v druhém dolní osnova. Taky jsem pak přemejšlel, že někdy se
+stane, že skladba nezačne pak hrát v nějaké osnově, když se rozdělí. A tak
+program umí vložit před začátek té osnovy jeden tón, abyste si mohly ty
+kanály podle toho srovnat. No jo, zase je to takovej spíš neužitečnej program,
+ale tak co.
+
+STATUS - Jak je na tom vaše Eureka?
+Tak tohle by byl asi další program, který bych zařadil mezi top 10
+nejzdařilejších. Umí zjišťovat o vaší Eurece lecos, také věci, o kterých
+ani nevíte, že se dají nastavit. Přemýšlel jsem, že by se mohla udělat
+obdobná verze pro programátory, která by umožňovala i hodnotu změnit, ale
+nakonec z toho sešlo. Ale i tak je to dost dobrý.
+
+TABULKY - matematické tabulky
+Byla doba, kdy jsem byl okouzlen matematikou a vším, co s ní souvisí.
+Matematické tabulky jsem měl vždy jen v braillově písmu ve škole, ale na
+Eurece nikdy. No a tak jsem udělal program, který takové matematické
+tabulky vytváří do souboru. Těch tabulek tam moc není, asi jenom tři, čtyři
+nebo tak. Taky nevím, jestli je to v tom souboru správně, tedy myslím třeba
+zarovnání ve sloupečkách nebo tak, ale snad jo. Mezi jinými tabulkami je
+tam také ASCII tabulka, která ale není tak špatně udělaná. Znaky, které
+není možné vytisknout normálně (tedy třeba řídící) jsou zapisovány jako
+třeba "^M" pro CTRl-M nebo tak.
+No tohle taky není bůhví co, ale taky na to nesmím zapomenout.
+
+UNERA - Obnovte si soubory
+Tento program jsem kdysi dostal, ale už je to moc dávno. Furt ale řikal že
+neběží pod správnou verzí CP/M. Tak jsem ho natáhl do paměťového editoru a
+cracknul. Teď už běží. Jedinou jeho nevýhodou je, že nekontroluje, zda
+soubor lze či nelze obnovit a prostě ho obnoví. Pokud zrovna obnovit nešel,
+tak tam budou nesmysly. Pokud ale chcete nějak na úrovni obnovovat soubory,
+zkuste funkce programu FUTIL, který vše kontroluje. Ale zase tenhle program
+byl první, je maličký a taky byste mu měli dát aspoň jednu šanci, když už
+jsem ho pro vás cracknul.
+
+WAIT - Čekač
+Jedinou funkcí tohoto programu je to, že po natáhnutí začne cvakat a dělá
+to tak dlouho, dokud něco nestisknete. Cvakat musí proto, aby se Eureka
+nevypla. Čekání je také jeho jedinou funkcí. Má ale spoustu ošetření a hodí
+se třeba pro natáhnutí do paměťového editoru a spuštění, aby se vám editor
+nevypl. Alespoň myslím, že program není nějak závislý na adrese, od které
+je spuštěn, ale úplně nejlepší je, když ho spustíte třeba od adresy 21256.
+
+DOC\*.* - různé texty
+---------------------
+UNDOC - Nezdokumentované věci
+Soubor popisuje několik adres v paměti Eureky, které nejsou nikde jinde
+popsány. Tyto informace jsou tak aspoň na 99,9% pravdivé. Soubor vznikl
+tak, že jsem se v paměťovém editoru procházel v kódu uloženém v EPROMce a
+objevil jsem tyto adresy postupnou analýzou kódu. Věřím, že pokud dnes
+ještě někdo má zájem o programování na Eurece, tak mu tyto informace budou
+snad k něčemu.
+Poznámka: když tento soubor vznikl, tak se nejdřív jmenoval NEZDOK.TXT. Jednou
+se ale stala taková divná věc, že v jeho prostředku se najednou vyskytla
+dlouhá řada znaků ASCII hodnoty 229 (podle Eureky sigma) a tak jsem musel kus
+tohoto souboru i s těmito znaky vymazat, aby se to dalo číst. Později se
+soubor rozšířil tím, že jsem začal bádat ještě víc a pak se i přejmenoval na
+UNDOC.TXT. I formátování souboru se trochu změnilo a je to myslim dobrý.
+Dokonce jsou tam i myslím dvě rutiny v assembleru vykoumané z EPROMky. Není
+vyloučené, že se v budoucnu sem něco nepřidá.
+Poznámka 2: A právě že se sem přidalo hodně věcí. Vlastně se soubor
+UNDOC.TXT rozdělil do několika menších soubůrků a vytvořil se pro něj
+samostatný adresář. Už nejsou k dispozici jenom nezdokumentované systémové
+proměnné, ale také rutiny a zajímavé textové řetězce.
+
+DISK.DOC - Disk a jeho motor
+Informace v tomto dokumentu jsou spíše pro zábavu. Postupem času jsem
+zjistil, že když používám informace z tohoto souboru, někdy se stejně
+požadovaného hrabání diskové hlavy nedosáhne. Proto nebuďte naštvaní,
+budou-li informace v dokumentu v rozporu se skutečností. Pokud se
+rozhodnete něco vyzkoušet, raději použijte prázdnou disketu. Do dneška se
+mi nepodařilo zjistit, co ty všechny příkazy vlastně ve skutečnosti
+znamenají. Kdybych to věděl, možná bych se divil.
+
+
+GRAPHICS\*.* - různé obrázky
+----------------------------
+EUREKA.GRF - Obrázek Eureky
+GRAPH.GRF - Co všechno jde v grafickém editoru nakreslit
+KALKUL.GRF - Obrázek takové kalkulačky
+
+M-BAS - programy do M-Basicu
+----------------------------
+HANGMAN - šibenice
+Ano, šibenice. Nebo alespoň tak se této hře říká u nás. Jedna taková hra v
+češtině již existuje pro standardní Basic a hádají se různá města. Tato hra
+je v angličtině. Je převedena z Basicu anglické pokročilé Eureky. Byl zde
+však jeden problém; chyběl datový soubor s popisem slov, která se mají
+hádat. Já jsem tedy udělal takovou věc, že jsem si v programu prohlédl, jak
+se tam manipuluje se souborem a podle toho jsem vytvořil datový soubor
+obsahující všechna klíčová slova v Basicu. Pro znalého programátora není
+problém takovou hru hrát, protože tyto slova používá a zná, ale co ostatní,
+kteří umí anglicky a přesto nemohou hrát. Ale mohou. Jen si musí udělat
+svůj datový soubor obsahující něco jiného, třeba jména měst, zemí, známých
+osobností nebo cokoliv jiného. No a teď k tomu, jak takový soubor vytvořit.
+1. Hlavní věc je, že si musíte vypnout v záznamníku nebo textovém procesoru
+řádkování, protože soubor musí být jedna dlouhá řádka. To se dělá tak, že
+stisknete F3 (formátovací možnosti) a pak dvojité vé. Až se ozve
+"automatické řádkování vypnuto", první a ta hlavní věc je hotová.
+2. Každý záznam v souboru vypadá takto:
+- má 18 znaků.
+- prvních 15 znaků je text jedné položky doplněný do patnácti znaků
+mezerami
+- další tři znaky je skutečná délka textové položky bez mezer, číslo je
+také doplněno na 3 znaky mezerami.
+Příklady naleznete v datovém souboru.
+
+MUSIC - a co takhle trochu hudby
+Tak tohle je docela zvláštní program a už taky docela starej. Ale ne zas
+tak špatnej. To jsem takhle procházel různý programy a hry v Basicu a
+hledal jsem, kde by mohly být nějaké melodie. No a když jsem jich našel už
+dost (asi okolo padesáti), sestavil jsem z nich datový soubor. Ten soubor
+jsem vytvářel nejdřív v textovém procesoru. Soubor obsahoval řádky plné
+čísel, kde byly frekvence a délky tónů. Taky tam byly čísla nástrojů a
+takový a bylo to ňák zvláštně oddělovaný. No to už přesně nevim. Ale pak
+jsem udělal jednu z opravdu dobrých věcí, ten textovej soubor jsem převedl
+takovým podivným mě teď už trochu neznámým způsobem do binárních dat. Jenom
+vim, že ty čísla jsou jako 16-bitový slova a kupodivu je to tak dobře
+udělaný, že se ten program v tom dost dobře vyzná. No a v tom programu je
+pak takovej seznam indexů do toho souboru, aby ten program věděl, kde je
+jaká melodie.
+No to bylo o tý struktuře. No o programu snad nemusím nic dodávat, protože
+si poradíte. Jediný co musíte udělat je spustit ho. Pak už je ale všecko
+jednoduchý jak facka.
+
+BACKSPK - otáčení textu
+No tak teď si asi řeknete: "jéžišmarjá, proč dělá takový kraviny když už
+jich je takovejhle dost". No to jo. Už jsem sám viděl asi tři nebo čtyři
+programy, které stejným způsobem otáčely text, takže to pak řikalo všechny
+písmena v obráceným pořadí. No jo, ale zkuste udělat program, taky jen tak,
+kterej neobrací takhle, ale obrací písmena v každém slově. Takže například
+věta "Jak se máš" by v těch normálních programech vypadala takto: "?šám es
+kaJ". No a v tom mým vypadá takhle: "kaJ es ?Šám". No a sám si myslím, že
+tenhle způsob je přirozenější. Hmm, zkuste se nad tím zamyslet, než to
+vyhodíte!
+
+DIVIDE - program dělič
+Tohle je asi jeden z mých nejlepších matematických výtvorů. Kdo mě zná míň,
+tak se asi bude divit, jak to že jsem něco takovýho vůbec dokázal, když na
+střední škole jsem měl furt jenom čtverku na vysvědčení. No ale tohle je
+úplně o něčem jiným. To bylo proto, že jsem se učil jenom to, co mě bavilo.
+No a dělit se zbytkem na papíře jsem se učil přece už na základce! No a to
+je přesně to, co to umí. Je to divný, že? Furt něco jenom zlepšuju a nic
+víc. No jo, ale tohle není náhrada operátoru pro dělení v Basicu. To je
+něco víc! Když dáte dvě čísla, která jako zlomek jdou vykrátit, tak to
+program udělá, aby se pak při dělení nemusel zatěžovat s takovejma velkejma
+číslama. A proč je to ještě víc? Protože to ten operátor dělení nepoužívá
+jako při jednorázovým dělení, ale dělá to přesně jako na papíře, takže se
+ty čísla můžou dělit klidně na tisíc desetinnejch míst. To je, co? No a
+ještě proč je to víc (to je nuda, co)? No tak ještě proto je to víc,
+protože ten výsledek se může buď vyslovit, vytisknout nebo dát i do souboru
+(teda aspoň myslim). No a to je vše.
+
+EDITOR - hudební editor
+Ach jo, zase napodobenina. Ale ne. Tohle je úplně o něčem jiným. Dá se tady
+udělat taky čtyřhlasá melodie. Má to sice omezení, protože všechny noty
+toho vícehlasu musej mít stejnou dýlku, ale má to 10 nástrojů. Kromě
+šipkovejch příkazů to má taky písmenný příkazy. Nic ale není nikde
+zdokumentovaný, takže mě dejte čas. Budu procházet zdrojáč a ty příkazy
+zkusim najít, protože si ty písmena už nepamatuju:
+esc - ukončení programu
+o - celá
+h - půlová
+q - čtvrťová
+e - osminová
+s - šestnáctinová
+t - dvaatřicetinová
+x - čtyřiašedesátinová
+tečka nebo apostrof - tečkovaná nota
+d nebo D - vymazání noty (jako F7 v hudebním editoru)
+f nebo F - skok na danou pozici
+g nebo G - zadání pozice, na kterou se skočí (skok nemusí být dozadu)
+i nebo I - zadání nástroje pro další použití
+mezerník - zvýší se počet hlasů a tón i s atributy na kurzoru se zaznamená
+c nebo C - vymazání skladby
+levá+pravá+horní šipka - začátek skladby
+levá+pravá+dolní šipka - na konec skladby
+S - uložení skladby (vlastní formát)
+w nebo W - kde jsem
+L - nahrání skladby z disku
+levá+pravá - přehrání skladby
+E - vymazání pozice (zůstane prázdná, ostatní se nepřesunou)
+levá+přeřaďovač - kopíruj aktuální pozici na předchozí
+horní, dolní, levá, pravá - jako v hudebním editoru
+r - pomlka (samozřejmě pro všechny hlasy)
+Další informace:
+maximální počet pozic: 1000
+maximální počet hlasů: 4
+maximální počet nástrojů: 10
+Poznámka: pozorně si přečtěte příkaz a dbejte na to, abyste ho zadali tak,
+jak je uveden. Někde je možnost psát velká i malá písmena, ale někde ne.
+
+MCODE - generátor strojového kódu
+No tak tohle je taková trhlá věc. Ti, kdo nevědí, co je to strojový kód,
+tak je jim program na dvě věci. Ale těm potrhlejším doporučuji program
+vyzkoušet. Je tu však jedna věc, která neni a asi nebude dořešená: editor
+hlásí aktuální adresu tak, jako byste psali normální .COM program, tedy od
+100H nahoru. Program se tam ale ukládat nemůže, protože tam je kód MBASICu.
+Ukládá se od adresy 32000. Chcete-li psát pravý COM, který pak uložíte a
+budete spouštět, je to OK a budete se cítit jako doma, no prostě všechno
+adresování bude logický a přirozený. Ale jak asi tušíte, není možné takový
+program spouštět. Je zde sice funkce Volání podprogramu, ale pak je nutné
+říct, že nemůžete brát ohled na adresu relativní, tedy 100H, ale fyzickou v
+paměti, tedy 32000 (7D00 hex). Volání podprogramu je třeba vhodné,
+potřebujete-li si napsat jednoduchou rutinku, která bude vykonána jen
+jednou, třeba rutinka, která čeká do stisku klávesy. Takovou funkci plní
+již výše zmíněný program WAIT.COM. Tento program sice nebyl psán v
+generátoru, běží sice od adresy 100H, ale klidně i od jiné, třeba právě od
+32000 (7D00), protože neobsahuje žádné absolutní adresy, jen jeden
+relativní skok. A to je i návod pro vás, jak psát COMy, které se dají zde
+spustit. Takže odteďka už žádné absolutní adresy, jen relativní. Je fakt,
+že instrukce JR má dosah 128 bajtů dopředu a 128 bajtů dozadu, ale to je
+přece na malé prográmky dost. Budete-li mít potřebu něco někam uložit,
+raději používejte instrukci PUSH a POP a frkejte to na stack. Nemusíte ho
+ani nastavovat, klidně můžete použít ten MBASICovo. Chcete-li příklad, zase
+program WAIT. Tam právě ukládám hodnoty jen na stack.
+A teď ještě pár poznámek:
+a) při zadávání kódů Eureka hlásí, že bude-li zadána hodnota větší než 255,
+kóduje se jako slovo. To je vhodné například při volání podprogramu, kdy
+musíte zadat kód pro instrukci CALL nebo JP a pak adresu. Tak zadáte třeba
+50000 a výsledkem budou dva bajty.
+b) já vím, že se motám jen u zadávání dat, ale tam je také toho nejvíc,
+takže ještě jedna věc. To, co vám může hodně pomoci, pokud máte rádi
+šestnáctkovou soustavu, je možnost zadávání instrukcí jako hexadekadická
+čísla. Chcete-li třeba napsat kód instrukce "PUSH BC" (197), napíšete znak
+"&", písmeno H jako hex a bezprostředně za tím číslo "C5", tedy 197 v
+šestnáctkové soustavě. Konečná podoba kódu je tedy "&HC5". Pokud byste
+náhodou chtěli zadat číslo v osmičkové soustavě, místo písmene H napíšete
+písmeno O. A když se budete ptát, kdo tenhle dvojpísmennej prefix vymyslel,
+prosím neurážejte programátora, ten za to nemůže, to je konvence MBASICu.
+c) no a teď jedna věc pro programátory. Budete-li chtít vypsat řetězec
+znaků, je možné zavolat funkci Eureky, kterou ona sama používá dost často.
+Je na adrese F091 hex. Řetězec se zadá bezprostředně za voláním a je
+ukončen binární nulou (00 hex). Zadání může tedy vypadat třeba takhle:
+&HCD ; CALL
+&HF091 ; adresa
+97 ; a
+104 ; h
+111 ; o
+106 ; j
+0 ; ukončovací znak
+&HC9 ; instrukce RET
+d) nebylo toho už dost? Ještě chvilku vydržte. Kód můžete uložit jak v
+binárním, tak i v textovém tvaru. Neradujte se, textový tvar neznamená zde
+výpis do jazyka symbolických adres. Jde o hexadecimální výpis v textovém
+souboru. Zde je nutné říct, že přípona souboru se ignoruje. Chcete-li
+vypsat program do .COM souboru, přípona bude .COM, jinak .HEX. Ukládáte-li
+do binárního souboru, nemusíte na konec programu přidávat instrukci RET, tu
+přidá ukládací rutina. A věřte, že ukládací rutina je inteligentní. Koukne
+se na poslední bajt, a když tam najde RET, nic nepřidává.
+e) jak teď projíždím program, zjistil jsem, že v předchozím příkladu je
+instrukce RET na konci také zbytečná, protože před voláním podprogramu se
+také přidá.
+f) funkce Adresář disku nefunguje tak, jak byste asi čekali. MBASIC to
+totiž neumožňuje. Je zde tedy alespoň náhrada, vyslovení jmen souborů v
+adresáři. Prohledávají se jen soubory s příponou .COM.
+g) co vás asi hodně nadchne, tak to je možnost vkládání celých textových
+řetězců. V předchozím příkladě je tedy zbytečné vypisovat ASCII hodnoty.
+Stačí přerušit vkládání, čímž se dostanete do hlavního menu.
+Pak místo F3 stisknete mezerník. Zadáte řetězec, stisknete ENTER (zde tedy
+F8) a je to.
+h) právě před chvilkou jsem udělal takovou změnu, že když je nastaven režim
+vyslovování na dekadický nebo ASCII, vyslovuje se po F2 adresa i pozice
+jako desítková čísla a když je režim hexadecimální, tak se vše vyslovuje v
+šestnáctkové soustavě a pozici se říká offset, což je opravdu přirozenější.
+Navíc pokud se říká pozice, první pozice je 1 a pokud se říká offset, první
+pozice je 0. To je dobré mít na paměti. Generátor to takhle také
+interpretuje.
+i) funkční klávesa 4 funguje jako F3, tedy umožňuje změnit kód, ale opravdu
+jen jeden kód. Jakmile ho zadáte, jste zpět v hlavním menu programu.
+j) a úplně poslední důležitá věc. Program se ovládá funkčními klávesami.
+Funguje zde nápověda s mezerníkem. Fungují i odskoky na začátek
+(levá+pravá+horní) a na konec (levá+pravá+dolní). Příkaz "ahoj" funguje jak
+by měl. Je tu ale ještě jedna klávesa, která stojí za to, mezerník + dolní
+šipka. Tato kombinace spočte adresu tak, že vezme byte o adresu dál,
+vynásobí ho 256 a přičte byte na aktuální adrese. To je dobré, stojíte-li
+například v instrukci CALL na prvním byte adresy a nechce se vám násobit z
+hlavy (zkuste si vynásobit kódy v předchozím příkladě v hlavě, 240 * 256 +
+145). Při vyslovování je samozřejmě zohledněno nastavení režimu vyslovování
+čísel.
+Poznámka úplně konečná: tenhle program jsem dřív považoval za takovej úlet.
+Teď to platí taky, ale během psaní těchto řádků jsem ho hodně rozšířil,
+takže by se teď určitě dostal do top 10 mýho softwaru.
+
+NFL - fotbal
+Takže další z řady anglických programů, které jsem předělal. Tenhle fotbal
+je dost dobrej, akorát že se pravidly moc neblíží tomu, který dobře známe.
+Asi to bude ten americkej fotbal. Jestli jo, chtěl bych sehnat oficiální
+pravidla. No ale jestli je znáte a umíte tak ňák anglicky, tak si poradíte.
+A vůbec, já je taky neznám a taky to hraju! No a o co jsem to vylepšil?
+Především o zvuk.
+Jo a je tam vlastně taková divná věc. Když vás program vyzve, abyste zadali
+jméno vašeho týmu a vy ho teda zadáte, po stisku entru musíte napsat číslo,
+kterým se pak inicializuje generátor náhodných čísel. Napište cokoliv od
+minus 32768 do plus 32767 a zase dejte enter. Pak zadejte už normálně jméno
+soupeřova týmu.
+
+SEARCH - hledání textu
+Tenhle program asi moc k užitku nebude. To jsem vymyslel proto, že jsem měl
+od někoho program Telefonní seznam, kterej byl zrovna zaregistrovanej na
+jméno Petr Novák. Já jsem si řekl: no Novák a Řehák, to přece neni takovej
+rozdíl. No a tak jsem vytvořil prográmek, kterej v daným souboru vyhledá
+zadanej text a pak se zeptá, jestli se má text přepsat. No a takhle jsem se
+tedy zaregistroval.
+
+STD-BAS\ - programy pro standardní Basic Eureky
+
+SOUNDS - procvičte svůj postřeh
+Kdo zná hru Rakety nebo Missile, asi ví, o co jde. Vlastně je tam objekt,
+většinou tón, který se neustále přibližuje. Vy se snažíte pomocí stisků
+kurzorových šipek nahoru a dolů vyrovnat dva tóny. V této hře je takovýchto
+oběktů 6. Nevím, jak moc je hra zajímavá, ale asi nejzáhadnější věc, kterou
+se jistě budou snažit vyřešit začínající a středně pokročilí programátoři a
+uživatelé, je to, jak se mi mohlo povést, že se stupeň obtížnosti šteluje
+pouhým stiskem přeřaďovače. Kdo chce odpověď, tak ať si program vypíše!
+
+AKORD - primitivní skládání hudby
+No tak nevím, proč tomu vlastně říkám skládání hudby. Jde vlastně o to, že
+si předem zvolíte počet akordů a Eureka pak náhodně přehrává různé akordy a
+ptá se vás, jestli je chcete použít. Mohli byste si říct, že se ale přece
+jenom dá něco složit, když tam ty akordy za sebou složíte. Ale nedá,
+protože po dokončení všech akordů se ty zadané promíchají. Proč, to už
+nevím.
+Poznámka: program kdysi naprogramoval Petr Fabián, člověk mně známý. Mě se
+tehdy nápad líbil a tak jsem ten program udělal i v Basicu na Eurece.
+Původní verze byla na PC.
+
+ASN - pomoc do školy
+Tento program jsem udělal, když jsem já a i jiní nevidomí potřeboval při
+hodinách matematiky počítat arcus sinus a arcus cosinus zadaného úhlu.
+Program by měl fungovat. Není ale asi nijak zvlášť ošetřen proti chybnému
+zadání.
+
+BEEP - pípací bubny
+Když si spustíte hru Napoleon (o ní níže), tak se ozývá taková rytmická
+sekvence pípání. Tento program dělá to samé, že takto pípá, jako kdyby se
+blížilo vojsko a zněly bubny. Pípá se tak dlouho, dokud něco nestisknete
+(aspoň myslím).
+
+BKB - braille keyboard status
+Tento program jsem udělal, když jsem byl nadšenej z toho, že umím skenovat
+stisky braillských kláves z portů. Jediná funkce tohoto programu je vyzvat
+vás ke stisku několika braillských kláves a pak řekne slovy, co jste
+stiskli. Stisknout můžete cokoliv (např. funkční 1 + mezerník + levou
+šipku). Jak je program v Basicu, tak občas nezaregistruje všechny klávesy,
+takže třeba jednu vynechá. Ale vcelku funguje. Na něm si můžete osvojit
+znalosti o skenování braillské klávesnice na nízké úrovni, pokud pochopíte
+výpis.
+
+BUBNY - zabubnujte si
+Tak tohle už není žádná blbá hračka, nýbrž vysoce výkonný bubnový nástroj.
+Můžete si pouštět předdefinované rytmy v předem stanoveném počtu cyklů a
+hrát k nim např. na vašich klávesách, nebo můžete přehrávat předdefinované
+doprovodné akordy, nebo můžete hrát na braillské klávesnici noty nebo na
+externí klávesnici akordy, nebo můžete nahrávat jeden svůj rytmus a
+posléze ho editovat, a nebo si můžete hrát s pamětí programu.
+Program má mnoho nastavení. Každý rytmus nebo doprovod může mít jinou
+rychlost. Pokud hrajete na nějaký nástroj a k tomu pustíte něco v tomto
+programu, nemusí vám to ladit. Proto si můžete ladění upravit.
+Tento program má jistě i jiné funkce, ale o těch zde nebudu psát. Stačí
+napsat otazník a program začne přeříkávat nápovědu. Pokud čekáte asi 15
+sekund, program vás sám upozorní, že ji dostanete po stisku otazníku.
+
+DEADSONG - pohřební píseň
+Pokud máte na Eureku hodně her, jistě znáte klasickou melodii, která se
+hraje při prohře. Účelem tohoto programu je ji dokola hrát. Na popud
+Ondřeje Závodského byla melodie na konci doplněna o pár akordů.
+
+DNES - jak je dnes?
+Program byl sestaven, protože jsem kdysi četl takovou příručku o Basicu a v
+ní bylo několik takovýchto programů. Já chtěl mít však svůj.
+Program na virtuální obrazovku napíše čas normálně, datum, teplotu, čas v
+sekundách, počet dní do konce měsíce a seznam měsíců s počtem dnů v nich.
+No prostě taková blbost.
+
+EURTEST - jak znáte Eureku?
+Toto je můj jediný zábavný test. Procvičí vaše znalosti o Eurece a naučí
+vás přemýšlet i nad věcmi samozřejmými. Pokud v základním testu uspějete,
+jsou připraveny další testy podle toho, zda umíte programovat. Pokud ano,
+můžete si vybrat test Basikácký nebo Pascalovský. V opačném případě vám
+budou položeny další otázky, které se malinko dotknou i počítačů IBM PC a
+operačního systému MS-DOS. Až test skončí, Eureka vás vyhodnotí a podle
+získaného počtu bodů vám dá různé volby a možná vás něčím překvapí.
+
+GARDNER - Gardnerova hra
+No tak tohle je spíš tak vobšlehnutý. Tohle byl program v knížce "Programy
+na počítač IQ151", kterou moje babička jednou našla na popelnici. No a
+tenhle program tam teda byl. Ale je to dost náročný na představivost a já
+to snad nikdy nehrál. Hmm, zkusíte to vy? Je to dost náročný na
+představivost.
+
+HUDBA1 - skládání jednoduché melodie
+Byla doba, kdy jsem nejen já byl okouzlen tím, jak se dá na braillské
+klávesnici hrát a co toho Basic dovede. Tak jsem udělal program, který se
+snaží v reálném čase nahrávat i se všemi prodlevami. Trochu mu to sice
+ujíždí, ale tak líp jsem to v tý době neuměl.
+
+ITEMS - položky
+Tak tohle záleží na každém, jestli to bude brát jako blbost nebo ne. Účel
+programu je prostý: vyzve vás k zadání počtu položek a pak se vás na
+jednotlivé položky ptá a vy je píšete. Položkami může být třeba seznam jmen.
+Pak se položky setřídí a pak se jedna vylosuje. Tak co vy na to?
+
+KARTICKY - hra kartičky (popis viz GARDNER)
+
+KULOMET - cvakací kulomet
+Tento program vznikl asi náhodou. Jeho účelem je cvakat tolikrát, kolikrát
+chcete. Můžete si zadat jak počet cvaknutí, tak i číslo cvaknutí. Kouzelné
+na tomto programu je ale to, že po napsání údajů nemusíte mačkat enter.
+Dříve byl program malinký a bez nápovědy. Když jsem ho ale dával sem, tak
+jsem ho musel trochu ozvučit a udělat z něj normální program. Jinak byste
+totiž vůbec nevěděli, co máte psát.
+
+MEDZA - Médža
+To je blbý název, co? To je totiž vymyšlené slovo, které jsem vymyslel asi
+když mi bylo 13 nebo tak a mělo znamenat hroznou nadávku předem
+nedefinovaného, ale předem tušeného charakteru. Později jsem si utvořil
+takový vlastní svět, ve kterém byly dvě Eureky a obě se jmenovaly Médža.
+Tento program je pouze poslechový, protože jsem v té době nic jiného
+neznal. Je to zároveň můj první program!
+Poznámka: je až s podivem, že se mi tento první program dochoval. Z diskety
+již dávno zmizel, ale kde zůstal, tak to je obyčejný kancelářský papír, na
+který jsem ho po jeho vzniku vytiskl příkazem LLIST překladače BASICu.
+Nedávno jsem si dělal pořádek v mých spisech a tohle jsem tam našel. Tak
+jsem požádal mou sestru, aby mi program nadiktovala, uložil jsem jej na
+disketu a papír zmuchlal. Buďte rádi, že mě vůbec napadlo si jej vytisknout.
+Moc lidí si asi programy netiskne, já to taky nedělám. Tohle byla vzácná
+výjimka.
+
+NAPOLEON - chcete si to rozdat?
+Tento program vznikl úplně zvláštně. Ne že bych měl rád dějepis, ale
+Napoleon mi nějak utkvěl v hlavě. Program jsem vytvořil večer, den předtím,
+než jsem jel na lyžařský výcvik se třídou na střední škole. Tam jsem si
+také vzal Eureku a program jsem předváděl.
+Samozřejmě jsou lidé, kterým se asi líbit nebude, ale přece jenom by se
+mohla najít i hrstka těch, kterým se líbit bude. Nevím, jestli by se vešel
+do top 10, ale poslední určitě nebude.
+
+POLE - hra náhodných čísel
+Tento program se mi docela líbí. Na počátku si zvolíte počet figurek a pak
+s nimi postupně pojedete po políčkách, asi jako u hry člověče, nezlob se. Z
+toho přirozeně vyplývá, že budete muset házet virtuální kostkou.
+Ve hře si můžete vytvořit i rekord.
+
+POZNEJ - víš, kdo sem?
+Program je také opsaný z knížky "Programy na počítač IQ151". Po vložení
+jména se pokusí poznat, je-li mužské nebo ženské. Jak prosté.
+
+PR - příklady
+Program není určen ke zkoušení uživatele z matematiky. Je určen pro děcka
+první až druhé třídy. Vytváří jednoduché rovnice na sčítání a odčítání,
+jako například "X + 3 = 15" nebo tak. Můžete si zvolit i maximální použité
+číslo.
+Program jsem sestavil pro potřeby mé sestry, která měla problém, že jí
+neměl kdo zkoušet. Tak jsem jí vždy spustil program a příklady, které
+program vygeneroval, jsem napsal na stroji. Samozřejmě, že jsem ho mohl
+doplnit o funkci tisku. I když, není tam ta funkce náhodou?
+
+RND - malá zlomyslnost
+Ne nebojte se, program vám nic neprovede. Je ale nesmírně zajímavý, když si
+ho vypíšete. Jeho úkolem je náhodně vybrat vždy jeden asi ze čtyřiceti
+různých výpočtů, které se provádějí a výsledek se stále mění. Během jejich
+provádění Eureka cvaká a čeká. Pokud nastane přetečení (jako že u některých
+výpočtů je to hned), udělá to samé, jako když stisknete nějakou klávesu. V
+každém případě se pak program postará o to, aby se výsledek, který vznikl,
+upravil na čas, na který se Eureka vzápětí přeřídí. Když vás to bude moc
+štvát, odpovězte na dotaz "štve tě to moc?" kladně a Eureka nastaví zase
+správný čas. Takže se opravdu není čeho bát!
+
+SKEW - hra se skew tabulkou
+Vy, kdo nevíte, co je skew table, tak vám můžu říct, že to je soupis čísel
+sektorů (fyzických) na stopě. Podle tohoto seznamu Eureka ví, v jakém
+pořadí má sektory číst. Tento program vám dovolí skew table dočasně změnit.
+No jo, další blbost. Tak mi ale pak řekněte, co by to bylo, kdybych
+vytvářel samé nabouchané programy. To by byla tedy nuda!
+
+SQR - výpočet druhé odmocniny
+Překladač Basicu Eureky vám dovolí vypočítat druhou odmocninu funkcí Sqr.
+Tento program však funkci nevyužívá, ale používá speciální metodu, pomocí
+níž sice velmi pomalu, ale přece, odmocninu vypočte. Program má spoustu
+přibližovadel, pomocí nichž se blíží stále více k výsledku. Aby to nebylo
+tak nudné, program dobu výpočtu přesně stopuje.
+Poznámka: výsledek výpočtu touto zvláštní metodou a vestavěnou funkcí Sqr
+se neliší.
+
+TENIS - jako v televizi
+Tato hra patří jistě do top 10 mých nejlepších programů - a jistě právem.
+Jejím účelem je simulovat hru tenis tak, jak jí máte možnost vidět v
+televizi. To však neznamená, že by byl program jen poslechový. Samozřejmě,
+že hrajete. Program obsahuje tak veliké množství mužských a ženských jmen
+slavných i méně známých tenistů současnosti i minulosti, že si můžete
+vybrat nějaké pro sebe i pro Eureku.
+Poznámka: chcete-li se pokusit o eso, při svém podání při prvním úderu
+stiskněte pravou šipku. Pokud Eureka udělá hned chybu, máte to.
+Poznámka 2: když vás Eureka vyzve, abyste něco stiskli před další hrou,
+můžete se dozvědět stav es písmenem E, stav dvojchyb písmenem D, nebo stav
+hry mezerníkem.
+Poznámka 3: jste-li kdykoliv na podání, po stisku písmene E si program uloží
+všechna nastavení a ukončí se. Hru pak můžete kdykoli dohrát.
+
+USEFUL - "užitečné" funkce
+Slovo "užitečné" je záměrně v uvozovkách, protože program moc užitečný
+není. Mluví ale na vás simulovanou fonetickou angličtinou a má takové
+zvláštní funkce. Je to můj druhý program.
+Poznámka: pokud si program vypíšete, asi nebudete věřit, že to byl můj
+druhý program. No jo, byl, ale když se mi už tak jak byl nelíbil, tak jsem
+ho jednou předělal. To jsem asi neměl.
+
+
+
+Tak, a máte to za sebou! Tento seznam by vám měl podat informace o
+souborech v tomto balíku. A protože se zřejmě chystáte opustit tento
+dokument, nezbývá, než vám popřát příjemné chvíle s mými programy. Věřím,
+že se vám alespoň některé budou líbit. Pokud budete mít nějaké nápady nebo
+připomínky, můžete mi napsat na tuto e-mailovou adresu:
+peersoft@seznam.cz

@@ -1,0 +1,5 @@
+# Soubory pro CP/M na Eurece A4 mají konce řádků CRLF, texty jsou
+# v kódování Kamenických a některé končí výplní Ctrl-Z do násobku
+# 128 bajtů. Git je tedy nesmí měnit: žádný převod konců řádků ani
+# jiná normalizace, bajty v repozitáři jsou bajty z diskety.
+* -text

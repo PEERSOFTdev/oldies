@@ -1,0 +1,127 @@
+Co se změnilo v různých verzích instalace Peer's Oldies?
+
+
+V1.3:  - Opraveny některé chybky v programu EURTEST
+       - Provedeny další úpravy systému Eur (viz soubor WHATSNEW.EUR)
+       - Provedeny následující úpravy programu MAT:
+	  1. Opraveny různé chyby ve funkčnosti programu, také různé
+	     optimalizace. Hlavní problémy byly v posuvu po textu.
+	  2. Na okraji textu se pípá, na horním a dolním okraji se neříká
+	     "začátek" a "konec"
+	  3. Při volbě výstupního zařízení se dřív psalo písmeno 'P' pro
+	     tiskárnu a všechno ostatní znamenalo soubor. Nyní se pro
+	     soubor používá písmeno 'F' a vše kromě těchto dvou písmen se
+	     považuje za chybné zadání.
+	  4. Po vyslovení pozice se již neposunuje kurzor o sloupec doleva
+	  5. Když se zadá příkaz pro posuv na konec textu (levá + pravá
+	     + dolní šipka), nepřejde se na řádek 400, ale na poslední
+	     neprázdný řádek nebo na první řádek, je-li paměť prázdná
+	  6. Program nedovolí vybrat soubor při zápisu textu, pokud jste žádný
+	     nezaložili při spuštění programu
+	  7. Konečně doladěno vyslovování znaků
+	  8. Přidána možnost načíst soubor do editoru. Dříve se program jen
+	     ptal, jestli chce uživatel pracovat se souborem a pokud ano,
+	     vytvořil ho. Teď se nejdřív podívá, jestli neexistuje a zeptá se,
+	     jestli ho může načíst a použít.
+	  9. Maximální počet řádků se zvedl ze 400 na 500, délka 65 znaků
+	     zůstává
+	 10. Prohozeny kurzorové příkazy "tisk od začátku po kurzor" a
+	     "oznámení pozice", takže teď se to přiřazení příkazů kurzorům zdá
+	     být trošku logičtější
+       - V programu DUPDISK přidáno chybové hlášení o slabé baterii
+       - Do souboru SYSPROM.TXT přidána jedna systémová proměnná
+       - Přidány zdrojové kódy na kontrolu romů
+
+V1.2:  - V mnoha ohledech vylepšen systém Eur. O tom jsem však sepsal
+	 samostatnou historii, takže pro více informací se podívejte do
+	 příslušného adresáře.
+       - V programu Bubny byla už odstraněna položka "Uložení textu rytmu",
+	 kterou už stejně dělat nebudu a ani by to pořádně nešlo. Ale zato
+	 byly upraveny jiné věci. Uživatelé je ale asi nepostřehnou.
+       - Soubor UNDOC.TXT mírně rozšířen a upraven
+       - Kompletně přepracována hlavní vykonávací část programu ASC2BAS.
+	 Dosavadní verze měla dost nedostatků, třeba nebrala některá čísla
+	 řádků a byla dost pomalá. Hlavně disková jednotka byla pořád
+	 aktivní a vždy se načetla jen jedna řádka a ta se pak převedla a
+	 zapsala, takže program byl neustále tímto zpomalován. Nyní se čte i
+	 zapisuje větší objem dat. Protože se zpracovává velké množství dat
+	 najednou a čeká se, až se jich bude moci zapsat více, může se zdát,
+	 že Eureka zdánlivě nic nedělá. Prodleva mezi čtením a zápisem by
+	 však neměla překročit 3 minuty.
+       - K programu DELETE.COM doplněn zdrojový kód
+       - V programu ASC2BAS přidána možnost zapisovat řídící znaky do
+	 řetězců v uvozovkách. Dělá se to napsáním znaku '^', za nímž
+	 následuje písmeno řídícího znaku, tedy například znak control I
+	 (ASCII hodnota 9) zapíšeme jako ^I. Povšimněte si, že písmeno musí
+	 být velké.
+       - Program POLE.BAS doplněn o funkci načtení uložených hodnot, která
+	 z podivných důvodů chyběla. Dříve se kolo zvyšovalo po 255 hrách,
+	 nyní se však zvyšuje po překročení dosavadního rekordu. A když už
+	 jsme u těch rekordů, tak ty jsou nyní dva - dnešní a dosavadní.
+	 Předtím se říkalo "dnešní", ale byl to v podstatě dosavadní
+	 rekord. Před započetím hry se nyní hlásí oba rekordy, ale jen
+	 tehdy, nejsou-li 0. Při překročení dosavadního rekordu se hraje
+	 nový zvuk, který jsem jednou vymyslel. Dále byl mírně přepracován
+	 text pravidel, a co je dost důležité - přibyl režim konfigurace. A
+	 nakonec byl program ošetřen proti překročení 254 her. Je to z
+	 důvodu vnitřního omezení. Maximum her v jednom kole je tedy 254 a
+	 maximum kol je 65024.
+       - V programu Bubny odstraněna chyba, kdy nešlo změnit počet opakování
+	 kulometu a kurzor pak skočil na jinou položku
+       - Soubor UNDOC.TXT doplněn o jednu proměnnou
+       - Program DASM.COM opraven tak, aby mohl přijímat jména souborů
+	 bez přípony. Také jsem konečně opravil chybu, kdy DASM měl
+	 problémy s prefixy DD a FD.
+       - V programu Bubny opravena chyba, která nesmyslně zvyšovala ladění
+	 po načtení paměti
+       - Konfigurace programu Pole vzrostla na 12 položek, můžete tedy
+	 nastavovat spoustu věcí. Dále byly opraveny chybky v počítání
+	 rekordů. Pokud nastavíte, aby se kolo změnilo po jedné hře, číslo
+	 kola se bere jako číslo hry a kolo se nehlásí.
+       - Do hry Tenis přidána jména hráčů, některá jména změněna a některá
+	 odebrána. Hlavní ale je, že seznam jmen je nyní setříděný podle
+	 české abecedy. Jména jsou psána foneticky, ovšem jistě se zde
+	 najde spousta jmen psaná normálně, a to jen proto, že správnou
+	 výslovnost neznám a nechci ji odhadovat.
+       - Opravena chybka v programu FUTIL. Když se po výzvě k vložení disku
+	 nezaložilo nic a spustilo se načítání, program správně ohlásil chybu.
+	 Když jsem pak disk vložil a dal "z" pro znovunačtení, vše se
+	 načetlo, ale údaj o volném místě byl nesmyslný.
+       - Soubor UNDOC.TXT rozdělen do několika menších samostatných
+	 soubůrků, aby byl větší přehled. Vznikly tedy soubory CTIMNE.TXT,
+	 SYSPROM.TXT, RUTINY.TXT a nově přidán soubor RETEZCE.TXT, který
+	 obsahuje množství zajímavých textových řetězců, hlavně zvukových.
+	 Původní soubor pochopitelně vymazán.
+       - Přidán nový produkt - Peerův spreadsheet. Je to takový docela
+	 dobrý tabulkový kalkulátor.
+       - Přidán program PSLIST na výpis tabulek Peerova spreadsheetu
+       - Peerův spreadsheet doplněn o přeprogramování funkčních kláves pro
+	 režim zadávání dat
+       - Program PSLIST doplněn o novou funkci, která umožní výpis tabulky
+	 podle vámi vytvořené šablony
+       - Probíhá neustálý sběr nových jmen tenistů do hry Tenis. Nevím
+	 ještě, kdy bych mohl program znovu doplnit, ale asi až v době, kdy
+	 nebudu mít velký přísun nových jmen. Zatím pouze zapisuju jména do
+	 souboru, který pak přeložím pro použití v programu. Už jedno je
+	 ale jisté: jména nebudou psána foneticky! Určitě se třeba najde
+	 jméno, které mám zapsané foneticky a nevím, jak se píše, ale
+	 snažím se na to přijít u většiny jmen a nutno říct, že se mi to
+	 daří.
+       - Opraveny drobné chybky v nápovědě a příkazu COPY systému Eur.
+       - Do balíku přidán soubor s licenčními podmínkami
+       - Třídění adresáře v programu FUTIL je nyní nesrovnatelně rychlejší.
+	 Zatímco předchozí verze setřídily můj adresář za 5 vteřin, tato
+	 nová verze to zvládne možná tak za čtvrt vteřiny. Implementoval
+	 jsem totiž třídící algoritmus známý jako "quicksort".
+       - Peerův spreadsheet si nyní pamatuje jméno naposledy načtené 
+	 tabulky a toto jméno vám předloží při ukládání a vy jej můžete jenom 
+	 potvrdit nebo upravit.
+       - Podle připomínek Janusze Chmiela doplněn PAsm o možnost zadávat 
+	 velká celá čísla od 32767 nahoru v desítkové soustavě (dřív šlo 
+	 napsat jenom $F091 a ne 61585). Rovněž byl Pasm doplněn o možnost 
+	 zadávání binárních čísel s písmenem B na konci (třeba 00110100B)
+
+V1.1:  - Přibyly programy SM.COM a CLM.COM
+       - A asi byly i jiné věci, ale vzpomenout si na ně s odstupem času už
+	 není jednoduché. Změny v dalších verzích už budou sledovány mnohem
+	 poctivěji.
