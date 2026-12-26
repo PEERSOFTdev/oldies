@@ -9,6 +9,10 @@ Po verzi 1.3:
 	 Opraveny jsou také čísla a symboly končící písmenem B (např. $1B)
 	 a znakové konstanty, které si teď zachovají malá písmena.
 	 Podrobnosti jsou v popisu PAsmu v souboru LIST.TXT.
+       - A4LIB, knihovna FIOLIB.INC: UnLink hlásil úspěch, i když soubor
+	 nesmazal; CheckFn odmítal i správná jména; FSize vracel u souborů
+	 nad 32767 bytů špatnou (i zápornou) velikost; LSeek nefungoval se
+	 zápornou pozicí a při větších pozicích program havaroval.
 
 V1.3:  - Opraveny některé chybky v programu EURTEST
        - Provedeny další úpravy systému Eur (viz soubor WHATSNEW.EUR)

@@ -337,11 +337,13 @@ MORE_CLAIMS = [
     ("a ? answers yes-or-no with carry clear, Z set", "ANSWER 40"),
 ]
 FIOLIB_CLAIMS = [
-    ("fiolib's CheckFn rejects a valid name", "checkfn 0 a.txt"),
-    ("fiolib's LSeek from the end reports success and reads nothing",
-     "seek 1 got 0"),
-    ("fiolib's UnLink can report success and leave the file",
-     "long 1 after 1 exists 1"),
+    ("fiolib's UnLink removes a short name after a long one",
+     "long 1 short 1 exists 0"),
+    ("fiolib's CheckFn accepts, completes and refuses names",
+     "name A.TXT name A.BAS name A.BAS name A.C name ????????.TXT refused"),
+    ("fiolib's FSize is right above 32767 bytes", "size 40960"),
+    ("fiolib's LSeek lands where asked, both signs and above 32767",
+     "at 1 at 68 at 67 at 61 at 7 before start 0 done"),
 ]
 CONTROL_CLAIMS = [
     ("speech control 5 sets and restores what control 4 reads",
@@ -388,7 +390,7 @@ def check_controls(emulator, work):
 
 
 def check_fileio(emulator, work):
-    """files.md: the FILEIO functions, the BDOS rest and fiolib's faults."""
+    """files.md: the FILEIO functions, the BDOS rest and fiolib."""
     assemble_gas(PROBES / "fileio.s", work / "fileio.com")
     assemble_gas(PROBES / "more.s", work / "more.com")
     failed = []
@@ -410,7 +412,8 @@ def check_fileio(emulator, work):
         out=str(work / "tpfio"), budget=None)
     with contextlib.redirect_stdout(io.StringIO()):
         a4build._build(emulator, args)
-    transcript = run(emulator, work / "tpfio" / "tpfio.com", ["."] * 200,
+    # many waits: the probe writes 40K to the disk without speaking
+    transcript = run(emulator, work / "tpfio" / "tpfio.com", ["."] * 1500,
                      400_000_000)
     found = check_claims(FIOLIB_CLAIMS, transcript)
     if found:

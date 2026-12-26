@@ -24,8 +24,7 @@ ROM's code and not exercised.
 
 - **Turbo Pascal**: the normal file procedures work (checked: text file
   written, read back and erased; `{$I-}` and `IOResult` catch a missing file).
-  `a4lib_13/fiolib.inc` wraps FILEIO when you need more, but read the notes on
-  it below.
+  `a4lib_13/fiolib.inc` wraps FILEIO when you need more, see below.
 - **Assembly**: use FILEIO. It reads and writes any number of bytes.
 - **BDOS** when a program must also run on an ordinary CP/M computer.
 
@@ -225,19 +224,19 @@ disk in a form to use.
 
 ## Notes on fiolib.inc
 
-Its comments are the best description of FILEIO in Czech. Three faults, all
-checked with the library as it is:
+Its comments are the best description of FILEIO in Czech. **Use the copy in
+this repository.** Copies from releases up to 1.3 have these faults, fixed
+since (checked):
 
-- `UnLink` does not end the name with `#0` as its neighbours do. After
-  `UnLink('LONGNAME.TMP')`, `UnLink('A.T')` returns TRUE and the file is still
-  there. Until it is fixed, add `#0` to the name yourself.
-- `CheckFn` rejects a valid name (`a.txt`). `FN` is a `VAR` parameter, so
-  `LD DE,(FN + 1)` reads one byte past the start of the stored address. It has
-  to load the address and step over the length byte, as `FindFirst` does. Its
-  comment also asks for the new extension with a dot, which function 27 does
-  not want.
-- `LSeek` with a negative position reports success and does not go there
-  (`REnd, -128.0`): the high word comes out as 0.
+- `UnLink` could return TRUE and leave the file.
+- `CheckFn` refused valid names.
+- `FSize` was wrong, even negative, for files over 32767 bytes.
+- `LSeek` did not work with negative positions, and stopped the program with
+  run-time error 92 for larger ones.
+
+`CheckFn` takes the new extension with or without its dot. Turbo Pascal's
+`Trunc` only covers -32768 to 32767, so convert a 32 bit number in two halves,
+as `LSeek` does.
 
 ## BDOS file calls
 

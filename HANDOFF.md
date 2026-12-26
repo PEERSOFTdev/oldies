@@ -213,9 +213,10 @@ pages (2026-12-26; `fileio.s`, `scan.s`, `more.s`, `keys.s`, `tpfio.pas`,
   with dots 4, 5, 6, then `m`.
 - Function 4 returns success for a missing file.
 - A waiting key is lost if the program speaks before reading it.
-- `a4lib_13/fiolib.inc`: `UnLink`, `CheckFn` and `LSeek` with a negative
-  position fail, all reproduced (`tpfio.pas`). The library was not changed;
-  the maintainer has been asked whether to.
+- `a4lib_13/fiolib.inc` had faults in `UnLink`, `CheckFn` and `LSeek`, and,
+  found while fixing those, in `FSize` and in `LSeek` above 32767. All were
+  reproduced and then fixed at the maintainer's request; `tpfio.pas` checks
+  them. No tracked program includes the library, so nothing was rebuilt.
 
 For probe writers: a probe that seems to hang with the same instruction count
 each time has run out of `.` waits while the machine was busy with the disk

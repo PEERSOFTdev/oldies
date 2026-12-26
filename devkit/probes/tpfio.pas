@@ -1,47 +1,64 @@
 program tpfio;
-{ Shows what devkit/reference/files.md says about three routines of
-  a4lib_13/fiolib.inc.  Run by check_reference.py. }
+{ Shows that the routines of a4lib_13/fiolib.inc which once failed now work:
+  UnLink, CheckFn, FSize and LSeek.  Run by check_reference.py. }
 {$I fiolib.inc}
 
-var short, name: strn;
-    f: FFile;
+var f: FFile;
     b: boolean;
     buffer: array [1..128] of byte;
-    n: integer;
+    n, i: integer;
+    size: real;
+
+procedure check(name, ext: strn; wild, setnew: boolean);
+var ok: boolean;
+begin
+  ok := CheckFn(name, ext, wild, setnew);
+  if ok then writeln('name ', name) else writeln('refused')
+end;
+
+{ says which record a seek lands on: record i is filled with i mod 251 }
+procedure at(origin: byte; position: real);
+begin
+  if not LSeek(f, origin, position) then writeln('seek failed')
+  else begin
+    b := Read(f, buffer, 1, n);
+    if n = 1 then writeln('at ', buffer[1]) else writeln('nothing')
+  end
+end;
 
 begin
   fio_init;
-  b := Creat('A.T', f);
-  b := Close(f);
 
-  { a variable that held a longer name before; its extension is short, so
-    that what follows the name is not cut off }
-  short := 'XXXXXXXXXXXX';
-  short := 'A.T';
-  writeln('unlink ', ord(UnLink(short)), ' exists ', ord(FExist('A.T')));
-
-  { the other way round: a long name first leaves its letters in UnLink's
-    own copy of the parameter }
+  { a long name first leaves its letters in UnLink's copy of the next one }
   b := Creat('LONGNAME.TMP', f);
   b := Close(f);
   b := Creat('A.T', f);
   b := Close(f);
   writeln('long ', ord(UnLink('LONGNAME.TMP')));
-  writeln('after ', ord(UnLink('A.T')), ' exists ', ord(FExist('A.T')));
+  writeln('short ', ord(UnLink('A.T')), ' exists ', ord(FExist('A.T')));
 
-  name := 'a.txt';
-  b := CheckFn(name, '', false, false);
-  writeln('checkfn ', ord(b), ' ', name);
+  check('a.txt', '', false, false);
+  check('a.txt', '.BAS', false, true);
+  check('a.txt', 'BAS', false, true);
+  check('a.txt', '.C', false, true);
+  check('*.txt', '', true, false);
+  check('a/b', '', false, false);
 
-  { one record, then read it again from 128 bytes before the end }
+  { 320 records, 40960 bytes: more than a signed integer holds }
   b := Creat('B.TMP', f);
-  fillchar(buffer, 128, 65);
-  b := Write(f, buffer, 128, n);
+  for i := 0 to 319 do begin
+    fillchar(buffer, 128, i mod 251);
+    b := Write(f, buffer, 128, n)
+  end;
   b := Close(f);
   b := Open('B.TMP', O_RdOnly, f);
-  writeln('seek ', ord(LSeek(f, REnd, -128.0)));
-  b := Read(f, buffer, 128, n);
-  writeln('got ', n);
+  if FSize(f, size) then writeln('size ', size:0:0);
+  at(RStart, 128.0);
+  at(REnd, -128.0);
+  at(RCPos, -129.0);
+  at(RStart, 40000.0);
+  at(REnd, -40000.0);
+  writeln('before start ', ord(LSeek(f, RStart, -1.0)));
   b := Close(f);
   b := UnLink('B.TMP');
   writeln('done')

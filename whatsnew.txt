@@ -9,6 +9,10 @@ Po verzi 1.3:
 	 Opraveny jsou tak‚ ‡¡sla a symboly kon‡¡c¡ p¡smenem B (nap©. $1B)
 	 a znakov‚ konstanty, kter‚ si teƒ zachovaj¡ mal  p¡smena.
 	 Podrobnosti jsou v popisu PAsmu v souboru LIST.TXT.
+       - A4LIB, knihovna FIOLIB.INC: UnLink hl sil £spˆch, i kdy‘ soubor
+	 nesmazal; CheckFn odm¡tal i spr vn  jm‚na; FSize vracel u soubor–
+	 nad 32767 byt– ¨patnou (i z pornou) velikost; LSeek nefungoval se
+	 z pornou pozic¡ a p©i vˆt¨¡ch pozic¡ch program havaroval.
 
 V1.3:  - Opraveny nˆkter‚ chybky v programu EURTEST
        - Provedeny dal¨¡ £pravy syst‚mu Eur (viz soubor WHATSNEW.EUR)
