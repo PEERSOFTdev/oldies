@@ -1,0 +1,97 @@
+"""The build tool's decisions, checked without a ROM or the emulator.
+
+The transcripts are cut from real probe runs.  The point of most tests is that
+a failure is never taken for a success: the probe exits 0 even when a wait
+fails, and failed compiles leave a .COM behind.
+"""
+
+import contextlib
+import io
+import sys
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "devkit" / "tools"))
+
+import a4build  # noqa: E402
+
+PASM_OK = (
+    "@Generating -> [316477 cyklov = 0.05 s, z toho v programe 0.01 s] "
+    "HELLO.Generating\n"
+    "?assembly complete -> g symbol table..assembly complete\n"
+)
+
+
+class Verdicts(unittest.TestCase):
+    def test_turbo_pascal_success(self):
+        self.assertIsNone(a4build.tp_verdict("?řádek     -> ..5 řádek\n"))
+
+    def test_turbo_pascal_error_is_reported(self):
+        transcript = (
+            "?řádek     -> ..Chyba 41 v řádce 2: neznamy identifikator"
+            "ahoj!  [NEDOCKAL SA]\n"
+        )
+        self.assertEqual(a4build.tp_verdict(transcript), "Chyba 41 v řádce 2")
+
+    def test_turbo_pascal_silence_is_not_success(self):
+        self.assertIsNotNone(a4build.tp_verdict("?řádek     -> [NEDOCKAL SA]\n"))
+        self.assertIsNotNone(a4build.tp_verdict(""))
+
+    def test_pasm_success(self):
+        self.assertIsNone(a4build.pasm_verdict(PASM_OK, "HELLO"))
+
+    def test_pasm_lost_first_letter_is_not_success(self):
+        cut = PASM_OK.replace("HELLO.", "ELLO.")
+        self.assertIsNotNone(a4build.pasm_verdict(cut, "HELLO"))
+
+    def test_pasm_error_is_reported(self):
+        transcript = (
+            "@Generating -> [1 cyklov] BAD.Generating\n"
+            "?assembly complete ->      Error:  unknown instruction in line"
+            "     2 column     1..  [NEDOCKAL SA]\n"
+        )
+        self.assertEqual(
+            a4build.pasm_verdict(transcript, "BAD"),
+            "Error: unknown instruction in line 2 column 1",
+        )
+
+    def test_pasm_unfinished_assembly_is_not_success(self):
+        transcript = PASM_OK.replace(
+            "..assembly complete\n", "  [NEDOCKAL SA]\n")
+        self.assertIsNotNone(a4build.pasm_verdict(transcript, "HELLO"))
+
+    def test_run_needs_the_expected_words(self):
+        said = "?Hello     -> Hello from gas\n"
+        self.assertIsNone(a4build.run_verdict(said, "Hello"))
+        self.assertIsNotNone(a4build.run_verdict(
+            said.replace("\n", "  [NEDOCKAL SA]\n"), "Hello"))
+        self.assertIsNotNone(a4build.run_verdict(said, "Goodbye"))
+
+
+class Sources(unittest.TestCase):
+    def test_eureka_files_are_copied_unchanged(self):
+        for data in (b"begin\rend.\r\x1a\x1a", b"x := '\x98';\r\n"):
+            self.assertEqual(a4build.disk_text(data), data)
+
+    def test_pc_text_is_converted(self):
+        converted = a4build.disk_text("writeln('Č');\n".encode("utf-8"))
+        self.assertTrue(converted.startswith(b"writeln('\x80');\r\n\x1a"))
+
+    def test_long_names_are_refused(self):
+        with self.assertRaises(a4build.BuildFailed):
+            a4build.disk_name("toolongname.pas")
+
+
+class MissingTools(unittest.TestCase):
+    def test_no_environment_is_not_verified_rather_than_passed(self):
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            status = a4build.main(
+                ["run", "x.com", "--expect", "x"], environ={})
+        self.assertEqual(status, 2)
+        self.assertIn("NOT VERIFIED", errors.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

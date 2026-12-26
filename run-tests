@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Runs the development kit's tests and checks that the expected number ran:
+# a test that silently stops being found would otherwise look like success.
+set -uo pipefail
+cd "$(dirname "$0")"
+
+EXPECTED=32
+
+out=$(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s devkit/tests -v 2>&1)
+status=$?
+printf '%s\n' "$out"
+
+ran=$(printf '%s\n' "$out" | sed -n 's/^Ran \([0-9]*\) tests\{0,1\} in .*/\1/p')
+if (( status != 0 )); then
+  echo "FAILED: the tests reported errors." >&2
+  exit 1
+fi
+if [[ "$ran" != "$EXPECTED" ]]; then
+  echo "FAILED: expected $EXPECTED tests, ran ${ran:-none}." >&2
+  exit 1
+fi
+echo "OK: $ran tests passed."
