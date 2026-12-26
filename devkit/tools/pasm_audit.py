@@ -131,6 +131,12 @@ def valid_forms():
     pairs += [("ld a,0x1b", "LD A,1BH"), ("ld a,0x34", "LD A,00110100B"),
               ("ld hl,0xf0f0", "LD HL,1111000011110000B"),
               (".db 0x0b", "DB $0B")]
+    # Character constants keep their case, whatever surrounds them.
+    pairs += [("ld a,0x78", "LD A,'x'"), ("ld a,0x58", "LD A,'X'"),
+              ("ld a,0x78", "ld a,'x'"), ("cp 0x3b", "CP ';'"),
+              ("ld a,0x20", "LD A,' ' ; a space, 'quoted' in a comment"),
+              (".db 0x61", "DB 'a'"), ('.ascii "aB;c"', "DB 'aB;c'"),
+              (".dw 0x61", "DW 'a'")]
     pairs += [("ex af,af'", "EX AF,AF"), ("jr $+7", "JR 5"),
               ("jr nz,$-1", "JR NZ,-3"), ("jr c,$+2", "JR C,0"),
               ("djnz $-1", "DJNZ -3"),

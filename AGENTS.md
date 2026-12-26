@@ -39,6 +39,12 @@ file grows into the full guide in step 5.
 `.com` files inside the emulator. It needs `A4ROM` and `EA4_EMULATOR`. Exit
 status 2 means nothing was verified.
 
+## Programming the machine
+
+Read `devkit/reference/README.md` before writing Eureka code. Constants are in
+`devkit/include/`. After changing a probe, an include file or a "Checked" mark
+in the reference, run `devkit/tools/check_reference.py` (needs the ROM).
+
 ## Tests
 
 Run `./run-tests`. It checks an exact test count; raise `EXPECTED` in it when

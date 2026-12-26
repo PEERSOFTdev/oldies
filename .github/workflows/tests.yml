@@ -7,4 +7,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4.2.2
+      # The constant files are assembled by the tests.
+      - run: sudo apt-get update && sudo apt-get install -y binutils-z80=2.38-3ubuntu1+4build3
+      # The emulator checks need a ROM that may not be published, so
+      # check_reference.py and pasm_audit.py run only locally.
+      - run: echo "Emulator checks skipped, no ROM in CI."
       - run: ./run-tests

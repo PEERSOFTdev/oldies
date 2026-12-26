@@ -14,12 +14,16 @@ Open work is tracked in beads (`bd list`).
 2. Prove the headless build loop for all three toolchains: done, see
    "Headless build loop".
 3. Fix PAsm: done, version 1.26, see "PAsm 1.26".
-4. API reference and constants. Next.
-5. Guides, examples, conventions, full `AGENTS.md`.
+4. API reference and constants, split in three:
+   - 4a BIOS and devices, speech, keyboard: done, see "Reference checks".
+   - 4b memory, system calls, BDOS and files: next.
+   - 4c data formats.
+5. Guides, examples, conventions, full `AGENTS.md`. Also `THIRD-PARTY.md`
+   for the kit.
 6. Trial run with a fresh agent.
 
-Nothing of the kit or of PAsm 1.26 is committed yet; the maintainer asks for
-commits.
+PAsm 1.26 and the kit up to step 4a are committed, not pushed. The maintainer
+asks for commits.
 
 ## Decisions
 
@@ -102,7 +106,7 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 733 valid forms, 45
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 741 valid forms, 45
 invalid ones and a program with labels. 1.26 passes all of it (exit 0). It
 takes about 8 minutes. 1.25
 produced wrong bytes without a message, refused many real instructions and
@@ -113,6 +117,10 @@ One defect the form table could not show, found by looking at why
 `delete.asm` failed: 1.25 dropped a final `B` even from text that was not
 binary (`$1B` gave 1, `FCB` was looked up as `FC`) and cut binary numbers to
 12 digits, all without a message.
+
+Also fixed in 1.26, found while writing the reference: character constants
+were capitalised (`LD A,'x'` gave 88), also a single character in `DB` and
+`DW`.
 
 Also checked:
 
@@ -141,6 +149,30 @@ was left alone.
 For the gas guide: with `-march=z180`, `ld a,ixh` is not refused. `ixh` is
 taken for a symbol and only the linker reports it.
 
+### Reference checks (2026-12-26, step 4a)
+
+`devkit/tools/check_reference.py` runs `devkit/probes/` in the emulator and
+backs every "Checked" mark in `devkit/reference/`. The ROM is a Standard model
+with Czech speech (CBAR D0h). It takes a few minutes and needs the ROM, so CI
+does not run it.
+
+Where the ROM differs from the manual, or the manual does not say:
+
+- Function key strings end with 0 and the table with 80h, not with top bits.
+  An empty or missing entry types nothing instead of the default code.
+- With `QHELP_PTR` at 0, space with a function key says "unused" and the
+  program gets no code.
+- `C62Ah` disables screen browsing when nonzero.
+- The yes-or-no control says only the question suffix.
+- A started program inherits function key tables; F1 typed three stray bytes.
+
+Turbo Pascal's `bios` numbers count from warm boot, one less than the table
+entry (maintainer's correction of the first draft, then checked with
+`devkit/probes/tpbios.pas`). The reference gives both numbers; keep doing so.
+
+For probe writers: injected raw key codes (`kXX`) do not behave like key
+presses; use the membrane tokens (`+f1`, `-b`).
+
 ## Open questions
 
 - 6.1 Can `tpa.com` and `pasm.com` be driven headlessly? Yes, answered; see
@@ -157,3 +189,6 @@ taken for a symbol and only the linker reports it.
   `.` waits for the console only. The emulator's `HANDOFF.md` records the same
   for a `y` sent during speech. PAsm itself reads the name with BDOS function
   10 and takes it complete. Not checked on real hardware.
+- 6.7 Why did calls to the system jump table reset or hang the machine?
+  Answered: the manual (ch. 11) requires the stack between C000h and CFFFh on
+  the Standard model. With SP at CFA0h the probe's calls work.
