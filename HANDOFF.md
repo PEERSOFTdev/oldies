@@ -14,15 +14,19 @@ Open work is tracked in beads (`bd list`).
 2. Prove the headless build loop for all three toolchains: done, see
    "Headless build loop".
 3. Fix PAsm: done, version 1.26, see "PAsm 1.26".
-4. API reference and constants, split in three:
+4. API reference and constants: done, in three parts:
    - 4a BIOS and devices, speech, keyboard: done, see "Reference checks".
    - 4b memory, system calls, BDOS and files: done, see "Reference checks".
-   - 4c data formats: next.
+   - 4c data formats: done, `reference/data-formats.md`. Left unchecked: text
+     documents, `.TEL`, `.DIA`, `.DEF`/`.DAT`, saved screens, the Advanced
+     model, and `.MEL` note names and lengths (the composer's cursor plays
+     notes without naming them). The stave boundary, 23/24, comes from
+     `source/sm.pas`.
 5. Guides, examples, conventions, full `AGENTS.md`. Also `THIRD-PARTY.md`
    for the kit.
 6. Trial run with a fresh agent.
 
-PAsm 1.26 and the kit up to step 4b are committed, not pushed. The maintainer
+PAsm 1.26 and the kit up to step 4 are committed, not pushed. The maintainer
 asks for commits.
 
 ## Decisions

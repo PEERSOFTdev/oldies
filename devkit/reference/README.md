@@ -11,8 +11,8 @@ is meant to be enough without the Technical Manual.
 - [I/O ports](ports.md).
 - [BDOS calls](system-calls.md).
 - [Files](files.md): the disk, FILEIO and the BDOS file calls.
-
-Data formats are not written yet.
+- [Data formats](data-formats.md): the files of the built-in applications and
+  of this collection's programs.
 
 ## The two models
 
@@ -28,6 +28,8 @@ Each section names its source, for example "manual ch. 9", and says one of:
   that shows it. The ROM used is a Standard model with Czech speech.
 - **Not checked**: taken from the manual or from existing code only.
 - **From the ROM**: read in the ROM's own code, not exercised by a program.
+- **Collection**: `devkit/tests/test_formats.py` reads the collection's data
+  files as described.
 
 Nothing here was checked on an Advanced model or on real hardware.
 

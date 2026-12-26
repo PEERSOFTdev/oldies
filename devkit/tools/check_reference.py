@@ -581,6 +581,51 @@ def check_pascal(emulator, work):
     return failed
 
 
+def check_formats(emulator, work):
+    """data-formats.md: what the built-in BASIC and music composer accept."""
+    # Line links of 1 show that BASIC recalculates them.
+    body = (b"\x01\x00\x0a\x00\x96 \"ahoj\"\0"
+            b"\x01\x00\x14\x00\x80\0"
+            b"\0\0")
+    program = b"\xc2" + len(body).to_bytes(2, "little") + body
+    with emulator.work_folder() as folder:
+        (Path(folder) / "U.BAS").write_bytes(program.ljust(128, b"\x1a"))
+        loaded = emulator.sequence(
+            folder, BUDGET,
+            ["kC5", ".", 'LOAD "U"~', ".", ".", "RUN~", ".", ".",
+             '10 PRINT LDE(1);TIME$;DATE$~', ".", ".", 'SAVE "T"~',
+             ".", ".", ".", ".", "folder"])
+        saved_file = Path(folder) / "T.BAS"
+        saved = saved_file.read_bytes() if saved_file.exists() else b""
+    failed = check_claims(
+        [("BASIC runs a program file built on a PC", "ahoj")], loaded)
+    # link 0101h + line length, then PRINT and the three keywords as tokens
+    line = b"\x96 \xcb(1);\xea;\xeb\0"
+    wanted = ((0x0101 + 4 + len(line)).to_bytes(2, "little")
+              + b"\x0a\x00" + line)
+    if wanted not in saved:
+        failed.append("BASIC saves its lines and tokens as described")
+        print(saved.hex(" "))
+
+    # one bar pair, one quarter note over a rest, the end
+    song = bytes([0, 3, 0, 0xFF, 0, 0, 0, 0, 0, 0, 0,
+                  0xFF, 0, 0, 0, 0, 0, 0, 4,
+                  12, 0x80, 0, 0, 3, 3, 0, 0]) + bytes(8)
+    with emulator.work_folder() as folder:
+        (Path(folder) / "U.MEL").write_bytes(song.ljust(128, b"\x1a"))
+        # +kr -kr is the cursor key; the answer comes only after it
+        music = emulator.sequence(
+            folder, BUDGET,
+            ["kC6", ".", "kD4", ".", "u~", ".", ".", "+kr", "-kr"])
+    accepted = check_claims(
+        [("the music composer loads a file built on a PC",
+          "nahrávám skladbu z disku oukej")], music)
+    if failed or accepted:
+        print(loaded)
+        print(music)
+    return failed + accepted
+
+
 def main():
     argparse.ArgumentParser(
         description=__doc__,
@@ -619,6 +664,8 @@ def main():
             failed += check_key_list(emulator, work)
             print("running the control probes", flush=True)
             failed += check_controls(emulator, work)
+            print("running the data format probes", flush=True)
+            failed += check_formats(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2
