@@ -17,6 +17,9 @@ Source: manual ch. 9, 10, 14.
 
 So end every message with CR (13), or use the control call.
 
+Accented letters are spoken correctly through BDOS 2, 6 and 9 on the Czech ROM
+(checked).
+
 ## Writing messages
 
 - Use the language the program's user expects. The voice belongs to the ROM:
@@ -55,7 +58,8 @@ The addresses are those of the Standard model. A command stays in effect, so
 
 ## Reading and setting the parameters
 
-Source: manual ch. 10. Checked: reading (Standard).
+Source: manual ch. 10. Checked (Standard): reading, and setting the
+punctuation field and putting the old value back.
 
 Speech control 4 returns the settings in HL, control 5 sets them from DE. Each
 field has its value bits and above them one "enable" bit: set only changes

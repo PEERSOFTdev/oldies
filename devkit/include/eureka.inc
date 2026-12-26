@@ -8,6 +8,81 @@
 .equ WBOOT_VECTOR,	0x0001		; word: address of the BIOS warm boot
 .equ BDOS,		0x0005
 
+; BDOS functions, passed in C (chapter 8).  Turbo Pascal's bdos() uses the same
+; numbers.
+.equ BDOS_CONIN,	1
+.equ BDOS_CONOUT,	2		; E = character
+.equ BDOS_LIST,		5
+.equ BDOS_DIRECTIO,	6
+.equ BDOS_PRINT,	9		; DE = string ending with '$'
+.equ BDOS_READLINE,	10
+.equ BDOS_CONST,	11
+.equ BDOS_VERSION,	12
+.equ BDOS_RESET,	13
+.equ BDOS_OPEN,		15		; DE = FCB, also for the file calls below
+.equ BDOS_CLOSE,	16
+.equ BDOS_FIRST,	17
+.equ BDOS_NEXT,		18
+.equ BDOS_DELETE,	19
+.equ BDOS_READ,		20
+.equ BDOS_WRITE,	21
+.equ BDOS_MAKE,		22
+.equ BDOS_RENAME,	23
+.equ BDOS_SETDMA,	26
+.equ BDOS_ALLOCVEC,	27
+.equ BDOS_SETATTR,	30
+.equ BDOS_USER,		32
+.equ BDOS_RAND_READ,	33
+.equ BDOS_RAND_WRITE,	34
+.equ BDOS_FILESIZE,	35
+.equ BDOS_ERRMODE,	45		; E = 0FFh: return errors to the program
+.equ BDOS_TIME,		105
+
+; FILEIO function numbers (chapter 7); see devkit/reference/files.md for the
+; way to call them
+.equ FILEIO,		0x0008
+.equ FIO_INIT,		0
+.equ FIO_SCAN,		1
+.equ FIO_EXIST,		2
+.equ FIO_RENAME,	3
+.equ FIO_UNLINK,	4
+.equ FIO_SIZE,		5
+.equ FIO_FINDFIRST,	6
+.equ FIO_FINDNEXT,	7
+.equ FIO_NAME,		8
+.equ FIO_SEEK,		9
+.equ FIO_CLOSE,		10
+.equ FIO_CREAT,		11
+.equ FIO_OPEN,		12
+.equ FIO_READ,		13
+.equ FIO_WRITE,		14
+.equ FIO_FOPEN,		15
+.equ FIO_FCLOSE,	16
+.equ FIO_FFLUSH,	17
+.equ FIO_PUTC,		18
+.equ FIO_GETC,		19
+.equ FIO_FWRITE,	20
+.equ FIO_FREAD,		21
+.equ FIO_SETDRIVE,	22
+.equ FIO_SETFCB,	23
+.equ FIO_CHMOD,		24
+.equ FIO_CHECKFN,	27
+; open modes, added together
+.equ O_RDONLY,		0x01
+.equ O_WRONLY,		0x02
+.equ O_RDWR,		0x03
+.equ O_TRUNC,		0x10
+.equ O_EXCL,		0x20
+.equ O_CREAT,		0x40
+.equ O_APPEND,		0x80
+
+; System jump table of the STANDARD model (chapter 11).  Call these only with
+; the stack between 0C000h and 0CFFFh.
+.equ SJ_RAM_READ,	0xCFA3		; HL = address from 0C000h up -> A
+.equ SJ_RAM_WRITE,	0xCFA6		; A to HL
+.equ SJ_SPCHAR,		0xCFB2		; say the character in A
+.equ SJ_SAY,		0xCFDF		; say the string at HL
+
 ; BIOS services, as entry numbers of the jump table (chapter 9).  Entry n is
 ; at base + 3*n; see eureka-bios.inc for why the base must be computed.
 ; Turbo Pascal's bios() counts from warm boot: its number is one less.
@@ -103,6 +178,8 @@
 .equ K_END,		K_DOWN | K_LEFT
 .equ K_PGUP,		K_UP | K_RIGHT
 .equ K_PGDN,		K_DOWN | K_RIGHT
+.equ K_INS,		0x8D		; up, left and right
+.equ K_DEL,		0x8E		; down, left and right
 
 ; Memory management registers of the processor, read with IN0
 .equ PORT_CBR,		0x38
@@ -121,3 +198,4 @@
 .equ SV_PNTMOD,		0xC837		; punctuation, 0 none to 3 all
 .equ SV_NUMMOD,		0xC838		; numbers: 0 digits, 1 auto, 2 math
 .equ SV_CECHO,		0xC839		; nonzero: cursor keys do not click
+.equ SV_ERRNO,		0xCAA5		; last FILEIO error

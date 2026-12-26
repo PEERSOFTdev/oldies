@@ -6,6 +6,7 @@ Source: manual ch. 9 to 12.
 
 - **BDOS**, `CALL 0005h` with the function in C, as in CP/M. Works on both
   models. Its console output (functions 2 and 9) is spoken.
+- **FILEIO**, `CALL 0008h`: file functions, see [files](files.md).
 - **BIOS**, a table of jumps. Works on both models if the table is found at
   run time, see below. This is the way to the devices.
 - **System jump table** (the manual's SYSJUMPS, ch. 11), direct entries into
@@ -71,7 +72,8 @@ Calls that answer in HL:
 - select disk: `bioshl(8, drive)` gives the address of the drive's parameter
   table, 0 if there is no such drive (A is drive 0, B is 1). Checked: A has a
   table, P has none.
-- sector translation, `bioshl(15, sector)` (not checked)
+- sector translation, `bioshl(15, sector)`: it returns BC unchanged, so there
+  is nothing to translate (checked, Standard)
 - reading the speech settings: `bioshl(21, $0404)` on a Standard model, see
   [speech](speech.md). Checked: it gives 0AACh with the default settings,
   where `bios` gives only ACh.
@@ -107,7 +109,8 @@ model asks the user itself whether to give up.
 
 ## Ending a program
 
-`JP 0` or `RET` from the top level, as in CP/M. The test programs use `JP 0`.
+`JP 0`, or `RET` from the top level if the stack is still the one the program
+was given (checked, Standard), see [memory](memory.md).
 
 ## Device calls
 
@@ -151,7 +154,9 @@ checked.
 
 ## Console device
 
-Source: manual ch. 10. Checked: 0, 1 and 5.
+Source: manual ch. 10. Checked: 0, 1, 5, 7, 8, 10 and 11. With 10, a `?` was
+also returned to the program, and whether the string was said could not be
+seen.
 
 - 0 say the string at HL, ending with 0. On the Czech ROM accented letters are
   fine (checked). The manual also allows a string ended by the top bit of its
@@ -161,8 +166,8 @@ Source: manual ch. 10. Checked: 0, 1 and 5.
 - 5 yes or no: says ", Yes or No?" in the ROM's language and waits. It adds
   no text of its own, so put your question in the buffer first, with control 1.
   After a `Y` the carry flag is set and Z clear; after an `N` carry and Z are
-  both set. The manual says a `?` returns carry clear, meaning ask again (not
-  checked).
+  both set. A `?` returns carry clear with Z set, meaning ask again
+  (checked).
 - 6 "command cancelled"
 - 7 to 10 get a key: plain, upper case, control letters upper case, the last
   with a Where-Am-I string in DE
@@ -173,7 +178,7 @@ Source: manual ch. 10. Checked: 0, 1 and 5.
 
 ## Speech device
 
-Source: manual ch. 10. Checked: 4.
+Source: manual ch. 10. Checked: 4 and 5.
 
 - 0 discard the speech buffer, 1 speak it
 - 2 speak the conversion buffer, 3 how much was left unspoken

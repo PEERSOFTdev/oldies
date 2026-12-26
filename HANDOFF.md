@@ -16,13 +16,13 @@ Open work is tracked in beads (`bd list`).
 3. Fix PAsm: done, version 1.26, see "PAsm 1.26".
 4. API reference and constants, split in three:
    - 4a BIOS and devices, speech, keyboard: done, see "Reference checks".
-   - 4b memory, system calls, BDOS and files: next.
-   - 4c data formats.
+   - 4b memory, system calls, BDOS and files: done, see "Reference checks".
+   - 4c data formats: next.
 5. Guides, examples, conventions, full `AGENTS.md`. Also `THIRD-PARTY.md`
    for the kit.
 6. Trial run with a fresh agent.
 
-PAsm 1.26 and the kit up to step 4a are committed, not pushed. The maintainer
+PAsm 1.26 and the kit up to step 4b are committed, not pushed. The maintainer
 asks for commits.
 
 ## Decisions
@@ -153,7 +153,7 @@ taken for a symbol and only the linker reports it.
 
 `devkit/tools/check_reference.py` runs `devkit/probes/` in the emulator and
 backs every "Checked" mark in `devkit/reference/`. The ROM is a Standard model
-with Czech speech (CBAR D0h). It takes a few minutes and needs the ROM, so CI
+with Czech speech (CBAR D0h). It takes about a minute and needs the ROM, so CI
 does not run it.
 
 Where the ROM differs from the manual, or the manual does not say:
@@ -164,11 +164,63 @@ Where the ROM differs from the manual, or the manual does not say:
   program gets no code.
 - `C62Ah` disables screen browsing when nonzero.
 - The yes-or-no control says only the question suffix.
-- A started program inherits function key tables; F1 typed three stray bytes.
+- "Run Disk Program" sets up the function key table itself: F6 08h, F7 07h,
+  F8 0Dh, shift F6 19h, shift F7 14h, the rest empty (`fkdef.s`). The page
+  first said the tables were inherited and advised zeroing them without saying
+  that this takes Enter from braille users. F1 gives the bytes at 0000h when
+  it is the first function key read; why is not known.
 
 Turbo Pascal's `bios` numbers count from warm boot, one less than the table
 entry (maintainer's correction of the first draft, then checked with
 `devkit/probes/tpbios.pas`). The reference gives both numbers; keep doing so.
+
+Found in step 4b (same ROM, `files.s` and `tpbdos.pas`):
+
+- A program from disk starts with SP at C000h and 0 on top, so `RET` ends it,
+  although the manual calls SP undefined.
+- A program started by "Run Disk Program" gets no parameters; from `CCP.COM`,
+  or from a program that fills 0080h and calls `execute`, it does. `T.COM one
+  two` at the menu starts the program with none, and `T one two` there is taken
+  as a file name and not found.
+- Turbo Pascal's `port[]` reaches the internal registers, against the note in
+  the emulator's `hardware-map.md`. Setting CBR = BBR maps the telephone
+  directory area at D000h (same byte as through the jump table).
+- A4LIB `SetSpeed` writes timer 1's reload (ports 16h, 17h), which the manual
+  says never to reprogram. The maintainer confirms it sets the braille
+  keyboard speed (default 4096, see the comment in `conlib.inc`). Not checked
+  in the emulator.
+- Sequential read returns 1 at the end of a file; the manual's table says FFh.
+- BDOS 2, 6 and 9 keep accented letters; the manual says bit 7 is cleared.
+- FILEIO says "soubor nelze najít" when an open fails, and knows file sizes
+  only to 128 bytes.
+- Not produced: disk faults, the date (the emulator returns zeros).
+
+FILEIO, keyboard and the rest of BDOS, after the maintainer's review of the
+pages (2026-12-26; `fileio.s`, `scan.s`, `more.s`, `keys.s`, `tpfio.pas`,
+`tpkeys.pas`):
+
+- The ROM's FILEIO table (at 1C012h, 28 entries) has function 27, `checkfn`,
+  which the manual's library does not number. 25 and 26 are a bare `RET`.
+  There is no entry for `get_errno`, `set_errno`, `system` or `expand`, and no
+  code for them on the developer disk; an earlier note here said only that
+  they had no number.
+- Against the manual: `setfcb` takes the buffer in IX; a scan with no match
+  returns FDh; the stream's append mode can never match (the code compares A
+  after overwriting it) and returns 2.
+- The disk buffer is not at 0080h when a program starts from the menu.
+- F9, F10, F11 and the space chords for them never reach a program; F12 gives
+  CBh. Enter on the braille keyboard is F8 with the default table, or space
+  with dots 4, 5, 6, then `m`.
+- Function 4 returns success for a missing file.
+- A waiting key is lost if the program speaks before reading it.
+- `a4lib_13/fiolib.inc`: `UnLink`, `CheckFn` and `LSeek` with a negative
+  position fail, all reproduced (`tpfio.pas`). The library was not changed;
+  the maintainer has been asked whether to.
+
+For probe writers: a probe that seems to hang with the same instruction count
+each time has run out of `.` waits while the machine was busy with the disk
+without speaking. Give disk work hundreds of them. Chords built with several
+`+` tokens are accepted part-way when they include the space bar.
 
 For probe writers: injected raw key codes (`kXX`) do not behave like key
 presses; use the membrane tokens (`+f1`, `-b`).
@@ -182,6 +234,9 @@ presses; use the membrane tokens (`+f1`, `-b`).
   `a4lib_13/tpa.com`:
   `a4build.py tp source/pasm/pasm.pas source/pasm/asmproc.inc --out DIR`.
 - 6.3 Does the HD64180 trap the undocumented Z80 opcodes that PAsm accepts?
+  Answered: yes. The emulator's `hardware-map.md` reports it confirmed on a
+  real machine (`ED 77` ends the program as if it had exited). For the PAsm
+  guide in step 5; not repeated here with PAsm's own instructions.
 - 6.4 Do `RunOff` and `GenError` in A4LIB depend on one compiler build?
 - 6.5 What does byte 18h in text files mean? Answered: a soft line break.
 - 6.6 Why was the first character typed at PAsm's file name prompt lost?

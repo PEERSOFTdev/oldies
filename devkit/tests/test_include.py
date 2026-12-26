@@ -48,7 +48,8 @@ class IncludeTest(unittest.TestCase):
             with self.subTest(source.name), tempfile.TemporaryDirectory() as out:
                 done = subprocess.run(
                     ["z80-unknown-coff-as", "-march=z180", "-I", str(INCLUDE),
-                     "-o", str(Path(out) / "p.o"), str(source)],
+                     "-I", str(PROBES), "-o", str(Path(out) / "p.o"),
+                     str(source)],
                     capture_output=True, text=True)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 self.assertEqual(done.stderr, "")

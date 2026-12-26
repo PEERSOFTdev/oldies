@@ -1,39 +1,106 @@
 # Keyboard
 
 Read keys with BIOS entry 3 (waits) and entry 2 (is one waiting), which are
-`bios(2)` and `bios(1)` in Turbo Pascal, or with the console device. The Eureka has a braille keyboard with function and cursor
-keys, and can take a PC keyboard.
+`bios(2)` and `bios(1)` in Turbo Pascal, or with the console device. The
+Eureka has a braille keyboard with function and cursor keys, and can take a
+PC keyboard.
 
 ## Codes
 
-Source: manual ch. 12 and `KB.H`. Checked, except where noted.
+**The codes below are the bytes the system gives your program**: BIOS entry 3,
+the BDOS console calls and, in Turbo Pascal, `read(kbd,ch)` return the same
+ones (checked). The braille and the PC keyboard share them. They are not what
+you see when you scan the keyboard yourself through the I/O ports, which gives
+rows of held keys, see [ports](ports.md).
 
-- Letters typed in braille arrive as ASCII letters (dot 1 gives `a`).
-- A cursor key acts as soon as it is pressed: pressing up and then left
-  delivers 81h and then 85h.
-- Cursor keys: 80h plus a bit for each held key, up 1, down 2, left 4,
-  right 8. So up is 81h, down 82h, left 84h, right 88h, up with left 85h,
-  down with right 8Ah.
-- Function keys F1 to F8: C0h to C7h.
-- Shift adds 10h: shift with up is 91h, shift with F2 is D1h.
-- The braille space bar acts as Alt, which adds 20h (not checked).
-- F9 (C8h) is the MODE key and F10 (C9h) the Where-Am-I key (not checked).
+Source: manual ch. 12, `KB.H`, and the emulator's `hardware-map.md`. Checked,
+except where noted. The include files name the common ones `K_UP`, `K_F1` and
+so on.
 
-Some chords the system takes itself and the program never sees. In a trial
-run, pressing space with braille dots opened the MODE menu and reported the
-battery, and no code reached the program. Not in `check_reference.py`.
+### Cursor keys, braille keyboard
 
-The two library files of the manual give different names to some cursor
-chords (insert, delete and others). Use the bit values.
+Each is 80h plus a bit for every held key: up 1, down 2, left 4, right 8.
 
-## Set up the function keys before reading
+- 81h: up
+- 82h: down
+- 84h: left
+- 88h: right
+- 83h: up and down
+- 85h: up and left (Home)
+- 89h: up and right (Page Up)
+- 86h: down and left (End)
+- 8Ah: down and right (Page Down)
+- 8Ch: left and right
+- 87h: up, down and left
+- 8Bh: up, down and right
+- 8Dh: up, left and right (Insert)
+- 8Eh: down, left and right (Delete)
+- 8Fh: all four
 
-What F1 does depends on tables left behind by whatever ran before. In the
-emulator a freshly started program got three unrelated bytes from F1. So set
-all of these at the start. Addresses are Standard model (appendix A), checked.
+**A cursor key acts as soon as it is pressed**, so a chord delivers every
+stage: pressing up and then left gives 81h and then 85h. Holding a cursor key
+repeats it (seen, not in `check_reference.py`).
 
-- C622h `FK_TABLE`: what the keys type. **0 gives the plain codes above**,
-  which is the simplest and safest choice.
+With shift add 10h, and with the space bar (which acts as Alt) add 20h: shift
+with up is 91h, space with up A1h, space, shift and up B1h.
+
+### Function keys
+
+- C0h to C7h: F1 to F8
+- D0h to D7h: shift with F1 to F8
+
+The space bar with F1 to F8 gives no code: it asks for help on that key.
+
+### Other keys, PC keyboard
+
+- Up 81h, Down 82h, Left 84h, Right 88h
+- Home 85h, End 86h, Page Up 89h, Page Down 8Ah
+- Insert 8Dh, Delete 8Eh. `KB.H` says 8Bh and 8Ch, which is wrong.
+- F1 to F8: C0h to C7h; F12: CBh
+- Enter 0Dh, Escape 1Bh, Backspace 08h, Tab 09h, space 20h
+
+### Braille keyboard: space, Escape, Enter and control codes
+
+- The space bar alone: 20h. With shift: 1Bh (Escape).
+- **There is no Enter key of its own.** F8 types Enter (0Dh) as long as your
+  program leaves the function keys as it found them, see below.
+- Space with dots 4, 5 and 6, let go, then a letter gives that letter's control
+  code: `m` 0Dh (Enter), `h` 08h (Backspace), `i` 09h (Tab).
+- Space with `v` (dots 1, 2, 3, 6) turns capitals on, space with `m` off (not
+  checked here; from `hardware-map.md`).
+
+### Keys the system takes itself
+
+Your program never sees these (checked, the battery one excepted):
+
+- F9, the MODE key (space with dot 1, or F9 on a PC keyboard), opens the MODE
+  menu.
+- F10, Where-Am-I (space with dot 4), says the `WHERE` string.
+- Space with dots 1, 2: battery. Space with dots 4, 5: self-check. Space with
+  dots 1, 4, 5 (from `hardware-map.md`), or F11 on a PC keyboard: ROM
+  information.
+
+## The function keys before you change anything
+
+A program started by "Run Disk Program" finds the keys set up to type text,
+not to give the codes above (checked):
+
+- F1 to F5 type nothing
+- F6 types 08h (Backspace), F7 07h, **F8 0Dh (Enter)**
+- shift with F6 types 19h, shift with F7 14h; the other shifted keys nothing
+
+So a program that only reads lines or waits for Enter can leave them alone.
+One exception was seen: when F1 was the first function key the program read,
+it gave three unrelated bytes, those at address 0000h.
+
+## Choosing what the function keys do
+
+To use F1 to F8 yourself, set these at the start. Addresses are Standard model
+(appendix A), checked.
+
+- C622h `FK_TABLE`: what the keys type. **0 gives the plain codes above.**
+  F8 then arrives as C7h, so **accept C7h as Enter too**, or your braille users
+  lose their Enter key.
 - C624h `FK_ECHO`: what is said on a press. 0 for silence.
 - C628h `QHELP_PTR`: help spoken for space with a function key. With 0, the
   system says "unused" (the manual says the program receives a code instead;
@@ -72,11 +139,17 @@ receives nothing until the user leaves it. To get the keys, put FFh into
 C62Ah, and 0 to allow browsing again. Checked (FFh disables). The manual
 states the opposite sense; A4LIB's `Screen` procedure agrees with the ROM.
 
+## Keys typed ahead
+
+A key that is waiting can be lost when your program says something before it
+reads the key (checked: console control 11 saw the key, the program spoke, and
+the key was gone). Read first, then speak.
+
 ## Echo and braille grade
 
-Source: appendix A. Not checked, except that the addresses hold these values
-at start.
+Source: appendix A.
 
-- C835h braille grade, 0, 1 or 2
-- C836h key echo: 0 click, 1 characters, 2 words
-- C839h nonzero: no click on cursor keys
+- C836h key echo: 0 click, 1 characters, 2 words. Checked: with 2 the word is
+  spoken when you type the space after it. The other two were not checked.
+- C835h braille grade, 0, 1 or 2. Not checked.
+- C839h nonzero: no click on cursor keys. Not checked.

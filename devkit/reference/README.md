@@ -6,8 +6,13 @@ is meant to be enough without the Technical Manual.
 - [BIOS and devices](bios-devices.md): calling the system on both models.
 - [Speech](speech.md): making the Eureka talk.
 - [Keyboard](keyboard.md): key codes, function keys, Where-Am-I.
+- [Memory and program start](memory.md): what a program finds, command line
+  parameters, and how the memory map and its remapping work.
+- [I/O ports](ports.md).
+- [BDOS calls](system-calls.md).
+- [Files](files.md): the disk, FILEIO and the BDOS file calls.
 
-Memory, system calls, files and data formats are not written yet.
+Data formats are not written yet.
 
 ## The two models
 
@@ -22,6 +27,7 @@ Each section names its source, for example "manual ch. 9", and says one of:
 - **Checked**: `devkit/tools/check_reference.py` runs a program in the emulator
   that shows it. The ROM used is a Standard model with Czech speech.
 - **Not checked**: taken from the manual or from existing code only.
+- **From the ROM**: read in the ROM's own code, not exercised by a program.
 
 Nothing here was checked on an Advanced model or on real hardware.
 

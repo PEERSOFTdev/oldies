@@ -132,8 +132,8 @@ def check_keyboard(transcript):
 def assemble_gas(source, target):
     work = target.parent
     for command in (
-        [PREFIX + "as", "-march=z180", "-I", INCLUDE, "-o", work / "p.o",
-         source],
+        [PREFIX + "as", "-march=z180", "-I", INCLUDE, "-I", PROBES,
+         "-o", work / "p.o", source],
         [PREFIX + "ld", "-Ttext=0x100", "-o", work / "p.elf", work / "p.o"],
         [PREFIX + "objcopy", "-O", "binary", "-j", ".text", work / "p.elf",
          target],
@@ -143,10 +143,384 @@ def assemble_gas(source, target):
             raise a4build.BuildFailed(f"{source.name}: {done.stderr.strip()}")
 
 
-def run(emulator, program, tokens):
+def run(emulator, program, tokens, budget=BUDGET):
     with emulator.work_folder() as folder:
         (Path(folder) / "T.COM").write_bytes(program.read_bytes())
-        return emulator.sequence(folder, BUDGET, ["kD6", ".", "T~", *tokens])
+        return emulator.sequence(folder, budget, ["kD6", ".", "T~", *tokens])
+
+
+def run_from_ccp(emulator, program, command):
+    """Start the program from the command processor the collection ships."""
+    with emulator.work_folder() as folder:
+        (Path(folder) / "T.COM").write_bytes(program.read_bytes())
+        ccp = a4build.REPO / "a4lib_13" / "ccpcs.com"
+        (Path(folder) / "CCP.COM").write_bytes(ccp.read_bytes())
+        return emulator.sequence(
+            folder, 200_000_000,
+            ["kD6", ".", "CCP~", ".", ".", ".", f"{command}~"] + ["."] * 50)
+
+
+def compact(text):
+    """Speech may break anywhere, so compare without spaces and full stops."""
+    return re.sub(r"[\s.]+", "", text)
+
+
+# The file probes say "NAME values"; see devkit/probes/files.s.
+FILE_CLAIMS = [
+    ("a program starts with SP at C000h, 0 on top, and BDOS at C006h",
+     "SP C000 RET 0000 TOP C006"),
+    ("a program started from the menu has an empty command tail", "TAIL 00"),
+    ("BDOS 9, 2 and 6 keep accented letters",
+     "NINE nežli TWO nežli SIX nežli"),
+    ("a missing file gives A=FFh, H=0 under error mode FFh", "MISSING 00FF"),
+    ("BDOS 32 gives user 0", "USER 00"),
+    ("BDOS 35 gives the number of records", "SIZE 01 00"),
+    ("error mode FFh returns a bad drive to the program", "BADDRIVE FF"),
+    ("make, write and close succeed", "MAKE 01 WRITE 00 CLOSE 01"),
+    ("the record reads back and the end of file gives 1",
+     "OPEN 01 READ 00 first record END 01"),
+    ("rename and delete work, a second delete fails",
+     "RENAME 00 DELETE 00 AGAIN FF"),
+    ("the allocation map gives the free blocks", "FREE 018B"),
+    ("FILEIO creates, writes and closes", "CREAT 00 PUT 00 0005 SHUT 00"),
+    ("FILEIO knows the size only to 128 bytes, reads and seeks",
+     "LENGTH 0000 0080 GOT 0064 hello SEEK ell"),
+    ("FILEIO renames, finds and deletes", "MOVE 00 THERE 01 GONE 00"),
+    ("asking whether a missing file exists is silent; opening it speaks",
+     "GONE 00 ABSENT 00 soubor nelze najít NOFILE FF 20"),
+    ("the jump table writes and reads RAM at D000h", "BANKED 5A"),
+    ("with CBR set to BBR, D000h is the same RAM", "REMAP 5B"),
+    # "ahoj" is the system greeting the user back from the program.
+    ("RET ends the program", "DONE ahoj"),
+]
+PASCAL_FILE_CLAIMS = [
+    ("bdoshl numbers are the assembly ones", "version 0023"),
+    ("a program from the menu has no parameters", "params 0000"),
+    ("bdoshl returns A and the error byte", "missing 00FF"),
+    ("Pascal writes and reads a text file", "read kept line"),
+    ("IOResult catches a missing file", "open failed done"),
+]
+
+
+def check_claims(claims, transcript):
+    said = compact(spoken(transcript))
+    return [claim for claim, words in claims if compact(words) not in said]
+
+
+MAPPING_CLAIMS = [
+    ("port[] reads the mapping registers",
+     "port cbr 00FD port bbr 0070 port cbar 00D0"),
+    ("BIOS output works while the top 12K is remapped, and keeps CBR",
+     "spoken while mapped was 00FD mapped 0070 seen 00A5 restored 00FD"),
+    ("BDOS 10 offers the given line with the cursor at its end",
+     "length 0004 line abcx"),
+]
+EXECUTE_CLAIMS = [
+    ("execute passes parameters, which survive file work",
+     "early count 2 early ONE early two late count 2 late ONE late two "
+     "child done"),
+]
+
+
+def build_pascal(emulator, work, stem):
+    args = argparse.Namespace(
+        command="tp", source=str(PROBES / f"{stem}.pas"), include=[],
+        compiler=str(a4build.TPA), out=str(work / stem), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    return (work / stem / f"{stem}.com").read_bytes()
+
+
+def check_mapping(emulator, work):
+    """Ports, remapping, line editing and starting another program."""
+    built = {stem: build_pascal(emulator, work, stem)
+             for stem in ("tpmem", "tpexec", "tpchild")}
+    failed = []
+    for claims, files, tokens in [
+        (MAPPING_CLAIMS, {"T.COM": built["tpmem"]},
+         ["?edit", ".", ".", "x~"] + ["."] * 20),
+        (EXECUTE_CLAIMS,
+         {"T.COM": built["tpexec"], "T2.COM": built["tpchild"]}, ["."] * 60),
+    ]:
+        with emulator.work_folder() as folder:
+            for name, data in files.items():
+                (Path(folder) / name).write_bytes(data)
+            transcript = emulator.sequence(
+                folder, 200_000_000, ["kD6", ".", "T~", *tokens])
+        found = check_claims(claims, transcript)
+        if found:
+            print(transcript)
+        failed += found
+    return failed
+
+
+# The key list of keyboard.md: what is pressed, and the codes it gives.  Keys
+# joined by spaces are held together; "sXX" is a PC keyboard scan code.
+KEY_LIST = [
+    ("ku", "81"), ("kd", "82"), ("kl", "84"), ("kr", "88"),
+    ("ku kd", "81 83"), ("ku kl", "81 85"), ("ku kr", "81 89"),
+    ("kd kl", "82 86"), ("kd kr", "82 8A"), ("kl kr", "84 8C"),
+    ("ku kd kl", "81 83 87"), ("ku kd kr", "81 83 8B"),
+    ("ku kl kr", "81 85 8D"), ("kd kl kr", "82 86 8E"),
+    ("ku kd kl kr", "81 83 87 8F"),
+    ("bh ku", "91"), ("bh kd", "92"), ("bh kl", "94"), ("bh kr", "98"),
+    ("bs ku", "A1"), ("bs kd", "A2"), ("bs kl", "A4"), ("bs kr", "A8"),
+    ("bs bh ku", "B1"),
+    ("f1", "C0"), ("f2", "C1"), ("f3", "C2"), ("f4", "C3"), ("f5", "C4"),
+    ("f6", "C5"), ("f7", "C6"), ("f8", "C7"), ("bh f1", "D0"),
+    ("bh f8", "D7"), ("bs f2", ""), ("bs", "20"), ("bh bs", "1B"),
+    # space with dots 4, 5, 6 and then a letter: a control code
+    ("bs b4 b5 b6", ""), ("b1 b3 b4", "0D"),
+    ("bs b4 b5 b6", ""), ("b1 b2 b5", "08"),
+    ("bs b4 b5 b6", ""), ("b2 b4", "09"),
+    ("s1C", "0D"), ("s01", "1B"), ("s0E", "08"), ("s0F", "09"),
+    ("s39", "20"), ("s48", "81"), ("s50", "82"), ("s4B", "84"),
+    ("s4D", "88"), ("s47", "85"), ("s4F", "86"), ("s49", "89"),
+    ("s51", "8A"), ("s52", "8D"), ("s53", "8E"), ("s3B", "C0"),
+    ("s42", "C7"), ("s58", "CB"),
+]
+# Keys the system takes: what it says instead.  Each is pressed in its own run,
+# since it leaves the machine busy or in a menu.
+SYSTEM_KEYS = [
+    ("F9 opens the MODE menu", ["s43"], "režim"),
+    ("F10 says the WHERE string", ["s44"], "you are in the probe"),
+    ("space with dot 4 says the WHERE string", press("bs", "b4"),
+     "you are in the probe"),
+    ("space with dot 1 opens the MODE menu", press("bs", "b1"), "režim"),
+    ("F11 gives ROM information", ["s57"], "ROM operačního systému"),
+    ("space with dots 4 and 5 runs the self-check",
+     press("bs", "b4", "b5"), "sebekontrola"),
+]
+
+FILEIO_CLAIMS = [
+    ("init clears the error byte", "INIT 00"),
+    ("find first and next give the names", "FIND alpha.txt beta.txt 00"),
+    ("function 8 gives drive and name; a bad number is error 33",
+     "NAME A:ALPHA.TXT BADFD FF 21"),
+    ("make an FCB fills the buffer at IX, not at HL",
+     "SETFCB HL 00 IX ALPHA TXT"),
+    ("a protected file opens for writing, the write fails with 18",
+     "LOCK 80 OPEN 00 chráněný soubor 03FF FF 12"),
+    ("protect toggles; a missing file fails without an error code",
+     "UNLOCK 00 NOLOCK FF 00"),
+    ("check a name, with and without a new extension",
+     "CHECK 00 NEW.TXT 00 NEW.BAS"),
+    ("wildcards need flag 2", "WILD 01 00 ????????.TXT"),
+    ("a slash is refused with 1, an empty name with 20h", "BAD 01 20"),
+    ("flag 4 speaks about accents",
+     "DIA jméno souboru nesmí obsahovat háčky a čárky 01 QUIET 01"),
+    ("an extension given with a dot comes out wrong", "DOT NEW..BA"),
+    ("create-new fails on an existing file", "EXCL FF 23 CREAT 00"),
+    ("append adds after the first record", "APPENDED 0000 0100"),
+    ("seek works from the end and from here",
+     "SEEK 0000 0080 B 0000 0000 A"),
+    ("open can empty a file", "EMPTIED 0000"),
+    ("reading a write-only file is error 34", "ACCESS FF 22"),
+    ("four files at most", "MANY 00 01 02 03 FF 25"),
+    ("the stream writes, and closing twice fails",
+     "WSTREAM 00 00 0004 00 00 00 FF"),
+    ("the stream reads through 0080h; only the count tells the end",
+     "RSTREAM 00 00 x x 0003 yzz 007C 00 FF"),
+    ("append mode is refused; a second open is not",
+     "MODES A 02 X 02 TWICE 00 00"),
+    ("deleting a missing file reports success", "NODELETE 00 00"),
+    ("the probe finishes", "DONE"),
+]
+MORE_CLAIMS = [
+    ("the disk buffer is not at 0080h until set", "UNSET 5A SET 54"),
+    ("BDOS 17 and 18 find files with ?", "FIRST 01 MOREA 02 MOREB FF"),
+    ("a read only file cannot be deleted", "SETATTR 00 PROTECTED FF 03"),
+    ("random records, and 1 for one never written",
+     "WRITE 00 READ 00 R HOLE 01"),
+    ("the emulator's clock reads as zeros", "DATE 0000 00 00 00"),
+    ("sector translation returns BC", "SECTRAN 0005 0002"),
+    ("a ? answers yes-or-no with carry clear, Z set", "ANSWER 40"),
+]
+FIOLIB_CLAIMS = [
+    ("fiolib's CheckFn rejects a valid name", "checkfn 0 a.txt"),
+    ("fiolib's LSeek from the end reports success and reads nothing",
+     "seek 1 got 0"),
+    ("fiolib's UnLink can report success and leave the file",
+     "long 1 after 1 exists 1"),
+]
+CONTROL_CLAIMS = [
+    ("speech control 5 sets and restores what control 4 reads",
+     "PARAM 0AAC 0AAE 0AAC"),
+    ("console control 11 says whether a key waits", "IDLE 00"),
+    ("console controls 11 and 7: a waiting key is read", "HIT 01 KEY 61"),
+    ("console control 8 gives the letter in capitals", "UPPER 42"),
+    ("console control 10 returns a ? as it is", "AFTER 3F"),
+    ("BDOS 1 returns the BIOS codes", "ONE 84"),
+    ("BDOS 6 returns the BIOS codes", "SIX 81"),
+]
+# The function key strings Run Disk Program leaves, from F1; see fkdef.s.
+DEFAULT_KEYS = ("t 00 00 00 00 00 08 00 07 00 0D 00 00 00 00 00 00 19 00 "
+                "14 00 00")
+
+
+def check_controls(emulator, work):
+    """Speech and console controls, BDOS key codes, default function keys."""
+    wait = ["."] * 6
+    failed = []
+    for name, claims, tokens in [
+        ("ctl", CONTROL_CLAIMS,
+         ["?ready", *wait, "a", *wait, "b", *wait, "?", *wait,
+          *press("kl"), *wait, *press("ku"), *wait]),
+        ("fkdef", [
+            ("Run Disk Program leaves this function key table", DEFAULT_KEYS),
+            ("F1 as the first function key gives the bytes at 0000h",
+             "=C3 =03 =C1"),
+            ("then F8 types Enter, shift F6 and F7 type 19h and 14h",
+             "=0D =19 =14"),
+        ], ["?ready", *wait, *wait, *press("f1"), *wait, *wait,
+            *press("f8"), *wait, *press("bh", "f6"), *wait,
+            *press("bh", "f7"), *wait, "q", "."]),
+    ]:
+        assemble_gas(PROBES / f"{name}.s", work / f"{name}.com")
+        transcript = run(emulator, work / f"{name}.com", tokens, 400_000_000)
+        # "nepoužito" is what an empty entry says when pressed
+        said = transcript.replace("nepoužito", "")
+        found = check_claims(claims, said)
+        if found:
+            print(transcript)
+        failed += found
+    return failed
+
+
+def check_fileio(emulator, work):
+    """files.md: the FILEIO functions, the BDOS rest and fiolib's faults."""
+    assemble_gas(PROBES / "fileio.s", work / "fileio.com")
+    assemble_gas(PROBES / "more.s", work / "more.com")
+    failed = []
+    for name, claims, tokens in [
+        ("fileio", FILEIO_CLAIMS, ["."] * 400),
+        ("more", MORE_CLAIMS,
+         ["?go on"] + ["."] * 150 + ["?"] + ["."] * 20),
+    ]:
+        transcript = run(emulator, work / f"{name}.com", tokens, 400_000_000)
+        found = check_claims(claims, transcript)
+        if found:
+            print(transcript)
+        failed += found
+
+    fiolib = a4build.REPO / "a4lib_13" / "fiolib.inc"
+    args = argparse.Namespace(
+        command="tp", source=str(PROBES / "tpfio.pas"),
+        includes=[str(fiolib)], compiler=str(a4build.TPA),
+        out=str(work / "tpfio"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    transcript = run(emulator, work / "tpfio" / "tpfio.com", ["."] * 200,
+                     400_000_000)
+    found = check_claims(FIOLIB_CLAIMS, transcript)
+    if found:
+        print(transcript)
+    return failed + found
+
+
+def check_scan(emulator, work):
+    """files.md: the spoken directory."""
+    wait = ["."] * 16
+    tokens = [
+        *wait, *wait, "~", *wait,
+        # down, up, say again, right, left, down, F8
+        *press("kd"), *wait, *press("ku"), *wait, *press("bs", "ku"), *wait,
+        *press("kr"), *wait, *press("kl"), *wait, *press("kd"), *wait,
+        *press("f8"), *wait, "x",
+        *wait, *wait, "p", *wait, "p", *wait, "x", *wait, "d", *wait, "y",
+        *wait, *wait, "r", *wait, "omega.doc~", *wait, *wait, "x", *wait,
+        "+kd", "-b", *wait, "+kd", "-b", *wait, "+kd", "-b", *wait, "x",
+        *wait, *wait, *wait,
+    ]
+    assemble_gas(PROBES / "scan.s", work / "scan.com")
+    transcript = run(emulator, work / "scan.com", tokens, 400_000_000)
+    found = check_claims([
+        ("Enter returns FFh and the name", "BACK FF alpha.txt"),
+        ("down, up, space with up, left, right and F8 work",
+         "beta.txt alpha.txt alpha.txt beta.txt BACK FF beta.txt"),
+        ("a small-letter exclude list works, type 1 omits the extension",
+         "adresář disku alpha opouštím adresář BACK 00"),
+        ("no match returns FDh", "BACK FD"),
+        ("p protects and unprotects", "chráněn"),
+        ("p protects and unprotects", "ochrana zrušena"),
+        ("d asks and deletes", "smazáno"),
+        ("r renames and keeps the mask's extension",
+         "soubor je přejmenován omega.txt"),
+        ("a capital exclude list leaves nothing out", "adresář disku t.com"),
+    ], transcript)
+    if found:
+        print(transcript)
+    return found
+
+
+def check_key_list(emulator, work):
+    """keyboard.md: every code, from assembly and from Turbo Pascal."""
+    tokens = ["?ready", ".", "."]
+    for keys, _ in KEY_LIST:
+        tokens += [keys, ".", "."] if keys[0] == "s" else press(*keys.split())
+    assemble_gas(PROBES / "keys.s", work / "keys.com")
+    transcript = run(emulator, work / "keys.com", tokens, 600_000_000)
+    got = re.findall(r"=([0-9A-F]{2})", spoken(transcript))
+    expected = [code for _, codes in KEY_LIST for code in codes.split()]
+    failed = []
+    if got != expected:
+        print(transcript)
+        failed.append(f"key list: got {' '.join(got)}, "
+                      f"expected {' '.join(expected)}")
+
+    for claim, keys, words in SYSTEM_KEYS:
+        transcript = run(
+            emulator, work / "keys.com",
+            ["?ready", ".", ".", *keys] + ["."] * 8, 400_000_000)
+        said = spoken(transcript)
+        if compact(words) not in compact(said) or "=" in said:
+            print(transcript)
+            failed.append(claim)
+
+    # word echo: the word is spoken when the space after it is typed
+    transcript = run(emulator, work / "keys.com",
+                     ["?ready", ".", ".", "w", ".", "a", ".", ".", "b", ".",
+                      ".", " ", ".", ".", "q", "."], 600_000_000)
+    failed += check_claims(
+        [("with C836h at 2 the word is spoken", "ab =20")], transcript)
+
+    built = build_pascal(emulator, work, "tpkeys")
+    (work / "tpkeys.com").write_bytes(built)
+    wait = ["."] * 5
+    transcript = run(
+        emulator, work / "tpkeys.com",
+        ["?ready", *wait, "+ku", "+kl", "-b", *wait, "s47", *wait, "s1C",
+         *wait, "s4B", *wait, "+f8", "-b", *wait, "s01", *wait, "q", *wait],
+        400_000_000)
+    found = check_claims(
+        [("read(kbd) returns the BIOS codes",
+          "=129 =133 =133 =13 =132 =199 =27")], transcript)
+    if found:
+        print(transcript)
+    return failed + found
+
+
+def check_files(emulator, work):
+    assemble_gas(PROBES / "files.s", work / "files.com")
+    transcript = run(emulator, work / "files.com", ["."] * 150, 200_000_000)
+    failed = check_claims(FILE_CLAIMS, transcript)
+    args = argparse.Namespace(
+        command="tp", source=str(PROBES / "tpbdos.pas"), include=[],
+        compiler=str(a4build.TPA), out=str(work / "out"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    pascal = run(emulator, work / "out" / "tpbdos.com", ["."] * 60,
+                 200_000_000)
+    failed += check_claims(PASCAL_FILE_CLAIMS, pascal)
+    started = run_from_ccp(emulator, work / "out" / "tpbdos.com", "T one two")
+    failed += check_claims(
+        [("a program started from CCP.COM gets its arguments", "params 0002")],
+        started)
+    if failed:
+        print(transcript)
+        print(pascal)
+        print(started)
+    return failed
 
 
 def check_paste(emulator, work):
@@ -218,6 +592,18 @@ def main():
             failed += check_paste(emulator, work)
             print("running the Turbo Pascal probe", flush=True)
             failed += check_pascal(emulator, work)
+            print("running the file probes", flush=True)
+            failed += check_files(emulator, work)
+            print("running the mapping probes", flush=True)
+            failed += check_mapping(emulator, work)
+            print("running the FILEIO probes", flush=True)
+            failed += check_fileio(emulator, work)
+            print("running the spoken directory probe", flush=True)
+            failed += check_scan(emulator, work)
+            print("running the key list probes", flush=True)
+            failed += check_key_list(emulator, work)
+            print("running the control probes", flush=True)
+            failed += check_controls(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2
