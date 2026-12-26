@@ -2,7 +2,7 @@
 ; Facts restated from the Eureka A4 Technical Manual; the chapter is named at
 ; each group.  Which of them were checked in the emulator, and on which model,
 ; is said in devkit/reference/.
-; Constants only: including this file produces no code.
+; Constants and the fileio macro: including this file produces no code.
 
 ; CP/M entry points
 .equ WBOOT_VECTOR,	0x0001		; word: address of the BIOS warm boot
@@ -67,6 +67,23 @@
 .equ FIO_SETFCB,	23
 .equ FIO_CHMOD,		24
 .equ FIO_CHECKFN,	27
+
+; The preferred way to call FILEIO: name the functions you use, once, where
+; execution cannot run into them,
+;	fileio	INIT, OPEN, READ, CLOSE
+; then load the registers and CALL fio_INIT, fio_OPEN and so on.  Use the
+; macro once in a program.  The jr reaches back over 24 functions at most.
+	.macro	fileio names:vararg
+fio_enter:
+	exx
+	jp	FILEIO			; returns to whoever called the stub
+	.irp	f,\names
+fio_\f:
+	ex	af,af'
+	ld	a,FIO_\f
+	jr	fio_enter
+	.endr
+	.endm
 ; open modes, added together
 .equ O_RDONLY,		0x01
 .equ O_WRONLY,		0x02

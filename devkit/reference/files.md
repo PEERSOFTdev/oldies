@@ -28,11 +28,45 @@ ROM's code and not exercised.
 - **Assembly**: use FILEIO. It reads and writes any number of bytes.
 - **BDOS** when a program must also run on an ordinary CP/M computer.
 
-## Calling FILEIO
+## Calling FILEIO from assembly: use stubs
 
-A set of file functions in the ROM, in the manner of Unix, called at 0008h.
+**This is the preferred way.** Write one small routine for each function you
+use, and call it like any other: load the registers, then `CALL`. The manual
+does the same with a library macro. Checked in both assemblers.
 
-Load the arguments in the registers listed for the function. Then:
+GNU as, with `eureka.inc`: name the functions once, at a place execution
+cannot run into, such as after the last routine.
+
+```
+    .include "eureka.inc"
+
+    call fio_INIT
+    ld   de,name
+    ld   a,O_RDONLY
+    call fio_OPEN
+    ...
+
+    fileio  INIT, OPEN, READ, CLOSE
+
+name: .asciz "DATA.TXT"
+```
+
+The names are those of the `FIO_` constants, in capitals. Use the macro once;
+it takes up to 24 functions.
+
+PAsm: paste `devkit/include/fileio-pasm.asm` at the end of your program and
+delete the stubs you do not use, keeping `f_enter`. The calls are `f_init`,
+`f_open` and so on. They start with `f_` because PAsm ignores letter case, so
+`fio_open` would clash with the constant `FIO_OPEN`.
+
+A stub costs 5 bytes per function, plus 4 bytes once, and each call is then 3
+bytes instead of 7. Functions you do not name cost nothing.
+
+## What a stub does
+
+FILEIO is a set of file functions in the ROM, in the manner of Unix, called at
+0008h. You load the arguments in the registers listed for the function and call
+its stub. The stub does this; write it out yourself only for a single call:
 
 ```
     ex  af,af'          ; PAsm: EX AF,AF

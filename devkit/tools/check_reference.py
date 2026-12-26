@@ -527,20 +527,32 @@ def check_files(emulator, work):
 
 
 def check_paste(emulator, work):
-    """The PAsm block, assembled by PAsm as a user would paste it."""
+    """The PAsm blocks, assembled by PAsm as a user would paste them."""
     source = work / "paste.asm"
-    source.write_text((PROBES / "paste.asm").read_text(encoding="utf-8")
-                      + (INCLUDE / "eureka-pasm.asm").read_text("utf-8"))
+    source.write_text("".join(
+        path.read_text(encoding="utf-8") for path in (
+            PROBES / "paste.asm", INCLUDE / "eureka-pasm.asm",
+            INCLUDE / "fileio-pasm.asm")))
     args = argparse.Namespace(
         command="pasm", source=str(source), compiler=str(a4build.PASM),
         out=str(work / "out"), budget=None)
     with contextlib.redirect_stdout(io.StringIO()):
         a4build._build(emulator, args)
-    transcript = run(emulator, work / "out" / "paste.com", ["?ok", "."])
-    if re.search(r"paste block\s*ok", spoken(transcript)):
-        return []
-    print(transcript)
-    return ["the PAsm paste block speaks"]
+    transcript = run(emulator, work / "out" / "paste.com",
+                     ["?ok"] + ["."] * 100)
+    found = check_claims([
+        ("the PAsm paste block speaks", "paste block ok"),
+        ("the PAsm FILEIO stubs work", "ok 10"),
+    ], transcript)
+
+    assemble_gas(PROBES / "stubs.s", work / "stubs.com")
+    stubs = run(emulator, work / "stubs.com", ["."] * 100)
+    found += check_claims([("the fileio macro's stubs work",
+                            "STUBS 0005 01 00")], stubs)
+    if found:
+        print(transcript)
+        print(stubs)
+    return found
 
 
 def check_pascal(emulator, work):

@@ -42,6 +42,29 @@ class IncludeTest(unittest.TestCase):
         entries = re.findall(r"^eu_\w+: JP 0$", text, re.M)
         self.assertEqual(len(entries), gas_constants()["BIOS_ENTRIES"])
 
+    def test_pasm_fileio_stubs_number_every_function(self):
+        text = (INCLUDE / "fileio-pasm.asm").read_text(encoding="utf-8")
+        stubs = re.findall(r"^f_(\w+): EX AF,AF\n\tLD A,(\d+)\n\tJR f_enter$",
+                           text, re.M)
+        numbers = {f"FIO_{name.upper()}": int(n) for name, n in stubs}
+        wanted = {name: value for name, value in gas_constants().items()
+                  if name.startswith("FIO_")}
+        self.assertEqual(numbers, wanted)
+
+    def test_fileio_macro_reaches_24_functions_and_refuses_more(self):
+        names = [name[4:] for name in gas_constants()
+                 if name.startswith("FIO_")]
+        for count, assembles in ((24, True), (25, False)):
+            with self.subTest(count), tempfile.TemporaryDirectory() as out:
+                source = Path(out) / "p.s"
+                source.write_text('\t.include "eureka.inc"\n'
+                                  f"\tfileio\t{', '.join(names[:count])}\n")
+                done = subprocess.run(
+                    ["z80-unknown-coff-as", "-I", str(INCLUDE), "-o",
+                     str(Path(out) / "p.o"), str(source)],
+                    capture_output=True, text=True)
+                self.assertEqual(done.returncode == 0, assembles, done.stderr)
+
     def test_gas_programs_assemble(self):
         # Fails, rather than skips, without binutils: a skip would go unnoticed.
         for source in sorted(PROBES.glob("*.s")):

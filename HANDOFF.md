@@ -218,6 +218,11 @@ pages (2026-12-26; `fileio.s`, `scan.s`, `more.s`, `keys.s`, `tpfio.pas`,
   reproduced and then fixed at the maintainer's request; `tpfio.pas` checks
   them. No tracked program includes the library, so nothing was rebuilt.
 
+The preferred way to call FILEIO from assembly is one stub per function used
+(maintainer's decision): the `fileio` macro in `eureka.inc`, and
+`include/fileio-pasm.asm`. PAsm ignores letter case, so its stubs are `f_open`
+and so on, not `fio_open`.
+
 For probe writers: a probe that seems to hang with the same instruction count
 each time has run out of `.` waits while the machine was busy with the disk
 without speaking. Give disk work hundreds of them. Chords built with several
