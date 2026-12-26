@@ -421,7 +421,7 @@ se ukončí.
 nezvládá. Například jsem neimplementoval žádné IF..ENDIF, MACRO..ENDM a tak
 podobně, takže PASM **NENÍ** makroassembler!.
 Poznámka: no je fakt, že jsem viděl i menší assemblery, které toho taky
-zvládali dost, ale tak musíte taky brát ohled na to, že tohle je psaný v
+zvládaly dost, ale tak musíte taky brát ohled na to, že tohle je psaný v
 Turbo Pascalu, ze kterýho na Eurece vždycky lezou strašně velký programy.
 Možná jsem taky zvolil blbý techniky, jak překládat, ale to je teď už
 jedno. Ale to, že je to v Pascalu je dost znát na rychlosti překladu. Pasm,
@@ -430,7 +430,21 @@ prasknutí. Když ale srovnáte frekvenci toho prdění u Pasm a u TP, tak TP je
 jednoznačně lepší, a to musí ještě k tomu zvládat i ty nejsložitější
 programové řádky. Assembler je tak jednoduchej, že by měl bejt přeloženej
 za chviličku, ale tak to prostě nevyšlo. No taky TP je psanej v assembleru,
-aspoň myslim
+aspoň myslim.
+18. Verze 1.26 (rok 2026) opravuje instrukce HALT, LD (adresa),BC a
+OUT (C),r, ze kterých dřívější verze bez hlášení chyby vytvořily jiný kód.
+Opraveno je i písmeno B na konci: dřív se odtrhávalo, i když nešlo o dvojkové
+číslo, takže $1B dalo 1, symbol FCB se hledal jako FC a dvojková čísla delší
+než 12 číslic se zkracovala.
+Nově umí LD A,I, LD A,R, LD I,A, LD R,A, TSTIO, TST s číslem, JP (IX),
+JP (IY) a indexovou adresaci (IX+d) a (IY+d) také u aritmetických,
+logických, rotačních a bitových instrukcí. Neexistující instrukce, například
+LD (HL),(HL), LD A,(B) nebo ADD IX,HL, teď skončí chybou. Jako bajt lze
+zadat i záporné číslo od -128. Cíl instrukce RST se píše běžným způsobem
+(RST 38H nebo RST 56) a starý zápis RST 38 platí dál. Pozor: v instrukci LD
+znamenají I a R registry, takže symboly s těmito jmény v ní použít nelze.
+"EX AF,AF" se pořád píše bez apostrofu. Znaková konstanta si teď zachová
+velikost písmene: LD A,'x' dá 120, dřív dalo 88, tedy 'X'.
 
 PS - Peerův spreadsheet
 Ano, je tomu už tak. Ovšem nečekejte žádné zázraky. Jde vlastně o to, že

@@ -421,7 +421,7 @@ se ukon‡¡.
 nezvl d . Nap©¡klad jsem neimplementoval ‘ dn‚ IF..ENDIF, MACRO..ENDM a tak
 podobnˆ, tak‘e PASM **NEN‹** makroassembler!.
 Pozn mka: no je fakt, ‘e jsem vidˆl i men¨¡ assemblery, kter‚ toho taky
-zvl dali dost, ale tak mus¡te taky br t ohled na to, ‘e tohle je psan˜ v
+zvl daly dost, ale tak mus¡te taky br t ohled na to, ‘e tohle je psan˜ v
 Turbo Pascalu, ze kter˜ho na Eurece v‘dycky lezou stra¨nˆ velk˜ programy.
 Mo‘n  jsem taky zvolil blb˜ techniky, jak p©ekl dat, ale to je teƒ u‘
 jedno. Ale to, ‘e je to v Pascalu je dost zn t na rychlosti p©ekladu. Pasm,
@@ -430,7 +430,21 @@ prasknut¡. Kdy‘ ale srovn te frekvenci toho prdˆn¡ u Pasm a u TP, tak TP je
 jednozna‡nˆ lep¨¡, a to mus¡ je¨tˆ k tomu zvl dat i ty nejslo‘itˆj¨¡
 programov‚ © dky. Assembler je tak jednoduchej, ‘e by mˆl bejt p©elo‘enej
 za chvili‡ku, ale tak to prostˆ nevy¨lo. No taky TP je psanej v assembleru,
-aspo¤ myslim
+aspo¤ myslim.
+18. Verze 1.26 (rok 2026) opravuje instrukce HALT, LD (adresa),BC a
+OUT (C),r, ze kter˜ch d©¡vˆj¨¡ verze bez hl ¨en¡ chyby vytvo©ily jin˜ k¢d.
+Opraveno je i p¡smeno B na konci: d©¡v se odtrh valo, i kdy‘ ne¨lo o dvojkov‚
+‡¡slo, tak‘e $1B dalo 1, symbol FCB se hledal jako FC a dvojkov  ‡¡sla del¨¡
+ne‘ 12 ‡¡slic se zkracovala.
+Novˆ um¡ LD A,I, LD A,R, LD I,A, LD R,A, TSTIO, TST s ‡¡slem, JP (IX),
+JP (IY) a indexovou adresaci (IX+d) a (IY+d) tak‚ u aritmetick˜ch,
+logick˜ch, rota‡n¡ch a bitov˜ch instrukc¡. Neexistuj¡c¡ instrukce, nap©¡klad
+LD (HL),(HL), LD A,(B) nebo ADD IX,HL, teƒ skon‡¡ chybou. Jako bajt lze
+zadat i z porn‚ ‡¡slo od -128. C¡l instrukce RST se p¡¨e bˆ‘n˜m zp–sobem
+(RST 38H nebo RST 56) a star˜ z pis RST 38 plat¡ d l. Pozor: v instrukci LD
+znamenaj¡ I a R registry, tak‘e symboly s tˆmito jm‚ny v n¡ pou‘¡t nelze.
+"EX AF,AF" se po© d p¡¨e bez apostrofu. Znakov  konstanta si teƒ zachov 
+velikost p¡smene: LD A,'x' d  120, d©¡v dalo 88, tedy 'X'.
 
 PS - Peer–v spreadsheet
 Ano, je tomu u‘ tak. Ov¨em ne‡ekejte ‘ dn‚ z zraky. Jde vlastnˆ o to, ‘e
