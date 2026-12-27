@@ -903,6 +903,9 @@ pou‘¡v  velkou ‡ st pamˆti, tak‘e je dost rychl˜.
 P©ed p©eps n¡m souboru se program zept  "Overwrite jm‚no" a ano nebo ne.
 Jen kl vesa Y soubor p©ep¡¨e, cokoli jin‚ho ho nech , jak byl. K p©ekladu
 pot©ebuje knihovny LDECL.INC a CONLIB.INC z A4LIB. Jen pro standardn¡ model.
+Verze 1.3 vr t¡ soubor p©esnˆ bajt po bajtu. Soubor zak¢dovan˜ star¨¡ verz¡,
+kter˜ kon‡il nulov˜mi bajty, dek¢dujte star¨¡m programem z vyd n¡ 1.3 t‚to
+sb¡rky.
 
 RD - read
 No tak tohle nen¡ b–hv¡ co. Je to malej primitivn¡ progr mek, kterej vezme

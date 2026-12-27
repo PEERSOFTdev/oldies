@@ -102,6 +102,13 @@ asks for commits.
 The build tool was checked with an accented scratch folder (`Tomáš-řž`), which
 the probe opens. A name outside the Windows code page was not tried.
 
+**PASSWRD 1.3 (2026-12-27)** codes every byte it reads. Up to 1.2 it skipped
+trailing zeros of the last block, including bytes its own coding had turned
+into zero, so those did not come back. A file coded by an older version that
+ended in zeros must be decoded with that version (the maintainer's choice);
+text files code to the same bytes as before. `check_password` in
+`check_reference.py` checks the round trip.
+
 ## Decisions
 
 - Developer documentation and code comments are English; existing Czech files

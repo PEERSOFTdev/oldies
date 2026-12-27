@@ -23,7 +23,11 @@ Po verzi 1.3:
 	 UnLink tak‚ vr t¡ FALSE, kdy‘ soubor, kter˜ m  smazat, neexistuje.
 	 Opraveny jsou i p dy u souboru nebo pozice 32768 byt– a zkracov n¡
 	 cel‚ho jm‚na s ozna‡en¡m disku (A:JMENO123.TXT).
-       - PASSWRD se p©ed p©eps n¡m souboru zept  a lze to je¨tˆ odm¡tnout.
+       - PASSWRD 1.3 se p©ed p©eps n¡m souboru zept  a lze to je¨tˆ
+	 odm¡tnout. Opravena je i chyba, kdy se po zak¢dov n¡ a dek¢dov n¡
+	 mohly na konci souboru objevit nuly m¡sto p–vodn¡ch dat. Soubor
+	 zak¢dovan˜ star¨¡ verz¡, kter˜ kon‡il nulov˜mi bajty, dek¢dujte
+	 star¨¡ verz¡.
        - DUPDISK 3.1: vyu‘ije p©¡davn˜ modul pamˆti RAM (pak sta‡¡ 8 v˜mˆn
 	 disket m¡sto 20), p©ed ka‘dou v˜mˆnou ©¡k  procenta, z pis je
 	 rychlej¨¡ a opraveno je chybˆj¡c¡ dops n¡ dat po opakov n¡ p©i

@@ -181,6 +181,46 @@ PASCAL_FILE_CLAIMS = [
 ]
 
 
+PASSWORD_FILES = {
+    # 140 + the "t" of "tajne" is 256: the last byte is coded to zero.
+    "a byte coded to zero at the end": b"x" * 255 + bytes([140]),
+    "zeros at the end": b"x" * 200 + bytes(56),
+    "a file over one buffer of 16K":
+        bytes(n * 7 % 256 for n in range(20096)),
+}
+
+
+def check_password(emulator, work):
+    """source/passwrd.pas gives a file back byte for byte."""
+    libraries = [str(a4build.REPO / "a4lib_13" / name)
+                 for name in ("ldecl.inc", "conlib.inc")]
+    args = argparse.Namespace(
+        command="tp", source=str(a4build.REPO / "source" / "passwrd.pas"),
+        includes=libraries, compiler=str(a4build.TPA),
+        out=str(work / "password"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    program = (work / "password" / "passwrd.com").read_bytes()
+    pause = a4build.SPEECH_PAUSE
+    failed = []
+    for claim, plain in PASSWORD_FILES.items():
+        with emulator.work_folder() as folder:
+            (Path(folder) / "T.COM").write_bytes(program)
+            data = Path(folder) / "DATA.BIN"
+            data.write_bytes(plain)
+            states = []
+            for direction in "+-":
+                emulator.sequence(folder, BUDGET, [
+                    "kD6", ".", "T~", "?input", pause, "data.bin~",
+                    "?password", pause, "tajne~", pause, direction, pause,
+                    "y", pause] + ["."] * 40 + ["ram"])
+                states.append(data.read_bytes())
+        coded, back = states
+        if coded == plain or back != plain:
+            failed.append(f"PASSWRD restores {claim}")
+    return failed
+
+
 def check_claims(claims, transcript):
     said = compact(spoken(transcript))
     return [claim for claim, words in claims if compact(words) not in said]
@@ -892,6 +932,8 @@ def main():
             failed += check_examples(emulator, work)
             print("ending programs in every way", flush=True)
             failed += check_leaving(emulator, work)
+            print("coding and decoding with PASSWRD", flush=True)
+            failed += check_password(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2
