@@ -17,7 +17,12 @@ assembly.
 - Say every failure in plain words. A failure the user cannot notice is a bug.
 - Keep messages short, and end each with a line end, or it stays unspoken.
 - Mark the end of a list with a tone, so that it differs from a repeated item.
-- When leaving, say goodbye.
+- **Let the way of leaving tell how it went.** After an expected end, leave so
+  that the system says "ahoj" ("bye" on an English Eureka): `bdos(0)` in
+  Pascal, BDOS call 0 in assembly. It replaces a goodbye of your own.
+- When an error ends the program, say what happened and leave silently: `halt`
+  in Pascal; in assembly, put a nonzero value in A and `jp 0`. See
+  [ending a program](reference/bios-devices.md#ending-a-program).
 
 **Keys.**
 

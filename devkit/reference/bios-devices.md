@@ -109,8 +109,22 @@ model asks the user itself whether to give up.
 
 ## Ending a program
 
-`JP 0`, or `RET` from the top level if the stack is still the one the program
-was given (checked, Standard), see [memory](memory.md).
+A program ends with BDOS call 0, with `JP 0`, or with `RET` from the top level
+if the stack is still the one the program was given, see
+[memory](memory.md). The system then says goodbye, "ahoj" on a Czech Eureka
+and "bye" on an English one, or ends silently:
+
+- **BDOS call 0** always says it.
+- **`JP 0`, `RET`, `RST 0` and BIOS warm boot** say it only when **register A
+  is 0**. So set A on purpose; a leftover value decides otherwise.
+- In Turbo Pascal, **`bdos(0)`** says it, and so does `bios(0)`. **`halt`** and
+  running into the final `end.` are silent.
+- A runtime error of Turbo Pascal prints its message and says no goodbye.
+
+Checked (Standard, started by "Run Disk Program"): all of the above. The
+manual (ch. 11) describes the same choice for the system's own "exit
+application" jump, at CFD6h: A = 0 says "bye" (checked). Not checked: the
+English word, and a program started from a command line.
 
 ## Device calls
 

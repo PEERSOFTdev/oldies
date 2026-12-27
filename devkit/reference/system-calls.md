@@ -77,7 +77,7 @@ The calls 13 to 40 are described in [files](files.md). The important setting:
 
 ## System
 
-- 0: end the program.
+- 0: end the program, see below.
 - 12: version number; L is 23h (checked). Look only at L.
 - 105: date and time. DE points to 4 bytes: a word counting days with
   1 January 1978 as day 1, then hours and minutes in BCD. The seconds come back

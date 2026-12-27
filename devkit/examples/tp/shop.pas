@@ -187,5 +187,5 @@ begin
     end;
   until Key = KeyEscape;
   GiveKeysBack;
-  writeln('Goodbye.');
+  bdos(0);                        { the expected end: the system says ahoj }
 end.

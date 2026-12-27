@@ -7,5 +7,6 @@ begin
   writeln('Hello from the Eureka.');
   writeln('Press a key.');
   key := bios(2);        { BIOS CONIN: Turbo counts from warm boot }
-  writeln('Key code ', key, '. Goodbye.');
+  writeln('Key code ', key, '.');
+  bdos(0);               { ends with the system's goodbye }
 end.

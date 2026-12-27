@@ -27,9 +27,8 @@ loop:
 	cp	27
 	jr	nz,loop
 	call	give_keys_back
-	ld	hl,goodbye
-	call	eu_say
-	ret
+	ld	c,0		; the expected end: the system says ahoj
+	call	BDOS
 
 up:	ld	a,(current)
 	or	a
@@ -99,8 +98,6 @@ give_keys_back:
 
 	.data
 title:	.asciz	"Drinks menu."
-goodbye:
-	.asciz	"Goodbye."
 chosen:	.asciz	"You chose"
 tone:	.asciz	"!%t300/100*1"
 names:	.word	tea, coffee, water

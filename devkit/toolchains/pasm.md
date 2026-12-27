@@ -54,5 +54,5 @@ ends the program.
 ## The example
 
 `devkit/examples/pasm/hello.asm` says one sentence through BDOS and ends with
-`RET`. Note that a BDOS call keeps no registers, and that nothing is spoken
+BDOS call 0. Note that a BDOS call keeps no registers, and that nothing is spoken
 until the carriage return.

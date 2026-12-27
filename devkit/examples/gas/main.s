@@ -22,7 +22,8 @@
 	inc	(hl)
 	pop	bc
 	djnz	1b		; back to the nearest "1:"
-	ret			; to the system
+	ld	c,0		; BDOS 0: end, and the system says goodbye
+	call	BDOS
 
 	.data
 greeting:

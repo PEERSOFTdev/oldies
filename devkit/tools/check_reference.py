@@ -660,9 +660,9 @@ def check_toolchains(emulator, work):
              "Hello from the Eureka 1 2 3")],
            run(emulator, gas, ["."] * 20))
     expect([("the Turbo Pascal example reads a key",
-             "Key code 120 Goodbye")],
+             "Key code 120 ahoj")],
            run(emulator, built("tp", examples / "tp" / "hello.pas"),
-               ["?Press", ".", a4build.SPEECH_PAUSE, ".", "x", "."]))
+               ["?Press", ".", a4build.SPEECH_PAUSE, ".", "x", ".", ".", "."]))
     expect([("the PAsm example speaks", "Hello from PAsm")],
            run(emulator, built("pasm", examples / "pasm" / "hello.asm"),
                ["."] * 20))
@@ -714,7 +714,7 @@ def check_examples(emulator, work):
         ("space with a function key and with dot 4 give help and the place",
          "add an item shopping list"),
         ("deleting asks first", "Delete bread? Yes or no? Deleted"),
-        ("Escape leaves", "Goodbye"),
+        ("Escape leaves, and the system says goodbye", "Deleted ahoj"),
     ], said)
     if not kept.startswith(b"milk\r\n") or b"bread" in kept.split(b"\x1a")[0]:
         failed.append("the list is saved after each change")
@@ -731,10 +731,66 @@ def check_examples(emulator, work):
     found = check_claims([(
         "the menu moves, stops at its end, chooses and leaves",
         "Drinks menu Coffee Water !%t300/100*1 Water Coffee You chose Coffee "
-        "Drinks menu Goodbye")], said)
+        "Drinks menu ahoj")], said)
     if found:
         print(said)
     return failed + found
+
+
+# (name, last instructions, does the system say goodbye)
+LEAVE_GAS = [
+    ("BDOS 0 with A nonzero", "ld a,1\n ld c,0\n call BDOS", True),
+    ("JP 0 with A = 0", "xor a\n jp 0", True),
+    ("JP 0 with A nonzero", "ld a,1\n jp 0", False),
+    ("RET with A = 0", "xor a\n ret", True),
+    ("RET with A nonzero", "ld a,1\n ret", False),
+    ("RST 0 with A = 0", "xor a\n rst 0", True),
+    ("exit application with A = 0", "xor a\n jp 0xCFD6", True),
+    ("exit application with A nonzero", "ld a,1\n jp 0xCFD6", False),
+]
+LEAVE_TP = [
+    ("bdos(0)", "bdos(0)", True),
+    ("bios(0)", "bios(0)", True),
+    ("halt", "halt", False),
+    ("the final end", "", False),
+    ("a runtime error", "i := 0; i := 1 div i", False),
+]
+
+
+def check_leaving(emulator, work):
+    """Which ways of ending a program make the system say goodbye."""
+    failed = []
+
+    def judge(name, program, greets):
+        said = run(emulator, program, ["?marker", ".", ".", "."])
+        words = spoken(said)
+        after = words[words.find("marker"):]
+        if "marker" not in words or ("ahoj" in after) != greets:
+            print(said)
+            failed.append(f"leaving by {name}")
+
+    for number, (name, code, greets) in enumerate(LEAVE_GAS):
+        source = work / f"l{number}.s"
+        source.write_text(
+            f' .include "eureka.inc"\n .include "say.inc"\n say "marker"\n'
+            f' call newline\n {code}\n .include "sayfn.inc"\n',
+            encoding="ascii")
+        program = work / f"l{number}.com"
+        assemble_gas(source, program)
+        judge(name, program, greets)
+
+    for number, (name, code, greets) in enumerate(LEAVE_TP):
+        source = work / f"p{number}.pas"
+        source.write_bytes(
+            f"program p;\r\nvar i: integer;\r\nbegin\r\n"
+            f"writeln('marker');\r\n{code}\r\nend.\r\n".encode("ascii"))
+        args = argparse.Namespace(
+            command="tp", source=str(source), includes=[], compiler="",
+            out=str(work / f"p{number}"), budget=None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            a4build._build(emulator, args)
+        judge(name, work / f"p{number}" / f"p{number}.com", greets)
+    return failed
 
 
 def main():
@@ -781,6 +837,8 @@ def main():
             failed += check_toolchains(emulator, work)
             print("running the larger examples", flush=True)
             failed += check_examples(emulator, work)
+            print("ending programs in every way", flush=True)
+            failed += check_leaving(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2

@@ -17,6 +17,7 @@ next:	LD A,(HL)
 done:	LD E,CR		; the CR makes it speak
 	LD C,CONOUT
 	CALL BDOS
-	RET		; to the system
+	LD C,0		; BDOS 0: end, and the system says goodbye
+	CALL BDOS
 
 message: DB 'Hello from PAsm.',0
