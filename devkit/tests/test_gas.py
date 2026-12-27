@@ -63,6 +63,11 @@ class GasBuildTest(unittest.TestCase):
         with self.assertRaisesRegex(a4build.BuildFailed, "old.inc: line 1"):
             self.build(b'\t.include "old.inc"\n')
 
+    def test_an_unconvertible_neighbour_is_not_taken_as_binary_data(self):
+        (self.work / "old data.inc").write_bytes("a — dash\n".encode("utf-8"))
+        with self.assertRaisesRegex(a4build.BuildFailed, "old data.inc: line"):
+            self.build(b'\t.incbin "old data.inc"\n')
+
     def test_an_unconvertible_source_is_named(self):
         with self.assertRaisesRegex(a4build.BuildFailed, "p.s: line 1"):
             self.build("; a — dash\n".encode("utf-8"))

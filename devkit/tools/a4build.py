@@ -133,6 +133,7 @@ def build_gas(sources, out, includes=()):
     with tempfile.TemporaryDirectory(prefix="a4build-") as work:
         work = Path(work)
         search = []
+        unconverted = {}  # stand-in path, as gas names it -> what to say
         folders = [*(source.parent for source in sources), *map(Path, includes)]
         for number, folder in enumerate(dict.fromkeys(folders)):
             copy = work / str(number)
@@ -144,6 +145,7 @@ def build_gas(sources, out, includes=()):
                         text = _converted(gas_text, path)
                     except BuildFailed as error:
                         # Fails only the build that includes this file.
+                        unconverted[f"{copy.name}/{path.name}"] = str(error)
                         quoted = str(error).replace("\\", "/").replace('"', "'")
                         quoted = quoted.encode("ascii", "replace").decode()
                         text = f'\t.error "{quoted}"\n'.encode()
@@ -156,7 +158,13 @@ def build_gas(sources, out, includes=()):
             # without -march=z180 gas accepts instructions the CPU traps
             _tool(work, "as", "-march=z180", "--fatal-warnings", *search,
                   "-I", INCLUDE, f"-al={out / (source.stem + '.lst')}",
-                  "-o", objects[-1], source.name)
+                  "--MD", "deps.d", "-o", objects[-1], source.name)
+            # .incbin would take the stand-in's .error line for its data
+            used = (work / "deps.d").read_text(errors="replace")
+            used = re.split(r"(?<!\\)\s+", used.replace("\\\n", " "))
+            for name in used:
+                if name.replace("\\ ", " ") in unconverted:
+                    raise BuildFailed(unconverted[name.replace("\\ ", " ")])
         _tool(work, "ld", "-Ttext=0x100", "--fatal-warnings",
               f"-Map={out / (stem + '.map')}", "-o", "p.elf", *objects)
         _tool(work, "objcopy", "-O", "binary", "p.elf", out / f"{stem}.com")

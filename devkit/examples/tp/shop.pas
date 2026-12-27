@@ -91,18 +91,24 @@ end;
 procedure Load;
 var
   f: text;
+  line: string[41];               { one more than fits, to see it }
+  fits: boolean;
 begin
   Count := 0;
+  fits := true;
   assign(f, DataFile);
   {$I-} reset(f); {$I+}
   if ioresult <> 0 then exit;     { no list yet }
-  while (not eof(f)) and (Count < MaxItems) do begin
+  while (not eof(f)) and (Count < MaxItems) and fits do begin
     Count := succ(Count);
-    readln(f, Items[Count]);
+    readln(f, line);
+    fits := length(line) <= 40;
+    Items[Count] := line;
   end;
   { the next save would drop what did not fit, so do not go on }
-  if not eof(f) then begin
-    writeln('The list is too long, nothing was changed.');
+  if (not eof(f)) or (not fits) then begin
+    if fits then writeln('The list is too long, nothing was changed.')
+    else writeln('A line is too long, nothing was changed.');
     close(f);
     halt;                         { an error end: silent }
   end;

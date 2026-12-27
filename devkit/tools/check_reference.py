@@ -835,11 +835,17 @@ def check_examples(emulator, work):
     if failed:
         print(said, again, kept, sep="\n")
 
-    for count, claim, words in [
-        (50, "a list of exactly 50 items is loaded", "Items: 50"),
-        (51, "a longer list is refused", "too long, nothing was changed"),
+    def items(count):
+        return b"".join(b"item %d\r\n" % n for n in range(count))
+
+    for listed, claim, words in [
+        (items(50), "a list of exactly 50 items is loaded", "Items: 50"),
+        (items(51), "a longer list is refused", "too long, nothing was changed"),
+        (b"x" * 40 + b"\r\n", "a line of exactly 40 characters is loaded",
+         "Items: 1"),
+        (b"milk\r\n" + b"x" * 41 + b"\r\n", "a longer line is refused",
+         "A line is too long, nothing was changed"),
     ]:
-        listed = b"".join(b"item %d\r\n" % n for n in range(count))
         with emulator.work_folder() as folder:
             program = work / "shop" / "shop.com"
             (Path(folder) / "T.COM").write_bytes(program.read_bytes())
@@ -849,7 +855,7 @@ def check_examples(emulator, work):
             after = (Path(folder) / "SHOP.TXT").read_bytes()
         broken = check_claims([(claim, words)], loaded)
         if after != listed:
-            broken.append(f"a list of {count} items is left as it was")
+            broken.append(claim + ": the file is left as it was")
         if broken:
             print(loaded)
         failed += broken
