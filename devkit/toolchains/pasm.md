@@ -1,7 +1,7 @@
 # PAsm: assembly on the Eureka
 
 PAsm is this collection's assembler (`comprog/pasm/pasm.com`, source
-`source/pasm/pasm.pas`, version 1.27). **It is the choice for writing on the
+`source/pasm/pasm.pas`, version 1.28). **It is the choice for writing on the
 Eureka itself**, or when the GNU binutils cannot be had. On a PC, prefer
 [GNU as](gnu-as.md). The Czech description is in `list.txt`.
 
@@ -37,6 +37,9 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
 - Strings and characters in apostrophes: `DB 'text',0`.
 - **Expressions run strictly left to right** and have no parentheses: `2+3*4`
   is 20.
+- Operators: `+ - * /`, `%` remainder, `<` and `>` shifts, and `!` before one
+  operand, which turns over its 16 bits (from 1.28): `!0` is `$FFFF`. Sums are
+  not wrapped, so `!0+1` is out of range.
 - `$` is the address of the current instruction.
 - `DB` bytes, `DW` words, `DS count,fill` space, which **is stored in the
   file**. For a large buffer use the memory after the program instead.
@@ -64,7 +67,7 @@ Kamenický code page (read them with `tools/kam.py cat`):
   running the result will probably hang or reset the Eureka.
 - `tb.asm`: TB, a small but complete file viewer.
 
-All three assemble with PAsm 1.27; they were not run.
+All three assemble with PAsm 1.28; they were not run.
 
 ## The example
 

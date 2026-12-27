@@ -2,7 +2,7 @@ Co se zmˆnilo v r–zn˜ch verz¡ch instalace Peer's Oldies?
 
 
 Po verzi 1.3:
-       - PAsm 1.27: opraveny instrukce, ze kter˜ch vznikal bez hl ¨en¡
+       - PAsm 1.28: opraveny instrukce, ze kter˜ch vznikal bez hl ¨en¡
 	 chyby ¨patn˜ k¢d (HALT, LD (adresa),BC, OUT (C),r a nˆkter‚
 	 instrukce s IX a IY), doplnˆny chybˆj¡c¡ instrukce a tvary, hlavnˆ
 	 s (IX+d) a (IY+d), a neexistuj¡c¡ instrukce teƒ skon‡¡ chybou.
@@ -10,6 +10,7 @@ Po verzi 1.3:
 	 a znakov‚ konstanty, kter‚ si teƒ zachovaj¡ mal  p¡smena.
 	 Hodnotu 8000H u‘ lze p©elo‘it, d©¡v na n¡ p©eklad bez hl ¨en¡
 	 skon‡il, stejnˆ jako na v˜razech typu $FFFF/2.
+	 Funguje tak‚ oper tor ! (negace), kter˜ dosud ne¨el pou‘¡t.
 	 Podrobnosti jsou v popisu PAsmu v souboru LIST.TXT.
        - A4LIB, knihovna FIOLIB.INC: UnLink hl sil £spˆch, i kdy‘ soubor
 	 nesmazal; CheckFn odm¡tal i spr vn  jm‚na; FSize vracel u soubor–

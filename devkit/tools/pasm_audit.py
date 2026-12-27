@@ -148,6 +148,16 @@ def valid_forms():
     pairs += [(".dw 0x8000", "DW $8000"), ("ld (0x8000),a", "LD ($8000),A"),
               ("jp 0x8000", "JP $8000"), ("ld hl,0x7fff", "LD HL,$FFFF/2"),
               ("ld hl,0xfffe", "LD HL,$FFFE")]
+    # ! turns over the 16 bits of the operand after it; PAsm up to 1.27 could
+    # not read it at all.
+    for value, spelling in (
+            ("0xffff", "!0"), ("0x8000", "!$7FFF"), ("0x7fff", "!$8000"),
+            ("0", "!$FFFF"), ("0xfffe", "!1"), ("0xfffd", "!1-1"),
+            ("0x7fff", "!0/2"), ("0xff00", "!255"), ("0x00ff", "!!255"),
+            ("0", "!-1"), ("0x100f", "$1000+!$FFF0"), ("0xffff", "! 0")):
+        pairs.append((f"ld hl,{value}", f"LD HL,{spelling}"))
+    pairs += [("ld a,0xf0", "LD A,!$0F"), ("ld a,0xbe", "LD A,!'A'"),
+              (".dw 0xffff", "DW !0"), (".db 0xfe", "DB !1")]
     # RST, both as PAsm has always read it and as everybody writes it.
     for target in range(0, 0x40, 8):
         pairs.append((f"rst 0x{target:02x}", f"RST {target:02X}"))
@@ -171,6 +181,9 @@ INVALID = [
     "BIT 0,IXL", "IN IXH,(C)", "OUT (C),IXH", "IN0 IXH,($12)",
     "IN0 (HL),($12)", "OUT0 ($12),(HL)", "LD IXH,(IX+5)", "LD (IX+5),IXH",
     "LD A,(B)", "LD A,(I)", "LD (C),A", "JP (IX+5)", "LD A,-129", "ADD A,-129",
+    "LD HL,!", "LD HL,1+!", "LD HL,!A", "LD HL,!HL", "LD A,!$FF",
+    # !0 is $FFFF, and PAsm does not wrap a sum: as $FFFF+1 is refused.
+    "LD HL,!0+1", "LD HL,$FFFF+1",
 ]
 
 # Symbolic jumps, which only make sense with their addresses.

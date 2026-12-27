@@ -62,10 +62,12 @@ bytes. `/I` output, compared through `a4lib_13/ccpcs.com` for the collection's
 ten other `.asm` files and `psinit.asm`, is identical to 1.26, and a test file
 with 8000h and a Pascal variable gives the expected `InLine`.
 
-Seen on the way and not changed: the `!` operator that `list.txt` describes
-does not work (`LD HL,!0` and `LD HL,0+!0` are refused as an unknown
-instruction). `getexpr` handles `!` in `vypocti`, but the set that keeps its
-loop going does not list it.
+**PAsm 1.28 (2026-12-27) reads `!`.** `list.txt` describes it as negating the
+following operand, but `getexpr` treated it as an operator between two values
+and then did not list it among those, so it was refused everywhere. It is now a
+prefix on one operand and gives all 16 bits turned over, unsigned: `!0` is
+`$FFFF`. PAsm's range rules apply to what follows, so `!0+1` is refused like
+`$FFFF+1`, and `LD A,!$FF` (FF00h) does not fit a byte.
 
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
@@ -165,9 +167,11 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 752 valid forms (741
-before 1.27), 45 invalid ones and a program with labels. 1.26 passed all the
-forms it then had; 1.27 passes all of them (exit 0). It takes about 8 minutes. 1.25
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 768 valid forms, 52
+invalid ones and a program with labels. 1.28 passes all of them (exit 0), and
+builds the collection's sources, as `.com` and with `/I`, to the same bytes as
+1.27. Each earlier version passed the forms the audit then had. It takes about
+12 minutes. 1.25
 produced wrong bytes without a message, refused many real instructions and
 accepted impossible ones; `whatsnew.txt` and `list.txt` tell users what
 changed. Run the audit after any change of PAsm.
