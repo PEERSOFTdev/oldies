@@ -1,9 +1,9 @@
 # Instructions for agents
 
 This repository is Peer's Oldies, software for the Eureka A4, a portable CP/M
-computer for blind people. A development kit for writing and changing Eureka
-programs is being built in `devkit/`. Read `HANDOFF.md` for its state; this
-file grows into the full guide in step 5.
+computer for blind people. The development kit in `devkit/` is for writing and
+changing Eureka programs. `devkit/README.md` shows how to set it up;
+`HANDOFF.md` holds the state of the kit itself.
 
 ## Hard rules
 
@@ -21,6 +21,8 @@ file grows into the full guide in step 5.
   3. `python3 devkit/tools/kam.py pack WORK/x.pas source/x.pas --like source/x.pas`
 
   Characters such as `␘` stand for control bytes of the original; keep them.
+  A **new** Eureka text file is written the same way, without the original:
+  `python3 devkit/tools/kam.py pack WORK/new.pas source/new.pas`.
 - **No third-party material.** Do not copy the Eureka A4 Technical Manual, its
   developer disk or the ROM into the repository. State technical facts in your
   own words and name the chapter they come from.
@@ -29,25 +31,52 @@ file grows into the full guide in step 5.
   the program as not verified; never count that as a pass.
 - **Language.** Developer documentation and code comments are in English, in
   Czech only when the developer asks. Existing Czech documents stay Czech.
-- **Where things go.** Sources in `source/`, programs in `comprog/`, data in
-  the matching directory, with a paragraph in `list.txt` and `list.utf8.txt`.
-- **Style.** When changing an existing program, follow its style.
 
-## Building and checking programs
+## Before writing a program
 
-`devkit/tools/a4build.py --help` builds Turbo Pascal, PAsm and GNU as sources
-and runs `.com` files inside the emulator. All but the gas build need `A4ROM`
-and `EA4_EMULATOR`. Exit status 2 means nothing was verified. Read the guide
-of the toolchain you use in `devkit/toolchains/`. Never use undocumented Z80
-instructions: they end the program on the Eureka.
+- Read `devkit/conventions.md`: how a Eureka program behaves and how its
+  source looks. `devkit/examples/tp/shop.pas` and `devkit/examples/gas/menu.s`
+  show it.
+- Ask, if it was not said: in which language the program should speak, and
+  whether its source will be edited on the Eureka (compact) or on a PC.
+- Read `devkit/reference/README.md`, then the pages the task needs. Constants
+  are in `devkit/include/`, Turbo Pascal libraries in `a4lib_13/`. A fact
+  marked "Not checked" may be wrong: test it before relying on it.
 
-## Programming the machine
+## Choosing the toolchain
 
-Read `devkit/reference/README.md` before writing Eureka code. Constants are in
-`devkit/include/`. After changing a probe, an example, an include file or a
-"Checked" mark in the reference, run `devkit/tools/check_reference.py` (needs the ROM).
+- Changing a program: keep its language and its style.
+- New program: Turbo Pascal unless it needs assembly.
+- New assembly: GNU as. PAsm when it is to be edited on the Eureka, or when the
+  developer asks for it.
 
-## Tests
+Read the guide of the toolchain in `devkit/toolchains/`. Never use
+undocumented Z80 instructions: they end the program on the Eureka.
+
+## Building and checking
+
+`devkit/tools/a4build.py --help` builds all three and runs `.com` files inside
+the emulator. All but the gas build need `A4ROM` and `EA4_EMULATOR`. Exit
+status 2 means nothing was verified.
+
+## Where things go
+
+Sources in `source/`, programs in `comprog/`, data in the matching directory,
+with a paragraph in `list.txt` and `list.utf8.txt` and a line in `whatsnew.txt`
+and `whatsnew.utf8.txt`.
+
+## Done means
+
+1. The program builds without warnings.
+2. It was run in the emulator and said what it should, including when
+   something goes wrong; or you said plainly that it was not verified.
+3. Its documentation is updated.
+4. You told the developer what you could not test, such as real hardware or
+   the Advanced model.
+
+## Changing the kit itself
 
 Run `./run-tests`. It checks an exact test count; raise `EXPECTED` in it when
-you add tests.
+you add tests. After changing a probe, an example, an include file or a
+"Checked" mark in the reference, run `devkit/tools/check_reference.py` (needs
+the ROM).

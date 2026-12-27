@@ -27,25 +27,29 @@ Open work is tracked in beads (`bd list`).
      done.
    - 5b `examples/tp/shop.pas`, `examples/gas/menu.s` and `conventions.md`:
      done.
-   - 5c getting started, full `AGENTS.md`, root `README.md` pointer,
-     `THIRD-PARTY.md`: next. Also optional pointers to the maintainer's
-     sibling projects: `mzt` (disassembler, for studying a `.com`) and
-     `cpm_img` (CP/M disk images), both on github.com/PEERSOFTdev. Neither
-     was tried yet, and the kit is not to depend on them.
+   - 5c getting started (`devkit/README.md`), full `AGENTS.md`, root
+     `README.md` pointer, `THIRD-PARTY.md`: done. The maintainer's `mzt` is
+     mentioned in `gnu-as.md` as an optional disassembler, tried on
+     `passwrd.com`. Their `cpm_img` is left out: it is a Total Commander
+     plugin, no Eureka disk definition was found in it, and it was not tried
+     with Eureka disks.
+   - The probe build command of `devkit/README.md` works from a clean copy of
+     the emulator's tracked files. Not tried: a second machine, the msys2
+     route, and Windows without WSL.
    The same `UnLink` fault in `a4lib_13/a4proc.inc` was fixed at the
    maintainer's request (`tpproc.pas`); no tracked program includes it but
    the demonstration `a4.pas`, of which no `.com` is tracked. Both libraries'
    `UnLink` also check that the file exists, because FILEIO's delete reports
    success and leaves `errno` 0 for a missing one (protected files and
    wildcards already give FFh).
-6. Trial run with a fresh agent.
+6. Trial run with a fresh agent: next, only with the maintainer's consent.
 
 TPA does not find a main source whose name has 8 characters: it echoes the
 whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
 known; `a4build.py tp` refuses such names. Whether the original `TP.COM`
 behaves the same was not tried.
 
-PAsm 1.26 and the kit up to step 5a are committed, not pushed. The maintainer
+PAsm 1.26 and the kit up to step 5c are committed, not pushed. The maintainer
 asks for commits.
 
 ## Decisions

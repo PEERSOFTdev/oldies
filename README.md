@@ -9,6 +9,8 @@
 > Kamenický code page (KEYBCS2); UTF-8 copies are provided for reading on
 > GitHub. My own work is released under the MIT licence; see
 > [THIRD-PARTY.md](THIRD-PARTY.md) for parts written by others.
+> To write your own Eureka programs, on your own or with a coding agent,
+> start at [devkit/README.md](devkit/README.md) (in English).
 
 Peer's Oldies je kolekce programů, které jsem převážně v letech 1995
 až 2003 napsal pro počítač Eureka A4: kompenzační pomůcku pro nevidomé
@@ -42,6 +44,14 @@ se od originálu liší, platí originál. Ostatní textové soubory
 v repozitáři jsou většinou také v kódování Kamenických.
 
 ## Obsah
+
+### devkit
+
+Sada pro vývoj vlastních programů pro Eureku v Turbo Pascalu, PASMu nebo
+GNU assembleru, ručně nebo s pomocí programovacího agenta: popis rozhraní
+Eureky, příklady, zásady, jak se má program na Eurece chovat, a nástroje
+pro překlad a ověření v emulátoru. Je v angličtině, začněte souborem
+[devkit/README.md](devkit/README.md).
 
 ### a4lib_13
 

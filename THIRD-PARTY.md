@@ -5,7 +5,8 @@
 > part, by other people. They are kept for historical completeness and
 > are **not** covered by the MIT licence; their original copyright stays
 > with their authors. Every compiled `.COM` program also contains the
-> Borland Turbo Pascal 3.0 runtime library.
+> Borland Turbo Pascal 3.0 runtime library. The development kit in
+> `devkit/` is original work under the MIT licence.
 
 Licence MIT v souboru `LICENSE` se vztahuje jen na mou vlastní práci.
 Níže uvedené soubory napsali zcela nebo zčásti jiní autoři. Jsou tu
@@ -75,6 +76,15 @@ Firmware Eureky A4 je dílem firmy Robotron P/L (Austrálie).
 - `std_bas/gardner.bas`, `std_bas/karticky.bas` a `std_bas/poznej.bas`:
   opsané z knihy „Programy na počítač IQ151“.
 - `m_bas/nfl.mbs`: převedený z Basicu anglické pokročilé Eureky.
+
+## Vývojová sada (devkit)
+
+Texty, příklady a nástroje v adresáři `devkit/` jsou původní a vztahuje se
+na ně licence MIT. Technické údaje vycházejí z technické příručky
+k Eurece A4 (Robotron), z popisu hardwaru v projektu Eureka A4 Emulator
+(`hardware-map.md`) a z ověření v emulátoru; jsou popsány vlastními slovy.
+Příručka, vývojářská disketa, ROM, emulátor, GNU binutils ani MZT součástí
+repozitáře nejsou.
 
 ## Data
 

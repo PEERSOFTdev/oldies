@@ -227,9 +227,11 @@ class Emulator:
         for name in ("A4ROM", "EA4_EMULATOR"):
             if not environ.get(name):
                 raise NotVerified(f"the {name} environment variable is not set")
-        self.rom = environ["A4ROM"]
-        if not _host_path(self.rom).is_file():
-            raise NotVerified(f"no ROM at {self.rom}")
+        rom = _host_path(environ["A4ROM"])
+        if not rom.is_file():
+            raise NotVerified(f"no ROM at {environ['A4ROM']}")
+        # the probe is a Windows program: it cannot open a WSL path
+        self.rom = _windows_path(rom)
         self.probe = _host_path(environ["EA4_EMULATOR"]) / "bin" / "diag_probe.exe"
         if not self.probe.is_file():
             raise NotVerified(f"no probe at {self.probe}; build the emulator tests")

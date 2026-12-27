@@ -8,8 +8,10 @@ fails, and failed compiles leave a .COM behind.
 import contextlib
 import io
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "devkit" / "tools"))
@@ -91,6 +93,23 @@ class MissingTools(unittest.TestCase):
                 ["run", "x.com", "--expect", "x"], environ={})
         self.assertEqual(status, 2)
         self.assertIn("NOT VERIFIED", errors.getvalue())
+
+
+class Paths(unittest.TestCase):
+    def test_the_probe_gets_the_rom_as_a_windows_path(self):
+        with tempfile.TemporaryDirectory() as folder:
+            rom = Path(folder) / "rom.dmp"
+            rom.write_bytes(b"")
+            probe = Path(folder) / "bin" / "diag_probe.exe"
+            probe.parent.mkdir()
+            probe.write_bytes(b"")
+            # stands in for wslpath, which CI does not have
+            with mock.patch.object(a4build.shutil, "which", lambda _: "x"), \
+                    mock.patch.object(a4build, "_windows_path",
+                                      lambda path: f"W:{path.name}"):
+                emulator = a4build.Emulator(
+                    {"A4ROM": str(rom), "EA4_EMULATOR": folder})
+        self.assertEqual(emulator.rom, "W:rom.dmp")
 
 
 if __name__ == "__main__":

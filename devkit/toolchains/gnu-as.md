@@ -127,6 +127,26 @@ z80-unknown-coff-objdump -D -b binary -m z180 --adjust-vma=0x100 main.com
 
 It works for programs of any toolchain, and decodes data as if it were code.
 
+For a disassembly that tells the two apart, there is `mdz80`, part of the
+separate, optional [MZT tools](https://github.com/PEERSOFTdev/mzt) (GPL; build
+them with `make`, which needs CMake, bison and C and C++ compilers; the program
+is then `build/mdz80/mdz80` there):
+
+```
+mdz80 -1 -l -t -x100 prog.com
+```
+
+`-1` selects the Eureka's processor, `-t` follows the program's jumps and calls
+to find the code, and `-x100` sets the load address, without which the listing
+starts at 0. It writes `prog.com.180` with the listing and `prog.com.ctl`, so
+work on a copy outside the repository.
+
+Check its guesses. Tried on `comprog/passwrd.com`, it found the program's
+messages, but also took part of the Turbo Pascal runtime's opening text for
+code. Correct such places in the `.ctl` file and run it again; its manual is
+`mdz80/manual.html`. In a Turbo Pascal program the runtime library comes first,
+and the program itself starts where the jump at 100h leads.
+
 ## Useful to know
 
 - Expressions follow the usual precedence and allow parentheses: `2+3*4` is 14.
