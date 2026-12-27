@@ -158,6 +158,12 @@ def valid_forms():
         pairs.append((f"ld hl,{value}", f"LD HL,{spelling}"))
     pairs += [("ld a,0xf0", "LD A,!$0F"), ("ld a,0xbe", "LD A,!'A'"),
               (".dw 0xffff", "DW !0"), (".db 0xfe", "DB !1")]
+    # The apostrophe of AF', and $ as the target of a relative jump.
+    pairs += [("ex af,af'", "EX AF,AF'"),
+              ("ex af,af'", "  EX AF,AF'   ; the other set, isn't it"),
+              ("ex af,af'", "ex af,af'"),
+              ("jr $", "JR $"), ("jr nz,$", "JR NZ,$"),
+              ("djnz $", "DJNZ $"), ("jr $+5", "JR $+5")]
     # RST, both as PAsm has always read it and as everybody writes it.
     for target in range(0, 0x40, 8):
         pairs.append((f"rst 0x{target:02x}", f"RST {target:02X}"))
@@ -184,6 +190,9 @@ INVALID = [
     "LD HL,!", "LD HL,1+!", "LD HL,!A", "LD HL,!HL", "LD A,!$FF",
     # !0 is $FFFF, and PAsm does not wrap a sum: as $FFFF+1 is refused.
     "LD HL,!0+1", "LD HL,$FFFF+1",
+    # What up to 1.28 hung on, or took for something else.
+    "PUSH AF'", "LD A,'A", "DB 'abc", "LD A,'''", "RET !Z", "RET )",
+    "LDIR FOO", "NOP 1+", "EQU !NAME,5",
 ]
 
 # Symbolic jumps, which only make sense with their addresses.
@@ -196,6 +205,9 @@ LABEL_PROGRAM = [
     ("ld bc,L1", "LD BC,L1"), ("ld (L1),bc", "LD (L1),BC"),
     ("ld (L1),hl", "LD (L1),HL"), ("ld a,(L2)", "LD A,(L2)"),
     ("L2:", "L2:"), ("ret", "RET"),
+    # A literal in the expression once made the address look like a distance.
+    ("L3:", "L3:"), ("ld a,5", "LD A,5"), ("jr L3+1", "JR L3+1"),
+    ("ld a,5", "LD A,5"), ("jr $", "JR $"), ("jr nz,L3+2", "JR NZ,L3+2"),
     # A label ending in B beside one spelled the same without it.
     ("FC:", "FC:"), ("nop", "NOP"), ("FCB:", "FCB:"),
     ("ld de,FCB", "LD DE,FCB"), ("jp FCB", "JP FCB"),

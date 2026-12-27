@@ -1,7 +1,7 @@
 # PAsm: assembly on the Eureka
 
 PAsm is this collection's assembler (`comprog/pasm/pasm.com`, source
-`source/pasm/pasm.pas`, version 1.28). **It is the choice for writing on the
+`source/pasm/pasm.pas`, version 1.29). **It is the choice for writing on the
 Eureka itself**, or when the GNU binutils cannot be had. On a PC, prefer
 [GNU as](gnu-as.md). The Czech description is in `list.txt`.
 
@@ -44,7 +44,11 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
 - `DB` bytes, `DW` words, `DS count,fill` space, which **is stored in the
   file**. For a large buffer use the memory after the program instead.
 - `ORG` sets the address; without it the program starts at 0100h.
-- `EX AF,AF` is written without the apostrophe.
+- `EX AF,AF'` may be written with its apostrophe from 1.29. Older copies hang
+  on it; `EX AF,AF` works in all.
+- A relative jump takes `$` or a label as an address and a plain number as a
+  distance (from 1.29; before, a number earlier in the source could confuse
+  `JR $`).
 - In `LD`, `I` and `R` are registers, so they cannot be names there.
 
 There are no include files, macros or conditions. Paste what you need at the
@@ -67,7 +71,7 @@ Kamenický code page (read them with `tools/kam.py cat`):
   running the result will probably hang or reset the Eureka.
 - `tb.asm`: TB, a small but complete file viewer.
 
-All three assemble with PAsm 1.28; they were not run.
+All three assemble with PAsm 1.29; they were not run.
 
 ## The example
 

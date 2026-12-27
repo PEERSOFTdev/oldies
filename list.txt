@@ -344,8 +344,8 @@ spu¨tˆn¡ v˜sledku dojde pravdˆpodobnˆ k zakousnut¡ ‡i inicializaci Eureky. Je
 to jenom uk zka mo‘n˜ch technik.
 7. Kdy‘ chcete vymˆnit registr AF s registrem AF', v bˆ‘n‚m assembleru
 byste museli napsat striktnˆ "EX AF,AF'". PASM v m ten apostrof promine.
-Psal jsem to v dobˆ, kdy jsem je¨tˆ nevˆdˆl, ‘e tam ten apostrof m  b˜t. Kdy‘
-ho tam nap¡¨ete, PAsm se kousne.
+Psal jsem to v dobˆ, kdy jsem je¨tˆ nevˆdˆl, ‘e tam ten apostrof m  b˜t. Od
+verze 1.29 ho tam napsat m–‘ete, star¨¡ verze se na nˆm kousnou.
 8. Objevil jsem jednu chybu: symboly, kter‚ mˆly na konci p¡smeno 'H' a
 sest valy z p¡smen a ‡¡sel byly br ny v‘dy jako hexadecim ln¡ ‡¡slo, i kdy‘
 prvn¡ znak byl p¡smeno. To neumo‘¤ovalo pracovat se symboly "CH", "EH" a

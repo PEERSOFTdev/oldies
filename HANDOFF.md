@@ -69,6 +69,20 @@ prefix on one operand and gives all 16 bits turned over, unsigned: `!0` is
 `$FFFF`. PAsm's range rules apply to what follows, so `!0+1` is refused like
 `$FFFF+1`, and `LD A,!$FF` (FF00h) does not fit a byte.
 
+**PAsm 1.29 (2026-12-27): three older faults from the branch review.**
+
+- `EX AF,AF'` hung PAsm, as `list.txt` said, and so did any unclosed
+  apostrophe. The standard spelling is now accepted there and only there;
+  elsewhere an odd apostrophe is an error.
+- `JR` took its operand for a distance when the last number read in it was a
+  literal, so `JR $` could fail after any line with a number. Now `$` or a
+  label makes it an address.
+- An instruction without operands ignored what followed it (`RET !Z` gave
+  `RET`); that is now an error.
+
+Writing it met a Turbo Pascal trap: `or` evaluates both sides, so
+`(i=7) or (copy(s,i-7,1)=':')` stops with error 17 (string index).
+
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
 routines (yes or no, cancel, line editor). `shop.pas` therefore builds with
@@ -94,7 +108,8 @@ the probe opens. A name outside the Windows code page was not tried.
   stay Czech.
 - New programs and data follow the existing directory structure. Teaching
   examples are the exception and live in `devkit/examples/`.
-- PAsm: fix wrong opcodes, leave `EX AF,AF'` as it is.
+- PAsm: fix wrong opcodes, leave `EX AF,AF'` as it is.  Changed on 2026-12-27:
+  1.29 accepts it, since writing it hung the assembler.
 - PAsm gets no file name argument. The maintainer wants it only if it helps
   development, and it would not: the prompt can be driven, and an argument
   would need a command processor loaded first.
@@ -170,11 +185,11 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 768 valid forms, 52
-invalid ones and a program with labels. 1.28 passes all of them (exit 0), and
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 775 valid forms, 61
+invalid ones and a program with labels. 1.29 passes all of them (exit 0), and
 builds the collection's sources, as `.com` and with `/I`, to the same bytes as
-1.27. Each earlier version passed the forms the audit then had. It takes about
-12 minutes. 1.25
+1.28. Each earlier version passed the forms the audit then had. It takes about
+15 minutes. 1.25
 produced wrong bytes without a message, refused many real instructions and
 accepted impossible ones; `whatsnew.txt` and `list.txt` tell users what
 changed. Run the audit after any change of PAsm.
@@ -207,7 +222,7 @@ Behaviour to know:
   as negative bytes.
 - `RST` takes the target as written; 10, 18, 20, 28, 30 and 38 without `H`
   keep the old hexadecimal reading.
-- `EX AF,AF` is still written without the apostrophe.
+- `EX AF,AF` was written without the apostrophe up to 1.28.
 
 The shipped `wait.com` is an older build, not made from `source/wait.asm`, and
 was left alone.

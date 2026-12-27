@@ -344,8 +344,8 @@ spuštění výsledku dojde pravděpodobně k zakousnutí či inicializaci Eurek
 to jenom ukázka možných technik.
 7. Když chcete vyměnit registr AF s registrem AF', v běžném assembleru
 byste museli napsat striktně "EX AF,AF'". PASM vám ten apostrof promine.
-Psal jsem to v době, kdy jsem ještě nevěděl, že tam ten apostrof má být. Když
-ho tam napíšete, PAsm se kousne.
+Psal jsem to v době, kdy jsem ještě nevěděl, že tam ten apostrof má být. Od
+verze 1.29 ho tam napsat můžete, starší verze se na něm kousnou.
 8. Objevil jsem jednu chybu: symboly, které měly na konci písmeno 'H' a
 sestávaly z písmen a čísel byly brány vždy jako hexadecimální číslo, i když
 první znak byl písmeno. To neumožňovalo pracovat se symboly "CH", "EH" a
