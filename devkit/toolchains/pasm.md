@@ -51,6 +51,18 @@ PAsm also accepts the undocumented Z80 instructions, such as those with `IXH`.
 **Do not use them.** The Eureka's processor does not run them: reaching one
 ends the program.
 
+## PAsm's own examples
+
+Next to the assembler in `comprog/pasm/`, with Czech comments, in the
+Kamenický code page (read them with `tools/kam.py cat`):
+
+- `bios.asm`: how to use BIOS and BDOS calls.
+- `pdemo.asm`: a tour of what the assembler accepts. **Assemble it only**:
+  running the result will probably hang or reset the Eureka.
+- `tb.asm`: TB, a small but complete file viewer.
+
+All three assemble with PAsm 1.26; they were not run.
+
 ## The example
 
 `devkit/examples/pasm/hello.asm` says one sentence through BDOS and ends with

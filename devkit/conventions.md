@@ -24,6 +24,24 @@ assembly.
   in Pascal; in assembly, put a nonzero value in A and `jp 0`. See
   [ending a program](reference/bios-devices.md#ending-a-program).
 
+**Use the system's own routines before writing your own.** They speak the
+ROM's language, behave as the built-in programs do, and spare you the code.
+They are console device controls
+([reference](reference/bios-devices.md#device-calls)); in Turbo Pascal take
+them from `a4lib_13/conlib.inc` (after `ldecl.inc`).
+
+- Yes or no: `Con_Ctl_GetYN`, in assembly `eu_getyn`. It takes only Y as yes,
+  repeats on `?`, and can say "Command cancelled" after anything else.
+- A cancelled action: `Con_Ctl_Cancel`.
+- "Please wait" before something slow: `Con_Ctl_Wait`.
+- A file name: `Con_Ctl_Fn`, which says the dot too.
+- A line of text: `GetLine`, or BDOS call 10.
+- One key, in upper case: `Con_Ctl_GetUKey`.
+- A number within limits: `ReadNumber`, which speaks your prompt and the
+  limits.
+
+Write your own only when these do not do what you need, and say why.
+
 **Keys.**
 
 - Escape leaves the program, or the question being asked. An empty line cancels.
@@ -37,7 +55,8 @@ assembly.
 
 **Care.**
 
-- Ask before destroying anything, and take only a clear yes.
+- Ask before destroying anything, and take only a clear yes; the system's
+  yes-or-no prompt does exactly that.
 - Save after every change: the machine can be switched off at any moment.
 - Put back whatever you changed in the system before ending.
 - The system variable addresses used here are those of the Standard model. Say

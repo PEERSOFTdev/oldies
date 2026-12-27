@@ -6,7 +6,14 @@ program shop;
   F8 or Enter repeats the item, Escape leaves.  Space with a function key
   says what it does, space with dot 4 says where you are.
 
-  The addresses below are those of the Standard model. }
+  It uses A4LIB, so it is built with the two libraries named:
+    a4build.py tp devkit/examples/tp/shop.pas a4lib_13/ldecl.inc
+      a4lib_13/conlib.inc --out OUT
+
+  The addresses below, and those in conlib, are of the Standard model. }
+
+{$I ldecl.inc}
+{$I conlib.inc}
 
 const
   MaxItems = 50;
@@ -67,23 +74,11 @@ end;
 
 { A line from the keyboard.  F8 types Enter again while it is being read. }
 procedure ReadText(var s: Item);
-var
-  Buffer: array[1..43] of byte;
 begin
   FkTable := OldFkTable;
-  Buffer[1] := 40;
-  bdos(10, addr(Buffer));
-  move(Buffer[2], s, succ(Buffer[2]));
+  GetLine(s, 40, true);           { the system's line editor, from conlib }
   FkTable := 0;
   writeln;
-end;
-
-function Yes: boolean;
-var
-  Answer: char;
-begin
-  Answer := upcase(chr(bios(2)));
-  Yes := Answer = 'Y';
 end;
 
 procedure SayCurrent;
@@ -132,7 +127,7 @@ begin
   end;
   writeln('New item?');
   ReadText(s);
-  if s = '' then writeln('Cancelled.')
+  if s = '' then Con_Ctl_Cancel   { "Command cancelled", in the ROM's language }
   else begin
     Count := succ(Count);
     Items[Count] := s;
@@ -150,9 +145,9 @@ begin
     SayCurrent;
     exit;
   end;
-  writeln('Delete ', Items[Current], '? Yes or no?');
-  if not Yes then writeln('Kept.')
-  else begin
+  { the system adds "yes or no?", takes only Y as yes, and after anything
+    else says "Command cancelled" }
+  if Con_Ctl_GetYN('Delete ' + Items[Current], true) then begin
     for i := Current to Count - 1 do Items[i] := Items[i + 1];
     Count := pred(Count);
     if (Current > Count) and (Count > 0) then Current := Count;

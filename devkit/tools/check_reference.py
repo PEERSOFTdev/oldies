@@ -689,15 +689,18 @@ def check_examples(emulator, work):
 
     args = argparse.Namespace(
         command="tp", source=str(DEVKIT / "examples" / "tp" / "shop.pas"),
-        includes=[], compiler="", out=str(work / "shop"), budget=None)
+        includes=[str(a4build.REPO / "a4lib_13" / name)
+                  for name in ("ldecl.inc", "conlib.inc")],
+        compiler="", out=str(work / "shop"), budget=None)
     with contextlib.redirect_stdout(io.StringIO()):
         a4build._build(emulator, args)
     # F8 ends the typed lines: that is how a braille user presses Enter
     tokens = [
         *wait, *key("f1"), "milk~", *wait, *key("f1"), "bread", *pause,
         *key("f8"), *wait, *key("ku"), *key("ku"), *key("kd"), *key("f3"),
-        *key("bs", "f1"), *key("bs", "b4"), *key("f2"), "y", *wait, "\x1b",
-        *wait, "ram",
+        *key("bs", "f1"), *key("bs", "b4"),
+        *key("f1"), *key("f8"), *wait,              # an empty line cancels
+        *key("f2"), "n", *wait, *key("f2"), "y", *wait, "\x1b", *wait, "ram",
     ]
     with emulator.work_folder() as folder:
         program = work / "shop" / "shop.com"
@@ -713,7 +716,11 @@ def check_examples(emulator, work):
          "milk !%t300/100*1 milk bread Items: 2"),
         ("space with a function key and with dot 4 give help and the place",
          "add an item shopping list"),
-        ("deleting asks first", "Delete bread? Yes or no? Deleted"),
+        ("an empty line is cancelled in the system's words",
+         "New item? příkaz zrušen"),
+        ("deleting asks in the system's words, and no keeps the item",
+         "Delete bread, ano nebo ne? ne příkaz zrušen"),
+        ("yes deletes", "ano nebo ne? ano Deleted"),
         ("Escape leaves, and the system says goodbye", "Deleted ahoj"),
     ], said)
     if not kept.startswith(b"milk\r\n") or b"bread" in kept.split(b"\x1a")[0]:
@@ -727,11 +734,14 @@ def check_examples(emulator, work):
         [DEVKIT / "examples" / "gas" / "menu.s"], work / "menu")
     said = run(emulator, menu, [
         *wait, *key("kd"), *key("kd"), *key("kd"), *key("ku"), *key("f8"),
+        "n", *wait, *key("f8"), "y", *wait,
         *key("bs", "b4"), "\x1b", *wait])
     found = check_claims([(
-        "the menu moves, stops at its end, chooses and leaves",
-        "Drinks menu Coffee Water !%t300/100*1 Water Coffee You chose Coffee "
-        "Drinks menu ahoj")], said)
+        "the menu moves, stops at its end, asks, and leaves",
+        "Drinks menu Coffee Water !%t300/100*1 Water Coffee "
+        "Order this drink, ano nebo ne? ne příkaz zrušen Coffee "
+        "Order this drink, ano nebo ne? ano Ordered Coffee Drinks menu ahoj")],
+        said)
     if found:
         print(said)
     return failed + found

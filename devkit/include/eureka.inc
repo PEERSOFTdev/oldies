@@ -218,6 +218,8 @@ fio_\f:
 .equ SV_PNTMOD,		0xC837		; punctuation, 0 none to 3 all
 .equ SV_NUMMOD,		0xC838		; numbers: 0 digits, 1 auto, 2 math
 .equ SV_CECHO,		0xC839		; nonzero: cursor keys do not click
+.equ SV_CANCEL_FLAG,	0xC8E4		; nonzero: a "no" is not followed by
+					; "Command cancelled"
 .equ SV_ERRNO,		0xCAA5		; last FILEIO error
 .equ SV_NOBROWSE,	0xC62A		; nonzero: up and down reach the program
 

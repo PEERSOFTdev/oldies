@@ -158,6 +158,7 @@ EQU SV_KECHO,$C836
 EQU SV_PNTMOD,$C837
 EQU SV_NUMMOD,$C838
 EQU SV_CECHO,$C839
+EQU SV_CANCEL_FLAG,$C8E4
 
 eu_init:
 	XOR A
@@ -206,6 +207,25 @@ eu_say:
 	CALL eu_device
 	LD C,CON_STR
 	JP eu_dev_control
+
+; HL = question ending with 0 -> the system adds ", Yes or No?" in its own
+; language and waits.  NZ: yes (only Y).  Z: any other key.  ? asks again.
+eu_getyn:
+	LD (eu_question),HL
+eu_ask:
+	LD HL,(eu_question)
+	LD B,DEV_CONSOLE
+	CALL eu_device
+	LD C,CON_STR_B		; buffered: said with the system's words
+	CALL eu_dev_control
+	LD B,DEV_CONSOLE
+	CALL eu_device
+	LD C,CON_GETYN
+	CALL eu_dev_control
+	JR NC,eu_ask
+	RET
+eu_question:
+	DW 0
 
 eu_advanced:
 	DB 0

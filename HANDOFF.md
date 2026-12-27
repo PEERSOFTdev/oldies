@@ -44,6 +44,14 @@ Open work is tracked in beads (`bd list`).
    wildcards already give FFh).
 6. Trial run with a fresh agent: next, only with the maintainer's consent.
 
+After step 5, at the maintainer's request: the examples and conventions follow
+the way of leaving (`ahoj` only after an expected end) and use the system's own
+routines (yes or no, cancel, line editor). `shop.pas` therefore builds with
+`a4lib_13/ldecl.inc` and `conlib.inc`, whose calls go to the Standard model's
+address C142h. Of the other `conlib` routines the conventions name,
+`Con_Ctl_Wait`, `Con_Ctl_Fn`, `Con_Ctl_GetUKey` and `ReadNumber` were not run
+from Pascal.
+
 TPA does not find a main source whose name has 8 characters: it echoes the
 whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
 known; `a4build.py tp` refuses such names. Whether the original `TP.COM`

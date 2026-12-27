@@ -179,9 +179,13 @@ seen.
 - 4 flush speech
 - 5 yes or no: says ", Yes or No?" in the ROM's language and waits. It adds
   no text of its own, so put your question in the buffer first, with control 1.
-  After a `Y` the carry flag is set and Z clear; after an `N` carry and Z are
-  both set. A `?` returns carry clear with Z set, meaning ask again
-  (checked).
+  After `Y` or `y` the carry flag is set and Z clear, and "yes" is said. After
+  **any other key**, among them `n`, Enter (F8), Escape, space and `a`, carry
+  and Z are both set, "no" is said, and then "Command cancelled" if the byte at
+  C8E4h (`SV_CANCEL_FLAG`, Standard) is 0. A `?` returns carry clear with Z
+  set, meaning ask again. Where-Am-I works while it waits (all checked). The
+  flag stays as it was left, so set it before you ask. In assembly, `eu_getyn`
+  of the include files does the asking.
 - 6 "command cancelled"
 - 7 to 10 get a key: plain, upper case, control letters upper case, the last
   with a Where-Am-I string in DE

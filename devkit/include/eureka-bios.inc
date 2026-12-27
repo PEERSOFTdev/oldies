@@ -62,6 +62,26 @@ eu_say:
 	ld	c,CON_STR
 	jp	eu_dev_control
 
+; HL = question ending with 0 -> the system adds ", Yes or No?" in its own
+; language and waits.  NZ: yes (only Y).  Z: any other key.  ? asks again.
+; Changes A, BC, DE, HL.
+eu_getyn:
+	ld	(eu_question),hl
+eu_ask:
+	ld	hl,(eu_question)
+	ld	b,DEV_CONSOLE
+	call	eu_device
+	ld	c,CON_STR_B	; buffered: said together with the system's words
+	call	eu_dev_control
+	ld	b,DEV_CONSOLE
+	call	eu_device
+	ld	c,CON_GETYN
+	call	eu_dev_control
+	jr	nc,eu_ask
+	ret
+eu_question:
+	.word	0
+
 eu_advanced:
 	.byte	0
 

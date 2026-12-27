@@ -48,7 +48,12 @@ edge:	ld	hl,tone
 	call	eu_say
 	jr	say_current
 
-choose:	ld	hl,chosen
+choose:	xor	a		; let a "no" be followed by "Command cancelled"
+	ld	(SV_CANCEL_FLAG),a
+	ld	hl,order
+	call	eu_getyn	; the system's own yes or no
+	jr	z,say_current
+	ld	hl,ordered
 	call	eu_say
 	jr	say_current
 
@@ -98,7 +103,9 @@ give_keys_back:
 
 	.data
 title:	.asciz	"Drinks menu."
-chosen:	.asciz	"You chose"
+order:	.asciz	"Order this drink"
+ordered:
+	.asciz	"Ordered."
 tone:	.asciz	"!%t300/100*1"
 names:	.word	tea, coffee, water
 tea:	.asciz	"Tea."
