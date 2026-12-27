@@ -1,7 +1,7 @@
 # PAsm: assembly on the Eureka
 
 PAsm is this collection's assembler (`comprog/pasm/pasm.com`, source
-`source/pasm/pasm.pas`, version 1.26). **It is the choice for writing on the
+`source/pasm/pasm.pas`, version 1.27). **It is the choice for writing on the
 Eureka itself**, or when the GNU binutils cannot be had. On a PC, prefer
 [GNU as](gnu-as.md). The Czech description is in `list.txt`.
 
@@ -22,10 +22,8 @@ python3 devkit/tools/a4build.py run OUT/hello.com --expect "Hello"
 The messages name the line, as in `Error: jump too far by -75 bytes in line
 202 column 1`. A failed run still leaves an empty `.COM`.
 
-**PAsm 1.26 cannot assemble the value 8000h**, however it is written (`$8000`,
-`8000H`, `32768`, `-32768`): it stops without a message and the `.COM` stays
-empty, also for a sum such as `$7FFF+1`. For data write the two bytes,
-`DB 0,$80`; for a register pair load `$8001` and decrement it.
+**Use 1.27 or newer for the value 8000h.** Older copies, which may still be on
+a Eureka, stop without a message on it and leave an empty `.COM`.
 
 ## The language
 
@@ -66,7 +64,7 @@ Kamenický code page (read them with `tools/kam.py cat`):
   running the result will probably hang or reset the Eureka.
 - `tb.asm`: TB, a small but complete file viewer.
 
-All three assemble with PAsm 1.26; they were not run.
+All three assemble with PAsm 1.27; they were not run.
 
 ## The example
 

@@ -141,6 +141,13 @@ def valid_forms():
               ("jr nz,$-1", "JR NZ,-3"), ("jr c,$+2", "JR C,0"),
               ("djnz $-1", "DJNZ -3"),
               ("out (c),0", "OUT (C),0"), ("in f,(c)", "IN (C)")]
+    # 8000h, on which PAsm up to 1.26 stopped, however it came about.
+    for spelling in ("$8000", "8000H", "32768", "-32768", "$7FFF+1",
+                     "1000000000000000B"):
+        pairs.append(("ld hl,0x8000", f"LD HL,{spelling}"))
+    pairs += [(".dw 0x8000", "DW $8000"), ("ld (0x8000),a", "LD ($8000),A"),
+              ("jp 0x8000", "JP $8000"), ("ld hl,0x7fff", "LD HL,$FFFF/2"),
+              ("ld hl,0xfffe", "LD HL,$FFFE")]
     # RST, both as PAsm has always read it and as everybody writes it.
     for target in range(0, 0x40, 8):
         pairs.append((f"rst 0x{target:02x}", f"RST {target:02X}"))

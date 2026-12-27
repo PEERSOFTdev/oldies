@@ -13,7 +13,7 @@ Open work is tracked in beads (`bd list`).
 1. Skeleton and Kamenický converter: done.
 2. Prove the headless build loop for all three toolchains: done, see
    "Headless build loop".
-3. Fix PAsm: done, version 1.26, see "PAsm 1.26".
+3. Fix PAsm: done, version 1.26, see "PAsm 1.26"; 1.27 followed.
 4. API reference and constants: done, in three parts:
    - 4a BIOS and devices, speech, keyboard: done, see "Reference checks".
    - 4b memory, system calls, BDOS and files: done, see "Reference checks".
@@ -48,12 +48,21 @@ Open work is tracked in beads (`bd list`).
    `shop.pas` took Escape as an item; `a4build.py run` could not press keys,
    pass files or a command line (`devkit/testing.md`); gaps in the reference.
 
-**Open: PAsm 1.26 cannot assemble 8000h** (`$8000`, `32768`, `-32768`, or a
-sum giving it); the `.COM` stays empty. Cause: `getexpr` in
-`source/pasm/asmproc.inc` ends with `trunc(result-65536.0)` for a result above
-32767, and Turbo Pascal 3 stops with critical error 92 on `trunc` of -32768.0
-(checked with a test program). A fix would treat a result of magnitude 32768
-separately. Waits for the maintainer's decision.
+**PAsm 1.27 (2026-12-27) assembles 8000h.** Up to 1.26 the `.COM` stayed empty
+for that value in any spelling. Turbo Pascal 3 stops on two conversions at
+-32768 (checked with test programs): `trunc(-32768.0)` at the end of
+`getexpr`, and integer to real, which `i2r` and the plain number path did.
+The first also stopped fractional results such as `$FFFF/2`; a result is now
+cut to its integer part before it is wrapped. The audit passes (752 valid
+forms), and the sources of the collection that assembled before give the same
+bytes. `/I` output, compared through `a4lib_13/ccpcs.com` for the collection's
+ten other `.asm` files and `psinit.asm`, is identical to 1.26, and a test file
+with 8000h and a Pascal variable gives the expected `InLine`.
+
+Seen on the way and not changed: the `!` operator that `list.txt` describes
+does not work (`LD HL,!0` and `LD HL,0+!0` are refused as an unknown
+instruction). `getexpr` handles `!` in `vypocti`, but the set that keeps its
+loop going does not list it.
 
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
@@ -68,8 +77,8 @@ whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
 known; `a4build.py tp` refuses such names. Whether the original `TP.COM`
 behaves the same was not tried.
 
-PAsm 1.26 and the kit up to step 5c are committed, not pushed. The maintainer
-asks for commits.
+PAsm 1.26 and the kit, with the fixes after the trial run, are committed, not
+pushed. The maintainer asks for commits.
 
 ## Decisions
 
@@ -153,9 +162,9 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 741 valid forms, 45
-invalid ones and a program with labels. 1.26 passes all of it (exit 0). It
-takes about 8 minutes. 1.25
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 752 valid forms (741
+before 1.27), 45 invalid ones and a program with labels. 1.26 passed all the
+forms it then had; 1.27 passes all of them (exit 0). It takes about 8 minutes. 1.25
 produced wrong bytes without a message, refused many real instructions and
 accepted impossible ones; `whatsnew.txt` and `list.txt` tell users what
 changed. Run the audit after any change of PAsm.
