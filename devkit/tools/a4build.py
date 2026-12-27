@@ -83,6 +83,14 @@ def disk_text(data):
         raise BuildFailed(str(error)) from None
 
 
+def _converted(convert, path):
+    """``convert`` of the file's bytes, with its name on a failure."""
+    try:
+        return convert(path.read_bytes())
+    except BuildFailed as error:
+        raise BuildFailed(f"{path.name}: {error}") from None
+
+
 def gas_text(data):
     """A source file as GNU as needs it, with strings in the Eureka's code.
 
@@ -132,11 +140,18 @@ def build_gas(sources, out, includes=()):
             search += ["-I", copy.name]
             for path in folder.iterdir():
                 if path.is_file() and path.suffix.lower() in GAS_SUFFIXES:
-                    (copy / path.name).write_bytes(gas_text(path.read_bytes()))
+                    try:
+                        text = _converted(gas_text, path)
+                    except BuildFailed as error:
+                        # Fails only the build that includes this file.
+                        quoted = str(error).replace("\\", "/").replace('"', "'")
+                        quoted = quoted.encode("ascii", "replace").decode()
+                        text = f'\t.error "{quoted}"\n'.encode()
+                    (copy / path.name).write_bytes(text)
         objects = []
         for source in sources:
             # short relative names keep the temporary folder out of listings
-            (work / source.name).write_bytes(gas_text(source.read_bytes()))
+            (work / source.name).write_bytes(_converted(gas_text, source))
             objects.append(f"{source.stem}.o")
             # without -march=z180 gas accepts instructions the CPU traps
             _tool(work, "as", "-march=z180", "--fatal-warnings", *search,
@@ -290,12 +305,19 @@ class Emulator:
         """
         base = None
         if shutil.which("wslpath"):
-            out = subprocess.check_output(
-                ["cmd.exe", "/c", "echo %TEMP%"],
-                cwd="/mnt/c", stderr=subprocess.DEVNULL,
-            )
-            base = _host_path(out.decode(errors="replace").strip())
-        return tempfile.TemporaryDirectory(prefix="a4build-", dir=base)
+            try:
+                # /u: otherwise accented letters come in the OEM code page
+                out = subprocess.check_output(
+                    ["cmd.exe", "/u", "/c", "echo %TEMP%"],
+                    cwd="/mnt/c", stderr=subprocess.DEVNULL,
+                )
+                base = _host_path(out.decode("utf-16-le").strip())
+            except (OSError, UnicodeError, subprocess.CalledProcessError) as e:
+                raise NotVerified(f"no Windows temporary folder: {e}") from None
+        try:
+            return tempfile.TemporaryDirectory(prefix="a4build-", dir=base)
+        except OSError as error:
+            raise NotVerified(f"no scratch folder in {base}: {error}") from None
 
     def sequence(self, folder, budget, tokens):
         """Run a probe sequence and return its report without the diagnostics."""
@@ -334,7 +356,7 @@ def _build(emulator, args):
         name = disk_name(path)
         if name in tools or name in files or name == product:
             raise BuildFailed(f"{path.name} collides with another file on the disk")
-        files[name] = disk_text(path.read_bytes())
+        files[name] = _converted(disk_text, path)
 
     with emulator.work_folder() as work:
         work = Path(work)

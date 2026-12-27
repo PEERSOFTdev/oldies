@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
-EXPECTED=59
+EXPECTED=62
 
 out=$(PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s devkit/tests -v 2>&1)
 status=$?

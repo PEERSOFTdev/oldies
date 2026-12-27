@@ -82,8 +82,11 @@ whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
 known; `a4build.py tp` refuses such names. Whether the original `TP.COM`
 behaves the same was not tried.
 
-PAsm 1.26 and the kit, with the fixes after the trial run, are committed, not
-pushed. The maintainer asks for commits.
+PAsm, the library fixes and the kit are committed, not pushed. The maintainer
+asks for commits.
+
+The build tool was checked with an accented scratch folder (`Tomáš-řž`), which
+the probe opens. A name outside the Windows code page was not tried.
 
 ## Decisions
 
@@ -299,7 +302,8 @@ presses; use the membrane tokens (`+f1`, `-b`).
 - 6.1 Can `tpa.com` and `pasm.com` be driven headlessly? Yes, answered; see
   "Headless build loop".
 - 6.2 Does `source/pasm/pasm.pas` rebuild to the shipped `pasm.com`?
-  Answered: yes, byte for byte (29952 bytes), compiled in the emulator with
+  Answered: yes, byte for byte (1.25 as it was, 29952 bytes), compiled in the
+  emulator with
   `a4lib_13/tpa.com`:
   `a4build.py tp source/pasm/pasm.pas source/pasm/asmproc.inc --out DIR`.
 - 6.3 Does the HD64180 trap the undocumented Z80 opcodes that PAsm accepts?

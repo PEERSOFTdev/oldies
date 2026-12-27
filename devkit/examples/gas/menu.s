@@ -48,10 +48,14 @@ edge:	ld	hl,tone
 	call	eu_say
 	jr	say_current
 
-choose:	xor	a		; let a "no" be followed by "Command cancelled"
+choose:	ld	a,(SV_CANCEL_FLAG)
+	ld	(old_cancel),a
+	xor	a		; let a "no" be followed by "Command cancelled"
 	ld	(SV_CANCEL_FLAG),a
 	ld	hl,order
 	call	eu_getyn	; the system's own yes or no
+	ld	a,(old_cancel)	; loads leave the answer in Z
+	ld	(SV_CANCEL_FLAG),a
 	jr	z,say_current
 	ld	hl,ordered
 	call	eu_say
@@ -119,5 +123,7 @@ old_echo:
 	.word	0
 old_where:
 	.word	0
+old_cancel:
+	.byte	0
 old_browse:
 	.byte	0

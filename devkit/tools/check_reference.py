@@ -726,6 +726,25 @@ def check_examples(emulator, work):
     if failed:
         print(said, again, kept, sep="\n")
 
+    for count, claim, words in [
+        (50, "a list of exactly 50 items is loaded", "Items: 50"),
+        (51, "a longer list is refused", "too long, nothing was changed"),
+    ]:
+        listed = b"".join(b"item %d\r\n" % n for n in range(count))
+        with emulator.work_folder() as folder:
+            program = work / "shop" / "shop.com"
+            (Path(folder) / "T.COM").write_bytes(program.read_bytes())
+            (Path(folder) / "SHOP.TXT").write_bytes(listed)
+            loaded = emulator.sequence(
+                folder, BUDGET, ["kD6", ".", "T~", *wait, "\x1b", *wait])
+            after = (Path(folder) / "SHOP.TXT").read_bytes()
+        broken = check_claims([(claim, words)], loaded)
+        if after != listed:
+            broken.append(f"a list of {count} items is left as it was")
+        if broken:
+            print(loaded)
+        failed += broken
+
     radky = a4build.build_gas([DEVKIT / "examples" / "gas" / "radky.s"],
                               work / "radky")
     with emulator.work_folder() as folder:

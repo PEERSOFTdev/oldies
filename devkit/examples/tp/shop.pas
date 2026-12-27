@@ -100,6 +100,12 @@ begin
     Count := succ(Count);
     readln(f, Items[Count]);
   end;
+  { the next save would drop what did not fit, so do not go on }
+  if not eof(f) then begin
+    writeln('The list is too long, nothing was changed.');
+    close(f);
+    halt;                         { an error end: silent }
+  end;
   close(f);
 end;
 

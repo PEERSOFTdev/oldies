@@ -57,6 +57,16 @@ class GasBuildTest(unittest.TestCase):
             '\t.ascii "č"\r\n'.encode("utf-8"))
         self.assertEqual(self.build(b'\t.include "text.inc"\n'), b"\x87")
 
+    def test_an_unconvertible_neighbour_fails_only_if_included(self):
+        (self.work / "old.inc").write_bytes("; a — dash\n".encode("utf-8"))
+        self.assertEqual(self.build(b"\tret\n"), b"\xc9")
+        with self.assertRaisesRegex(a4build.BuildFailed, "old.inc: line 1"):
+            self.build(b'\t.include "old.inc"\n')
+
+    def test_an_unconvertible_source_is_named(self):
+        with self.assertRaisesRegex(a4build.BuildFailed, "p.s: line 1"):
+            self.build("; a — dash\n".encode("utf-8"))
+
     def test_instructions_the_cpu_traps_are_refused(self):
         for line in (b"\tld ixh,1\n", b"\tinc iyl\n", b"\tld a,ixh\n"):
             with self.subTest(line), self.assertRaises(a4build.BuildFailed):

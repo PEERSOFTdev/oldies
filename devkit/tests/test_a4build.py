@@ -105,6 +105,25 @@ class MissingTools(unittest.TestCase):
 
 
 class Paths(unittest.TestCase):
+    def test_an_accented_windows_temp_folder_is_decoded(self):
+        asked = []
+
+        def cmd(command, **_):
+            asked.append(command)
+            return "C:\\Users\\Tomáš\\Temp\r\n".encode("utf-16-le")
+
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(a4build.shutil, "which", lambda _: "x"), \
+                mock.patch.object(a4build.subprocess, "check_output", cmd), \
+                mock.patch.object(a4build, "_host_path",
+                                  lambda value: Path(folder) / value[9:14]):
+            (Path(folder) / "Tomáš").mkdir()
+            emulator = a4build.Emulator.__new__(a4build.Emulator)
+            with emulator.work_folder() as work:
+                self.assertEqual(Path(work).parent.name, "Tomáš")
+        self.assertIn("/u", asked[0])
+
+
     def test_the_probe_gets_the_rom_as_a_windows_path(self):
         with tempfile.TemporaryDirectory() as folder:
             rom = Path(folder) / "rom.dmp"
