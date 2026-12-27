@@ -71,3 +71,7 @@ All three assemble with PAsm 1.27; they were not run.
 `devkit/examples/pasm/hello.asm` says one sentence through BDOS and ends with
 BDOS call 0. Note that a BDOS call keeps no registers, and that nothing is spoken
 until the carriage return.
+
+`keycode.asm` beside it says the code of each key, Escape ends. It is written
+compact, and shows how to take the function and cursor keys over and give them
+back.

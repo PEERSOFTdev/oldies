@@ -63,7 +63,8 @@ symbol and says nothing. The linker then reports an undefined reference.
 ## The example
 
 `devkit/examples/gas/` holds `main.s`, `say.s` and `macros.inc`. It says a
-greeting and counts to three.
+greeting and counts to three. `radky.s` beside them is a whole small program:
+it counts the lines of a file through FILEIO.
 
 **Include files.** `.include "eureka.inc"` brings the constants. `-I` names the
 folders to search.

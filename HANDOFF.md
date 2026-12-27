@@ -44,7 +44,10 @@ Open work is tracked in beads (`bd list`).
    wildcards already give FFh).
 6. Trial run with a fresh agent: done on 2026-12-27, on a throwaway clone.
    It completed a change to `passwrd.pas` and two new programs (GNU as and
-   PAsm); none of them was brought into the repository. Fixed after it:
+   PAsm). The maintainer kept all three: the question before overwriting is in
+   `source/passwrd.pas` (which now needs `ldecl.inc` and `conlib.inc`), and
+   the two programs are kit examples, `radky.s` and `keycode.asm`. All three
+   were then run in the emulator. Fixed after the trial:
    `shop.pas` took Escape as an item; `a4build.py run` could not press keys,
    pass files or a command line (`devkit/testing.md`); gaps in the reference.
 

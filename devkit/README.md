@@ -101,6 +101,9 @@ To use it on a real Eureka, see "Přenos na Eureku" in the
 - Two fuller examples that follow them: a shopping list,
   [shop.pas](examples/tp/shop.pas), and a menu,
   [menu.s](examples/gas/menu.s).
+- Two more: [radky.s](examples/gas/radky.s) counts a file's lines (FILEIO,
+  command line, Czech speech), [keycode.asm](examples/pasm/keycode.asm) says
+  key codes (system variables, PAsm).
 - [Turbo Pascal](toolchains/turbo-pascal.md),
   [GNU assembler](toolchains/gnu-as.md), [PAsm](toolchains/pasm.md).
 - [Reference](reference/README.md): speech, keyboard, files, devices, memory.

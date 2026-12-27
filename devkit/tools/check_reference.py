@@ -718,6 +718,34 @@ def check_examples(emulator, work):
     if failed:
         print(said, again, kept, sep="\n")
 
+    radky = a4build.build_gas([DEVKIT / "examples" / "gas" / "radky.s"],
+                              work / "radky")
+    with emulator.work_folder() as folder:
+        (Path(folder) / "T.COM").write_bytes(radky.read_bytes())
+        (Path(folder) / "MIX.TXT").write_bytes(b"a\rb\r\nc\nd\x1a\r\n")
+        counted = emulator.sequence(folder, BUDGET, [
+            "kD6", ".", "T~", "?soubor", a4build.SPEECH_PAUSE,
+            "mix.txt~", *wait])
+    args = argparse.Namespace(
+        command="pasm", source=str(DEVKIT / "examples" / "pasm" / "keycode.asm"),
+        compiler=str(a4build.PASM), out=str(work / "keycode"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    with emulator.work_folder() as folder:
+        program = work / "keycode" / "keycode.com"
+        (Path(folder) / "T.COM").write_bytes(program.read_bytes())
+        keyed = emulator.sequence(folder, BUDGET, [
+            "kD6", ".", "T~", "?Key codes", a4build.SPEECH_PAUSE, "a", *pause,
+            *key("f1"), *key("ku"), "\x1b", *wait])
+    more = check_claims(
+        [("radky counts CR, CR LF, LF and an unfinished line", "řádků: 4 ahoj")],
+        counted) + check_claims(
+        [("keycode says the codes of a letter, F1 and up",
+          "code 97 code 192 code 129 ahoj")], keyed)
+    if more:
+        print(counted, keyed, sep="\n")
+    failed += more
+
     menu = a4build.build_gas(
         [DEVKIT / "examples" / "gas" / "menu.s"], work / "menu")
     said = run(emulator, menu, [

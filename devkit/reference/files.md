@@ -147,6 +147,12 @@ Two things to know (both checked):
 - Writing to a file opened only for writing is fine, but reading from it fails
   with error 34.
 
+## Checking a name
+
+`CHECKFN` does not refuse a name that is too long: it cuts it to 8 characters
+and an extension of 3, and drops a drive letter (checked). `A*B.TXT` is
+refused. Use the name it returns, and pass it the whole typed name.
+
 ## Finding files
 
 - 6, find first: DE = mask, which may contain `?` and `*`, A = 0 (any other

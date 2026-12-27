@@ -15,6 +15,7 @@ python3 devkit/tools/a4build.py run OUT/shop.com --keys keys.txt \
   with `tools/kam.py pack` first.
 - `--args "A.TXT"` gives a command line. The program then starts from the
   command processor, `a4lib_13/ccpcs.com`, instead of "Run Disk Program".
+  Keep it under about 80 characters: a line of 90 did not start the program.
 - `--keys SCRIPT` presses keys, see below.
 - `--save DIR` copies the diskette's files out after the run.
 - `--budget N` allows more instructions for each wait in a slow program.
