@@ -19,6 +19,21 @@ Po verzi 1.3:
 	 Stejn  chyba funkce UnLink je opravena i v souboru A4PROC.INC.
 	 UnLink tak‚ vr t¡ FALSE, kdy‘ soubor, kter˜ m  smazat, neexistuje.
        - PASSWRD se p©ed p©eps n¡m souboru zept  a lze to je¨tˆ odm¡tnout.
+       - DUPDISK 3.1: vyu‘ije p©¡davn˜ modul pamˆti RAM (pak sta‡¡ 8 v˜mˆn
+	 disket m¡sto 20), p©ed ka‘dou v˜mˆnou ©¡k  procenta, z pis je
+	 rychlej¨¡ a opraveno je chybˆj¡c¡ dops n¡ dat po opakov n¡ p©i
+	 chybˆ a na konci disku.
+       - ITEXT: opraven chybn˜ p©¡klad v n vodu, jak obnovit p–vodn¡ v˜stupn¡
+	 rutinu.
+       - V˜vojov  sada ve slo‘ce DEVKIT (anglicky) pro psan¡ program– pro
+	 Eureku v Turbo Pascalu, PAsmu a GNU assembleru, na PC nebo pomoc¡
+	 AI agent–.
+       - P©ibyly zdroj ky a podklady: DUMPROM (ulo‘en¡ EPROM na disk),
+	 WAIT.ASM, popisy £prav TP.COM a TPA.COM (TP.DIFF, TPA.DIFF),
+	 datov˜ soubor k nedokon‡en‚mu programu ASMHELP a hra SOUNDS.BAS.
+       - Sb¡rka je novˆ na GitHubu pod licenc¡ MIT, se souborem README.md
+	 a s kopiemi LIST.TXT a WHATSNEW.TXT v UTF-8. Aktualizov ny jsou
+	 i kontaktn¡ £daje autora.
 
 V1.3:  - Opraveny nˆkter‚ chybky v programu EURTEST
        - Provedeny dal¨¡ £pravy syst‚mu Eur (viz soubor WHATSNEW.EUR)
