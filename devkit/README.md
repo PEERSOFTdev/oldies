@@ -75,6 +75,9 @@ Exit status 0 means success and 1 means the build or the run failed. **2 means
 that nothing was verified**, because something needed for it is missing; the
 message says what.
 
+To press keys, supply files or pass a command line, see
+[testing](testing.md).
+
 ## Hearing your program
 
 In the emulator a diskette is a folder. Copy the `.com` file into a folder,

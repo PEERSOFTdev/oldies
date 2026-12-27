@@ -143,7 +143,10 @@ states the opposite sense; A4LIB's `Screen` procedure agrees with the ROM.
 
 A key that is waiting can be lost when your program says something before it
 reads the key (checked: console control 11 saw the key, the program spoke, and
-the key was gone). Read first, then speak.
+the key was gone). Read first, then speak. Read **every** key that is waiting
+before you speak: a chord of cursor keys delivers several codes in a row, and
+speaking after the first can lose the rest. Keys pressed while the machine is
+talking can be lost too.
 
 ## Echo and braille grade
 

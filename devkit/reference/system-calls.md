@@ -24,7 +24,9 @@ Registers are not preserved. For the jump table and the BIOS, see
 - 9: output the string at DE, which ends with `$`.
 - 10: let the user type a line with the Eureka's usual editing keys. Put the
   maximum length in the first byte of the buffer; the second byte returns the
-  length and the text follows. See below for offering a text to edit.
+  length and the text follows. **Escape ends the input with a line of one
+  character, 1Bh**, whatever was typed before it (checked): test for it, or it
+  is taken as text. See below for offering a text to edit.
 - 11: A is nonzero if a key is waiting.
 
 Accented Kamenický letters come through 2, 6 and 9 on the Czech ROM

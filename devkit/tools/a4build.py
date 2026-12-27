@@ -4,7 +4,8 @@
   a4build.py tp   SOURCE.pas [INCLUDE ...] --out DIR
   a4build.py pasm SOURCE.asm --out DIR
   a4build.py gas  SOURCE.s [SOURCE.s ...] [-I DIR] --out DIR
-  a4build.py run  PROGRAM.com --expect TEXT
+  a4build.py run  PROGRAM.com --expect TEXT [--keys SCRIPT] [--file DATA]
+                  [--args "COMMAND LINE"] [--save DIR]
 
 gas needs only GNU binutils for Z80.  The others run in the emulator:
   A4ROM         the Eureka A4 ROM image
@@ -199,13 +200,57 @@ def pasm_verdict(transcript, stem):
     return None
 
 
-def run_tokens(stem, expect):
-    return ["kD6", ".", f"{stem}~", f"?{expect}", "."]
+CCP = REPO / "a4lib_13" / "ccpcs.com"
+
+
+def run_tokens(stem, keys=(), arguments=None):
+    """Probe tokens that start the program and drive it.
+
+    A command line needs the command processor, so ``arguments`` starts the
+    program from there instead of "Run Disk Program".
+    """
+    if arguments is None:
+        start = ["kD6", ".", f"{stem}~"]
+    else:
+        start = ["kD6", ".", "CCP~", ".", ".", ".", f"{stem} {arguments}~"]
+    # Not "?words": that misses what an earlier answer already held.  The
+    # words are looked for in everything said, after the run.
+    return [*start, *keys, *["."] * (5 if keys else 20)]
+
+
+def key_script(text):
+    """Probe tokens from a key script: one a line, "\\e" stands for Escape."""
+    return [line.replace("\\e", "\x1b")
+            for line in text.splitlines() if line.strip()]
+
+
+def spoken(transcript):
+    """Everything the machine said, without the probe's token labels."""
+    said = []
+    for line in transcript.splitlines():
+        label, arrow, rest = line.partition(" -> ")
+        if arrow:
+            # a "spin:" token reports the probe's own counters, not speech
+            rest = re.sub(r"\[citani BIOSu[^\]]*\]", "", rest)
+            said.append(rest.replace("[nezastavil sa na vstupe]", "").strip())
+    return " ".join(said)
+
+
+def compact(text):
+    """Speech may break anywhere, so compare without spaces and full stops."""
+    return re.sub(r"[\s.]+", "", text)
 
 
 def run_verdict(transcript, expect):
-    if not waited(answer(transcript, f"?{expect}")):
-        return f"the program never said {expect!r}"
+    """None if every wait happened and the words came in the order given."""
+    if "[NEDOCKAL SA]" in transcript:
+        return "something the run waited for was never said"
+    said, position = compact(spoken(transcript)), 0
+    for words in expect:
+        found = said.find(compact(words), position)
+        if found < 0:
+            return f"the program never said {words!r}"
+        position = found + len(compact(words))
     return None
 
 
@@ -318,15 +363,40 @@ def _run(emulator, args):
     stem, _, extension = disk_name(program).partition(".")
     if extension != "COM":
         raise BuildFailed("run needs a .com file")
+    files = {f"{stem}.COM": program.read_bytes()}
+    if args.args is not None:
+        files["CCP.COM"] = CCP.read_bytes()
+    for path in map(Path, args.file):
+        name = disk_name(path)
+        if name in files:
+            raise BuildFailed(f"{path.name} collides with another file on the disk")
+        # data goes in as it is: a text file must already be as the Eureka's
+        files[name] = path.read_bytes()
+    keys = []
+    if args.keys:
+        keys = key_script(Path(args.keys).read_text(encoding="utf-8"))
+    tokens = run_tokens(stem, keys, args.args)
+    if args.save:
+        tokens.append("ram")        # written files reach the folder only now
+
     with emulator.work_folder() as work:
-        (Path(work) / f"{stem}.COM").write_bytes(program.read_bytes())
-        transcript = emulator.sequence(
-            work, args.budget or RUN_BUDGET, run_tokens(stem, args.expect))
+        work = Path(work)
+        for name, data in files.items():
+            (work / name).write_bytes(data)
+        transcript = emulator.sequence(work, args.budget or RUN_BUDGET, tokens)
+        if args.save:
+            save = Path(args.save)
+            save.mkdir(parents=True, exist_ok=True)
+            for path in work.iterdir():
+                if path.name.upper() not in (f"{stem}.COM", "CCP.COM"):
+                    (save / path.name).write_bytes(path.read_bytes())
+                    print(f"Saved {save / path.name}")
     print(transcript)
     verdict = run_verdict(transcript, args.expect)
     if verdict:
         raise BuildFailed(verdict)
-    print(f"Verified in the emulator: {program.name} said {args.expect!r}")
+    said = ", then ".join(repr(words) for words in args.expect)
+    print(f"Verified in the emulator: {program.name} said {said}")
 
 
 def main(argv=None, environ=os.environ):
@@ -351,8 +421,15 @@ def main(argv=None, environ=os.environ):
     gas.add_argument("--out", required=True)
     run = commands.add_parser("run")
     run.add_argument("program")
-    run.add_argument("--expect", required=True,
-                     help="words the program must speak")
+    run.add_argument("--expect", required=True, action="append",
+                     help="words the program must speak; repeat for more, "
+                          "in order")
+    run.add_argument("--keys", help="key script, see devkit/testing.md")
+    run.add_argument("--file", action="append", default=[],
+                     help="a file to put on the diskette; may be repeated")
+    run.add_argument("--args", help="command line; starts the program from CCP")
+    run.add_argument("--save", metavar="DIR",
+                     help="copy the diskette's files here after the run")
     run.add_argument("--budget", type=int)
     args = parser.parse_args(argv)
 

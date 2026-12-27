@@ -42,7 +42,18 @@ Open work is tracked in beads (`bd list`).
    `UnLink` also check that the file exists, because FILEIO's delete reports
    success and leaves `errno` 0 for a missing one (protected files and
    wildcards already give FFh).
-6. Trial run with a fresh agent: next, only with the maintainer's consent.
+6. Trial run with a fresh agent: done on 2026-12-27, on a throwaway clone.
+   It completed a change to `passwrd.pas` and two new programs (GNU as and
+   PAsm); none of them was brought into the repository. Fixed after it:
+   `shop.pas` took Escape as an item; `a4build.py run` could not press keys,
+   pass files or a command line (`devkit/testing.md`); gaps in the reference.
+
+**Open: PAsm 1.26 cannot assemble 8000h** (`$8000`, `32768`, `-32768`, or a
+sum giving it); the `.COM` stays empty. Cause: `getexpr` in
+`source/pasm/asmproc.inc` ends with `trunc(result-65536.0)` for a result above
+32767, and Turbo Pascal 3 stops with critical error 92 on `trunc` of -32768.0
+(checked with a test program). A fix would treat a result of magnitude 32768
+separately. Waits for the maintainer's decision.
 
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own

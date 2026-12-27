@@ -124,7 +124,8 @@ At most **four** files can be open; a fifth open fails with error 37 (checked).
 - 11, create: DE = name. A = file number.
 - 12, open: DE = name, A = mode. A = file number.
 - 13, read: A = file number, DE = buffer, BC = count. HL = bytes read, less
-  than asked for only at the end of the file, 0 after it.
+  than asked for only at the end of the file, 0 after it. A = 0 if all went
+  well, also at the end (checked), FFh on an error (manual; not checked).
 - 14, write: A = file number, DE = buffer, BC = count. HL = bytes written.
 - 9, seek: A = file number, HL and DE = offset (high, low), C = 0 from the
   start, 1 from here, 2 from the end. Returns A = 0 and the new position in HL

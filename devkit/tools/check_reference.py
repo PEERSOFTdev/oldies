@@ -67,16 +67,8 @@ KEYBOARD_CODES = (
 ).split()
 
 
-def spoken(transcript):
-    """Everything the machine said, without the probe's token labels."""
-    said = []
-    for line in transcript.splitlines():
-        label, arrow, rest = line.partition(" -> ")
-        if arrow:
-            # a "spin:" token reports the probe's own counters, not speech
-            rest = re.sub(r"\[citani BIOSu[^\]]*\]", "", rest)
-            said.append(rest.replace("[nezastavil sa na vstupe]", "").strip())
-    return " ".join(said)
+spoken = a4build.spoken
+compact = a4build.compact
 
 
 def check_system(transcript):
@@ -150,11 +142,6 @@ def run_from_ccp(emulator, program, command):
         return emulator.sequence(
             folder, 200_000_000,
             ["kD6", ".", "CCP~", ".", ".", ".", f"{command}~"] + ["."] * 50)
-
-
-def compact(text):
-    """Speech may break anywhere, so compare without spaces and full stops."""
-    return re.sub(r"[\s.]+", "", text)
 
 
 # The file probes say "NAME values"; see devkit/probes/files.s.
@@ -700,6 +687,7 @@ def check_examples(emulator, work):
         *key("f8"), *wait, *key("ku"), *key("ku"), *key("kd"), *key("f3"),
         *key("bs", "f1"), *key("bs", "b4"),
         *key("f1"), *key("f8"), *wait,              # an empty line cancels
+        *key("f1"), "egg", *pause, "\x1b", *wait,   # and so does Escape
         *key("f2"), "n", *wait, *key("f2"), "y", *wait, "\x1b", *wait, "ram",
     ]
     with emulator.work_folder() as folder:
@@ -716,8 +704,8 @@ def check_examples(emulator, work):
          "milk !%t300/100*1 milk bread Items: 2"),
         ("space with a function key and with dot 4 give help and the place",
          "add an item shopping list"),
-        ("an empty line is cancelled in the system's words",
-         "New item? příkaz zrušen"),
+        ("an empty line and Escape are cancelled in the system's words",
+         "New item? příkaz zrušen New item? příkaz zrušen"),
         ("deleting asks in the system's words, and no keeps the item",
          "Delete bread, ano nebo ne? ne příkaz zrušen"),
         ("yes deletes", "ano nebo ne? ano Deleted"),

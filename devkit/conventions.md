@@ -35,7 +35,8 @@ them from `a4lib_13/conlib.inc` (after `ldecl.inc`).
 - A cancelled action: `Con_Ctl_Cancel`.
 - "Please wait" before something slow: `Con_Ctl_Wait`.
 - A file name: `Con_Ctl_Fn`, which says the dot too.
-- A line of text: `GetLine`, or BDOS call 10.
+- A line of text: `GetLine`, or BDOS call 10. Escape gives a line holding only
+  1Bh: treat it as cancelled.
 - One key, in upper case: `Con_Ctl_GetUKey`.
 - A number within limits: `ReadNumber`, which speaks your prompt and the
   limits.

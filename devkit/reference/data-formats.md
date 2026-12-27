@@ -22,7 +22,9 @@ The word processor's own files. Not checked.
 
 - Lines end with CR (0Dh) alone. Some other programs expect CR LF; an Advanced
   model saves CR LF.
-- A line broken by the word processor ends with 8Dh, a "soft" CR.
+- A line broken by the word processor ends with 8Dh, a "soft" CR. The text
+  files of this collection also hold 18h inside lines, the soft line break of
+  the Eureka's editor (the maintainer). `tools/kam.py` shows it as `␘`.
 - A Standard model writes the spaces of a left margin as A0h.
 - Bold 02h, underline 13h, superscript 14h, subscript 16h, italics 19h. The
   same code switches the attribute on and off.

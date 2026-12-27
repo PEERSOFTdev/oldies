@@ -65,10 +65,19 @@ class Verdicts(unittest.TestCase):
 
     def test_run_needs_the_expected_words(self):
         said = "?Hello     -> Hello from gas\n"
-        self.assertIsNone(a4build.run_verdict(said, "Hello"))
+        self.assertIsNone(a4build.run_verdict(said, ["Hello", "from gas"]))
         self.assertIsNotNone(a4build.run_verdict(
-            said.replace("\n", "  [NEDOCKAL SA]\n"), "Hello"))
-        self.assertIsNotNone(a4build.run_verdict(said, "Goodbye"))
+            said.replace("\n", "  [NEDOCKAL SA]\n"), ["Hello"]))
+        self.assertIsNotNone(a4build.run_verdict(said, ["Goodbye"]))
+        self.assertIsNotNone(a4build.run_verdict(said, ["gas", "Hello"]))
+
+    def test_run_sends_the_keys_and_the_command_line(self):
+        keys = a4build.key_script("?Name\n\n\\e\n+f8\n-b\n")
+        self.assertEqual(keys, ["?Name", "\x1b", "+f8", "-b"])
+        tokens = a4build.run_tokens("COUNT", keys, "A.TXT")
+        self.assertIn("CCP~", tokens)
+        self.assertEqual(tokens[tokens.index("COUNT A.TXT~") + 1], "?Name")
+        self.assertNotIn("CCP~", a4build.run_tokens("COUNT"))
 
 
 class Sources(unittest.TestCase):

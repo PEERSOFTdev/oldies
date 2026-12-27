@@ -77,6 +77,7 @@ procedure ReadText(var s: Item);
 begin
   FkTable := OldFkTable;
   GetLine(s, 40, true);           { the system's line editor, from conlib }
+  if s = #27 then s := '';        { Escape arrives as a line holding only it }
   FkTable := 0;
   writeln;
 end;

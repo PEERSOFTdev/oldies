@@ -22,7 +22,12 @@ changing Eureka programs. `devkit/README.md` shows how to set it up;
 
   Characters such as `␘` stand for control bytes of the original; keep them.
   A **new** Eureka text file is written the same way, without the original:
-  `python3 devkit/tools/kam.py pack WORK/new.pas source/new.pas`.
+  `python3 devkit/tools/kam.py pack WORK/new.pas source/new.pas`. Packing it
+  again needs `--like source/new.pas`. The rule covers `.s` files in `source/`
+  too, also when they are maintained on a PC; `a4build.py gas` reads both.
+  `list.txt` and `whatsnew.txt` are made from their UTF-8 copies, so edit the
+  copy and run `python3 devkit/tools/kam.py pack list.utf8.txt list.txt
+  --like list.txt`.
 - **No third-party material.** Do not copy the Eureka A4 Technical Manual, its
   developer disk or the ROM into the repository. State technical facts in your
   own words and name the chapter they come from.
@@ -57,7 +62,8 @@ undocumented Z80 instructions: they end the program on the Eureka.
 
 `devkit/tools/a4build.py --help` builds all three and runs `.com` files inside
 the emulator. All but the gas build need `A4ROM` and `EA4_EMULATOR`. Exit
-status 2 means nothing was verified.
+status 2 means nothing was verified. `devkit/testing.md` tells how to press
+keys, give files and a command line, and read back what was written.
 
 ## Where things go
 
