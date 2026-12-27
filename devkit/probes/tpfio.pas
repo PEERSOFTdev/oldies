@@ -3,7 +3,7 @@ program tpfio;
   UnLink, CheckFn, FSize and LSeek.  Run by check_reference.py. }
 {$I fiolib.inc}
 
-var f: FFile;
+var f, f2: FFile;
     b: boolean;
     buffer: array [1..128] of byte;
     n, i: integer;
@@ -62,7 +62,29 @@ begin
   at(RStart, 40000.0);
   at(REnd, -40000.0);
   writeln('before start ', ord(LSeek(f, RStart, -1.0)));
+
+  { drive and full name: 13 and 14 characters, then the ending zero }
+  b := Creat('ABCDEFG.TXT', f2);
+  b := Close(f2);
+  writeln('thirteen ', ord(FExist('A:ABCDEFG.TXT')),
+          ' ', ord(UnLink('A:ABCDEFG.TXT')));
+  b := Creat('ABCDEFGH.TXT', f2);
+  b := Close(f2);
+  writeln('fourteen ', ord(FExist('A:ABCDEFGH.TXT')),
+          ' ', ord(UnLink('A:ABCDEFGH.TXT')));
+
+  { a low half of exactly 8000h: the integer -32768 }
+  at(RStart, 32768.0);
+  at(REnd, -32768.0);
   b := Close(f);
   b := UnLink('B.TMP');
+
+  b := Creat('C.TMP', f);
+  for i := 0 to 255 do b := Write(f, buffer, 128, n);
+  b := Close(f);
+  b := Open('C.TMP', O_RdOnly, f);
+  if FSize(f, size) then writeln('full size ', size:0:0);
+  b := Close(f);
+  b := UnLink('C.TMP');
   writeln('done')
 end.

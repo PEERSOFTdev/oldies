@@ -76,6 +76,10 @@ A run-time error ends the program with a short message. `runtime.txt` lists the
 codes and `ioerror.txt` those of disk operations (`{$I-}` and `IOResult` let a
 program handle the latter itself).
 
+**-32768 is a trap** (checked): `Trunc(-32768.0)` and an integer holding -32768
+used as a real both stop the program with error 92. It bites with 32 bit
+numbers from the system, whose halves can be `$8000`.
+
 `syslib.inc` has `RunOff` to run your own procedure instead, and `GetError` to
 get the code. Checked with `tpa.com`: a division by zero arrives as code 2.
 They patch fixed addresses of the run-time, which sit at the same places in

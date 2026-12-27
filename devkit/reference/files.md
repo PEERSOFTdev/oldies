@@ -273,13 +273,17 @@ since (checked):
   that did not exist. It now returns FALSE, with `ERRNO` 32. FILEIO's own
   delete still reports success there.
 - `CheckFn` refused valid names.
+- `FSize` stopped the program for a file of exactly 32768 bytes, and `LSeek`
+  for a position such as 32768.
+- `STRN` held 13 characters, too few for a full name with a drive; it holds 15.
 - `FSize` was wrong, even negative, for files over 32767 bytes.
 - `LSeek` did not work with negative positions, and stopped the program with
   run-time error 92 for larger ones.
 
 `CheckFn` takes the new extension with or without its dot. Turbo Pascal's
-`Trunc` only covers -32768 to 32767, so convert a 32 bit number in two halves,
-as `LSeek` does.
+`Trunc` only covers -32767 to 32767, so convert a 32 bit number in two halves,
+as `LSeek` does. **-32768 stops the program** both ways: `Trunc(-32768.0)`, and
+an integer holding -32768 used as a real; see `FSize` and `LSeek`.
 
 ## BDOS file calls
 

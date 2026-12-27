@@ -324,7 +324,13 @@ FIOLIB_CLAIMS = [
      "name A.TXT name A.BAS name A.BAS name A.C name ????????.TXT refused"),
     ("fiolib's FSize is right above 32767 bytes", "size 40960"),
     ("fiolib's LSeek lands where asked, both signs and above 32767",
-     "at 1 at 68 at 67 at 61 at 7 before start 0 done"),
+     "at 1 at 68 at 67 at 61 at 7 before start 0"),
+    ("fiolib takes a name of 13 and of 14 characters with its drive",
+     "thirteen 1 1 fourteen 1 1"),
+    ("fiolib's LSeek takes a position with 8000h as its low half",
+     "at 5 at 64"),
+    ("fiolib's FSize takes a file of exactly 32768 bytes",
+     "full size 32768 done"),
 ]
 CONTROL_CLAIMS = [
     ("speech control 5 sets and restores what control 4 reads",
@@ -410,7 +416,9 @@ def check_fileio(emulator, work):
         ("a4proc's UnLink removes a short name after a long one",
          "proc gone"),
         ("a4proc's UnLink fails for a file that is not there",
-         "missing false")], transcript)
+         "missing false"),
+        ("a4proc's UnLink takes a full name with its drive",
+         "full name gone")], transcript)
     if removed:
         print(transcript)
     return failed + found + removed

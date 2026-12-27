@@ -24,4 +24,9 @@ begin
   if ioresult = 0 then writeln('proc stayed') else writeln('proc gone');
   if UnLink('A.T') then writeln('missing true')
   else writeln('missing false');
+
+  { drive and full name, 14 characters, then the ending zero }
+  make('ABCDEFGH.TXT');
+  if UnLink('A:ABCDEFGH.TXT') then writeln('full name gone')
+  else writeln('full name stayed');
 end.
