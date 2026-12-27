@@ -329,6 +329,8 @@ MORE_CLAIMS = [
 FIOLIB_CLAIMS = [
     ("fiolib's UnLink removes a short name after a long one",
      "long 1 short 1 exists 0"),
+    ("fiolib's UnLink fails for a file that is not there",
+     "missing 0 errno 32"),
     ("fiolib's CheckFn accepts, completes and refuses names",
      "name A.TXT name A.BAS name A.BAS name A.C name ????????.TXT refused"),
     ("fiolib's FSize is right above 32767 bytes", "size 40960"),
@@ -417,7 +419,9 @@ def check_fileio(emulator, work):
     transcript = run(emulator, work / "tpproc" / "tpproc.com", ["."] * 100)
     removed = check_claims([
         ("a4proc's UnLink removes a short name after a long one",
-         "proc gone")], transcript)
+         "proc gone"),
+        ("a4proc's UnLink fails for a file that is not there",
+         "missing false")], transcript)
     if removed:
         print(transcript)
     return failed + found + removed

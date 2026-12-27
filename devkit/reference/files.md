@@ -262,7 +262,9 @@ Its comments are the best description of FILEIO in Czech. **Use the copy in
 this repository.** Copies from releases up to 1.3 have these faults, fixed
 since (checked):
 
-- `UnLink` could return TRUE and leave the file.
+- `UnLink` could return TRUE and leave the file, and returned TRUE for a file
+  that did not exist. It now returns FALSE, with `ERRNO` 32. FILEIO's own
+  delete still reports success there.
 - `CheckFn` refused valid names.
 - `FSize` was wrong, even negative, for files over 32767 bytes.
 - `LSeek` did not work with negative positions, and stopped the program with

@@ -22,4 +22,6 @@ begin
   assign(f, 'A.T');
   {$I-} reset(f); {$I+}
   if ioresult = 0 then writeln('proc stayed') else writeln('proc gone');
+  if UnLink('A.T') then writeln('missing true')
+  else writeln('missing false');
 end.

@@ -30,7 +30,10 @@ Open work is tracked in beads (`bd list`).
      `THIRD-PARTY.md`.
    The same `UnLink` fault in `a4lib_13/a4proc.inc` was fixed at the
    maintainer's request (`tpproc.pas`); no tracked program includes it but
-   the demonstration `a4.pas`, of which no `.com` is tracked.
+   the demonstration `a4.pas`, of which no `.com` is tracked. Both libraries'
+   `UnLink` also check that the file exists, because FILEIO's delete reports
+   success and leaves `errno` 0 for a missing one (protected files and
+   wildcards already give FFh).
 6. Trial run with a fresh agent.
 
 TPA does not find a main source whose name has 8 characters: it echoes the

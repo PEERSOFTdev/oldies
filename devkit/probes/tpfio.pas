@@ -36,6 +36,9 @@ begin
   b := Close(f);
   writeln('long ', ord(UnLink('LONGNAME.TMP')));
   writeln('short ', ord(UnLink('A.T')), ' exists ', ord(FExist('A.T')));
+  ERRNO := 0;
+  b := UnLink('A.T');          { gone already }
+  writeln('missing ', ord(b), ' errno ', ERRNO);
 
   check('a.txt', '', false, false);
   check('a.txt', '.BAS', false, true);
