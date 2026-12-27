@@ -25,9 +25,13 @@ Open work is tracked in beads (`bd list`).
 5. Guides, in three parts:
    - 5a the toolchain guides in `devkit/toolchains/`, with one example each:
      done.
-   - 5b more examples and `conventions.md`: next.
+   - 5b `examples/tp/shop.pas`, `examples/gas/menu.s` and `conventions.md`:
+     done.
    - 5c getting started, full `AGENTS.md`, root `README.md` pointer,
-     `THIRD-PARTY.md`.
+     `THIRD-PARTY.md`: next. Also optional pointers to the maintainer's
+     sibling projects: `mzt` (disassembler, for studying a `.com`) and
+     `cpm_img` (CP/M disk images), both on github.com/PEERSOFTdev. Neither
+     was tried yet, and the kit is not to depend on them.
    The same `UnLink` fault in `a4lib_13/a4proc.inc` was fixed at the
    maintainer's request (`tpproc.pas`); no tracked program includes it but
    the demonstration `a4.pas`, of which no `.com` is tracked. Both libraries'

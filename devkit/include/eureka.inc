@@ -219,5 +219,6 @@ fio_\f:
 .equ SV_NUMMOD,		0xC838		; numbers: 0 digits, 1 auto, 2 math
 .equ SV_CECHO,		0xC839		; nonzero: cursor keys do not click
 .equ SV_ERRNO,		0xCAA5		; last FILEIO error
+.equ SV_NOBROWSE,	0xC62A		; nonzero: up and down reach the program
 
 	.list

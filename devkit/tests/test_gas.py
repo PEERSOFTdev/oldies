@@ -36,6 +36,10 @@ class GasBuildTest(unittest.TestCase):
         self.assertIn("say_line", (self.work / "main.map").read_text())
         self.assertTrue((self.work / "say.lst").is_file())
 
+    def test_menu_example_builds(self):
+        built = a4build.build_gas([EXAMPLE / "menu.s"], self.work)
+        self.assertIn(b"Drinks menu.\0", built.read_bytes())
+
     def test_text_is_converted_and_eureka_line_ends_accepted(self):
         expected = b"\x87\xa9\xc9"  # č, ř and ret
         for source in ('\t.ascii "čř"\r\n\tret\r\n\x1a\x1a'.encode("utf-8"),

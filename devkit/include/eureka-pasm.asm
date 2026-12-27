@@ -80,6 +80,7 @@ EQU SJ_RAM_WRITE,$CFA6
 EQU SJ_SPCHAR,$CFB2
 EQU SJ_SAY,$CFDF
 EQU SV_ERRNO,$CAA5
+EQU SV_NOBROWSE,$C62A
 ; device numbers of the Standard model; eu_device adjusts them
 EQU DEV_MODEM,0
 EQU DEV_SERIAL,1

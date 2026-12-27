@@ -73,6 +73,8 @@ def spoken(transcript):
     for line in transcript.splitlines():
         label, arrow, rest = line.partition(" -> ")
         if arrow:
+            # a "spin:" token reports the probe's own counters, not speech
+            rest = re.sub(r"\[citani BIOSu[^\]]*\]", "", rest)
             said.append(rest.replace("[nezastavil sa na vstupe]", "").strip())
     return " ".join(said)
 
@@ -677,6 +679,64 @@ def check_toolchains(emulator, work):
     return failed
 
 
+def check_examples(emulator, work):
+    """The programs that devkit/conventions.md holds up as examples."""
+    pause = [a4build.SPEECH_PAUSE, "."]
+    wait = ["."] * 10
+
+    def key(*names):
+        return [*press(*names), *pause]
+
+    args = argparse.Namespace(
+        command="tp", source=str(DEVKIT / "examples" / "tp" / "shop.pas"),
+        includes=[], compiler="", out=str(work / "shop"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    # F8 ends the typed lines: that is how a braille user presses Enter
+    tokens = [
+        *wait, *key("f1"), "milk~", *wait, *key("f1"), "bread", *pause,
+        *key("f8"), *wait, *key("ku"), *key("ku"), *key("kd"), *key("f3"),
+        *key("bs", "f1"), *key("bs", "b4"), *key("f2"), "y", *wait, "\x1b",
+        *wait, "ram",
+    ]
+    with emulator.work_folder() as folder:
+        program = work / "shop" / "shop.com"
+        (Path(folder) / "T.COM").write_bytes(program.read_bytes())
+        said = emulator.sequence(folder, BUDGET, ["kD6", ".", "T~", *tokens])
+        saved = Path(folder) / "SHOP.TXT"
+        kept = saved.read_bytes() if saved.exists() else b""
+        again = emulator.sequence(folder, BUDGET, ["kD6", ".", "T~", *wait])
+    failed = check_claims([
+        ("the list starts empty", "Shopping list Items: 0"),
+        ("items are added, F8 ending the line", "New item? Added New item?"),
+        ("the cursor keys walk the list, with a tone at its end",
+         "milk !%t300/100*1 milk bread Items: 2"),
+        ("space with a function key and with dot 4 give help and the place",
+         "add an item shopping list"),
+        ("deleting asks first", "Delete bread? Yes or no? Deleted"),
+        ("Escape leaves", "Goodbye"),
+    ], said)
+    if not kept.startswith(b"milk\r\n") or b"bread" in kept.split(b"\x1a")[0]:
+        failed.append("the list is saved after each change")
+    failed += check_claims(
+        [("the saved list is read back", "Items: 1")], again)
+    if failed:
+        print(said, again, kept, sep="\n")
+
+    menu = a4build.build_gas(
+        [DEVKIT / "examples" / "gas" / "menu.s"], work / "menu")
+    said = run(emulator, menu, [
+        *wait, *key("kd"), *key("kd"), *key("kd"), *key("ku"), *key("f8"),
+        *key("bs", "b4"), "\x1b", *wait])
+    found = check_claims([(
+        "the menu moves, stops at its end, chooses and leaves",
+        "Drinks menu Coffee Water !%t300/100*1 Water Coffee You chose Coffee "
+        "Drinks menu Goodbye")], said)
+    if found:
+        print(said)
+    return failed + found
+
+
 def main():
     argparse.ArgumentParser(
         description=__doc__,
@@ -719,6 +779,8 @@ def main():
             failed += check_formats(emulator, work)
             print("running the toolchain guide examples", flush=True)
             failed += check_toolchains(emulator, work)
+            print("running the larger examples", flush=True)
+            failed += check_examples(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2
