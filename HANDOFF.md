@@ -83,6 +83,21 @@ prefix on one operand and gives all 16 bits turned over, unsigned: `!0` is
 Writing it met a Turbo Pascal trap: `or` evaluates both sides, so
 `(i=7) or (copy(s,i-7,1)=':')` stops with error 17 (string index).
 
+A second review, before anything was pushed, found that with `/I` the new `JR`
+rule let a mistyped label become a jump of distance 0, that a missing comma
+could still hang on apostrophes, and that extra operands were still ignored.
+All fixed in the same version.
+
+**PAsm is at the limit of what `tpa.com` can compile.** A few statements and one
+message more gave error 99 (compiler overflow) near the end of `asmproc.inc`.
+Make room before adding to it: the message and variable names that went into
+this fix are as short as they are for that reason.
+
+Two ways to make room, from the maintainer, not tried on PAsm yet: move some
+procedures between the larger `asmproc.inc` and `pasm.pas`, or split
+`asmproc.inc` into two files included one after the other. The second is how
+the program grew this large in the first place.
+
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
 routines (yes or no, cancel, line editor). `shop.pas` therefore builds with
@@ -202,7 +217,7 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 775 valid forms, 61
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 775 valid forms, 68
 invalid ones and a program with labels. 1.29 passes all of them (exit 0), and
 builds the collection's sources, as `.com` and with `/I`, to the same bytes as
 1.28. Each earlier version passed the forms the audit then had. It takes about

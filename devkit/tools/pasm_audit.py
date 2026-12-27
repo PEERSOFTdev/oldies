@@ -192,7 +192,9 @@ INVALID = [
     "LD HL,!0+1", "LD HL,$FFFF+1",
     # What up to 1.28 hung on, or took for something else.
     "PUSH AF'", "LD A,'A", "DB 'abc", "LD A,'''", "RET !Z", "RET )",
-    "LDIR FOO", "NOP 1+", "EQU !NAME,5",
+    "LDIR FOO", "NOP 1+", "EQU !NAME,5", "DB 13,10 'Hello'",
+    "LD A,5,6", "LD A,B,C", "LD A,(HL) X", "INC (HL) 5", "INC A,",
+    "RES 0,(IX+1),B",
 ]
 
 # Symbolic jumps, which only make sense with their addresses.

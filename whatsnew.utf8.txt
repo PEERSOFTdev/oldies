@@ -13,7 +13,8 @@ Po verzi 1.3:
 	 Funguje také operátor ! (negace), který dosud nešel použít.
 	 Lze napsat EX AF,AF' i s apostrofem a neuzavřený apostrof už
 	 PAsm nezasekne. JR $ se přeloží správně a instrukce bez operandu
-	 už za sebou nic navíc nepřijme.
+	 už za sebou nic navíc nepřijme. Totéž platí pro přebytečný operand,
+	 například LD A,5,6.
 	 Podrobnosti jsou v popisu PAsmu v souboru LIST.TXT.
        - A4LIB, knihovna FIOLIB.INC: UnLink hlásil úspěch, i když soubor
 	 nesmazal; CheckFn odmítal i správná jména; FSize vracel u souborů

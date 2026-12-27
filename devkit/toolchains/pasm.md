@@ -48,7 +48,10 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
   on it; `EX AF,AF` works in all.
 - A relative jump takes `$` or a label as an address and a plain number as a
   distance (from 1.29; before, a number earlier in the source could confuse
-  `JR $`).
+  `JR $`). With `/I`, a relative jump cannot reach a Pascal name.
+- Anything left after an instruction's operands is an error. Up to 1.28 it
+  was ignored, so `LD A,5,6` gave `LD A,5`. `DB` and `DW` still do not check:
+  `DB 1 23` gives 1 and 3, so mind the commas.
 - In `LD`, `I` and `R` are registers, so they cannot be names there.
 
 There are no include files, macros or conditions. Paste what you need at the

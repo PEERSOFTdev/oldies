@@ -288,6 +288,25 @@ def check_disk_functions(emulator, work):
     return failed
 
 
+def check_inline(emulator, work):
+    """pasm /I: a relative jump to an unknown name is an error."""
+    source = work / "lopp.asm"
+    source.write_bytes(b" LD B,5\r\n DJNZ LOPP\r\n")
+    with emulator.work_folder() as folder:
+        (Path(folder) / "PASM.COM").write_bytes(a4build.PASM.read_bytes())
+        (Path(folder) / "CCP.COM").write_bytes(a4build.CCP.read_bytes())
+        (Path(folder) / "LOPP.ASM").write_bytes(source.read_bytes())
+        transcript = emulator.sequence(folder, BUDGET, a4build.run_tokens(
+            "PASM",
+            ["?filename", a4build.SPEECH_PAUSE, "lopp~"] + ["."] * 40, "/I"))
+    found = check_claims(
+        [("pasm /I refuses DJNZ to a mistyped label", "unknown label in line")],
+        transcript)
+    if found:
+        print(transcript)
+    return found
+
+
 def check_claims(claims, transcript):
     said = compact(spoken(transcript))
     return [claim for claim, words in claims if compact(words) not in said]
@@ -1011,6 +1030,8 @@ def main():
             failed += check_password(emulator, work)
             print("deleting files in the A4 demo", flush=True)
             failed += check_disk_functions(emulator, work)
+            print("PAsm's inline output", flush=True)
+            failed += check_inline(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2
