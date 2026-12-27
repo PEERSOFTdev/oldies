@@ -900,6 +900,9 @@ bajtu a nepotřebuje tak žádné dočasné soubory k ukládání dat. Takže po
 budete mít na disku všech 792 KB obsazených programy a budete přesto chtít
 některý z nich zaheslovat, půjde to. A další výhodou programu je, že
 používá velkou část paměti, takže je dost rychlý.
+Před přepsáním souboru se program zeptá "Overwrite jméno" a ano nebo ne.
+Jen klávesa Y soubor přepíše, cokoli jiného ho nechá, jak byl. K překladu
+potřebuje knihovny LDECL.INC a CONLIB.INC z A4LIB. Jen pro standardní model.
 
 RD - read
 No tak tohle není bůhví co. Je to malej primitivní prográmek, kterej vezme

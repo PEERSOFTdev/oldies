@@ -900,6 +900,9 @@ bajtu a nepot©ebuje tak ‘ dn‚ do‡asn‚ soubory k ukl d n¡ dat. Tak‘e pokud
 budete m¡t na disku v¨ech 792 KB obsazen˜ch programy a budete p©esto cht¡t
 nˆkter˜ z nich zaheslovat, p–jde to. A dal¨¡ v˜hodou programu je, ‘e
 pou‘¡v  velkou ‡ st pamˆti, tak‘e je dost rychl˜.
+P©ed p©eps n¡m souboru se program zept  "Overwrite jm‚no" a ano nebo ne.
+Jen kl vesa Y soubor p©ep¡¨e, cokoli jin‚ho ho nech , jak byl. K p©ekladu
+pot©ebuje knihovny LDECL.INC a CONLIB.INC z A4LIB. Jen pro standardn¡ model.
 
 RD - read
 No tak tohle nen¡ b–hv¡ co. Je to malej primitivn¡ progr mek, kterej vezme
@@ -1494,5 +1497,3 @@ dokument, nezb˜v , ne‘ v m pop© t p©¡jemn‚ chv¡le s m˜mi programy. Vˆ©¡m,
 ‘e se v m alespo¤ nˆkter‚ budou l¡bit. Pokud budete m¡t nˆjak‚ n pady nebo
 p©ipom¡nky, m–‘ete mi napsat na tuto e-mailovou adresu:
 peersoft@seznam.cz
-
-

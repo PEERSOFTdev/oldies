@@ -17,6 +17,7 @@ Po verzi 1.3:
 	 zápornou pozicí a při větších pozicích program havaroval.
 	 Stejná chyba funkce UnLink je opravena i v souboru A4PROC.INC.
 	 UnLink také vrátí FALSE, když soubor, který má smazat, neexistuje.
+       - PASSWRD se před přepsáním souboru zeptá a lze to ještě odmítnout.
 
 V1.3:  - Opraveny některé chybky v programu EURTEST
        - Provedeny další úpravy systému Eur (viz soubor WHATSNEW.EUR)
