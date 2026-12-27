@@ -109,6 +109,10 @@ ended in zeros must be decoded with that version (the maintainer's choice);
 text files code to the same bytes as before. `check_password` in
 `check_reference.py` checks the round trip.
 
+It also checks the count `blockwrite` returns: writing a protected file gives
+no `IOResult` error, only 0 records written. A read-only file of the host is no
+test for this, as the Eureka does not see the attribute.
+
 **A4LIB after the second review (2026-12-27).** The disk functions of
 `a4proc.inc` shifted the name list by bytes instead of names after a delete,
 and FIOLIB's `EOF` field never changed because `Read` and `Close` took the file

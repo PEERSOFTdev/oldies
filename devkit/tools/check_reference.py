@@ -218,6 +218,34 @@ def check_password(emulator, work):
         coded, back = states
         if coded == plain or back != plain:
             failed.append(f"PASSWRD restores {claim}")
+
+    args.source, args.includes = str(PROBES / "tpprot.pas"), []
+    args.out = str(work / "tpprot")
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    protect = (work / "tpprot" / "tpprot.com").read_bytes()
+    plain = b"secret text " * 20
+    for claim, name, typed, before, words in [
+        ("PASSWRD says when it cannot write a protected file", "DATA.BIN",
+         "data.bin",
+         ["PROT~", "?protected", pause, ".", "spin:30000000", "kD6", "."],
+         "File write error"),
+        ("PASSWRD takes a name of 14 characters with its drive",
+         "ABCDEFGH.TXT", "a:abcdefgh.txt", [], "Done"),
+    ]:
+        with emulator.work_folder() as folder:
+            (Path(folder) / "T.COM").write_bytes(program)
+            (Path(folder) / "PROT.COM").write_bytes(protect)
+            data = Path(folder) / name
+            data.write_bytes(plain)
+            transcript = emulator.sequence(folder, BUDGET, ["kD6", "."] + before + [
+                "T~", "?input", pause, typed + "~", "?password", pause,
+                "tajne~", pause, "+", pause, "y", pause] + ["."] * 40 + ["ram"])
+            untouched = data.read_bytes() == plain
+        found = check_claims([(claim, words)], transcript)
+        if found or untouched != (words != "Done"):
+            print(transcript)
+            failed.append(claim)
     return failed
 
 

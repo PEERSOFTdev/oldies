@@ -903,7 +903,8 @@ používá velkou část paměti, takže je dost rychlý.
 Před přepsáním souboru se program zeptá "Overwrite jméno" a ano nebo ne.
 Jen klávesa Y soubor přepíše, cokoli jiného ho nechá, jak byl. K překladu
 potřebuje knihovny LDECL.INC a CONLIB.INC z A4LIB. Jen pro standardní model.
-Verze 1.3 vrátí soubor přesně bajt po bajtu. Soubor zakódovaný starší verzí,
+Od verze 1.3 vrátí soubor přesně bajt po bajtu a ohlásí, když do něj
+nemůže zapsat, třeba proto, že je chráněný. Soubor zakódovaný starší verzí,
 který končil nulovými bajty, dekódujte starším programem z vydání 1.3 této
 sbírky.
 

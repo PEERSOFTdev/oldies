@@ -30,7 +30,8 @@ Po verzi 1.3:
 	 odm¡tnout. Opravena je i chyba, kdy se po zak¢dov n¡ a dek¢dov n¡
 	 mohly na konci souboru objevit nuly m¡sto p–vodn¡ch dat. Soubor
 	 zak¢dovan˜ star¨¡ verz¡, kter˜ kon‡il nulov˜mi bajty, dek¢dujte
-	 star¨¡ verz¡.
+	 star¨¡ verz¡. Kdy‘ do souboru nelze zapsat, u‘ to neohl s¡ jako
+	 hotov‚, a p©ijme i cel‚ jm‚no s ozna‡en¡m disku.
        - DUPDISK 3.1: vyu‘ije p©¡davn˜ modul pamˆti RAM (pak sta‡¡ 8 v˜mˆn
 	 disket m¡sto 20), p©ed ka‘dou v˜mˆnou ©¡k  procenta, z pis je
 	 rychlej¨¡ a opraveno je chybˆj¡c¡ dops n¡ dat po opakov n¡ p©i
