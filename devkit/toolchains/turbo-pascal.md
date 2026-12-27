@@ -68,8 +68,7 @@ Only take what you use. The readme suggests `smlsrc.com`, which strips the
 comments from a library, when a large one does not compile on the machine.
 
 `a4proc.inc` belongs to the demonstration `a4.pas` and holds copies of library
-routines. Take routines from the libraries instead: its `UnLink` still lacks
-the fix made in `fiolib.inc`.
+routines. Take routines from the libraries instead.
 
 ## Run-time errors
 

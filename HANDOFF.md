@@ -28,8 +28,9 @@ Open work is tracked in beads (`bd list`).
    - 5b more examples and `conventions.md`: next.
    - 5c getting started, full `AGENTS.md`, root `README.md` pointer,
      `THIRD-PARTY.md`.
-   Open for the maintainer: `a4lib_13/a4proc.inc` has its own `UnLink` with
-   the same fault as the one fixed in `fiolib.inc`.
+   The same `UnLink` fault in `a4lib_13/a4proc.inc` was fixed at the
+   maintainer's request (`tpproc.pas`); no tracked program includes it but
+   the demonstration `a4.pas`, of which no `.com` is tracked.
 6. Trial run with a fresh agent.
 
 TPA does not find a main source whose name has 8 characters: it echoes the

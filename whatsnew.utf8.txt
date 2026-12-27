@@ -13,6 +13,7 @@ Po verzi 1.3:
 	 nesmazal; CheckFn odmítal i správná jména; FSize vracel u souborů
 	 nad 32767 bytů špatnou (i zápornou) velikost; LSeek nefungoval se
 	 zápornou pozicí a při větších pozicích program havaroval.
+	 Stejná chyba funkce UnLink je opravena i v souboru A4PROC.INC.
 
 V1.3:  - Opraveny některé chybky v programu EURTEST
        - Provedeny další úpravy systému Eur (viz soubor WHATSNEW.EUR)

@@ -408,7 +408,19 @@ def check_fileio(emulator, work):
     found = check_claims(FIOLIB_CLAIMS, transcript)
     if found:
         print(transcript)
-    return failed + found
+
+    a4proc = a4build.REPO / "a4lib_13" / "a4proc.inc"
+    args.source, args.includes = str(PROBES / "tpproc.pas"), [str(a4proc)]
+    args.out = str(work / "tpproc")
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    transcript = run(emulator, work / "tpproc" / "tpproc.com", ["."] * 100)
+    removed = check_claims([
+        ("a4proc's UnLink removes a short name after a long one",
+         "proc gone")], transcript)
+    if removed:
+        print(transcript)
+    return failed + found + removed
 
 
 def check_scan(emulator, work):
