@@ -35,15 +35,17 @@ file grows into the full guide in step 5.
 
 ## Building and checking programs
 
-`devkit/tools/a4build.py --help` builds Turbo Pascal and PAsm sources and runs
-`.com` files inside the emulator. It needs `A4ROM` and `EA4_EMULATOR`. Exit
-status 2 means nothing was verified.
+`devkit/tools/a4build.py --help` builds Turbo Pascal, PAsm and GNU as sources
+and runs `.com` files inside the emulator. All but the gas build need `A4ROM`
+and `EA4_EMULATOR`. Exit status 2 means nothing was verified. Read the guide
+of the toolchain you use in `devkit/toolchains/`. Never use undocumented Z80
+instructions: they end the program on the Eureka.
 
 ## Programming the machine
 
 Read `devkit/reference/README.md` before writing Eureka code. Constants are in
-`devkit/include/`. After changing a probe, an include file or a "Checked" mark
-in the reference, run `devkit/tools/check_reference.py` (needs the ROM).
+`devkit/include/`. After changing a probe, an example, an include file or a
+"Checked" mark in the reference, run `devkit/tools/check_reference.py` (needs the ROM).
 
 ## Tests
 

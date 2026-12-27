@@ -22,11 +22,22 @@ Open work is tracked in beads (`bd list`).
      model, and `.MEL` note names and lengths (the composer's cursor plays
      notes without naming them). The stave boundary, 23/24, comes from
      `source/sm.pas`.
-5. Guides, examples, conventions, full `AGENTS.md`. Also `THIRD-PARTY.md`
-   for the kit.
+5. Guides, in three parts:
+   - 5a the toolchain guides in `devkit/toolchains/`, with one example each:
+     done.
+   - 5b more examples and `conventions.md`: next.
+   - 5c getting started, full `AGENTS.md`, root `README.md` pointer,
+     `THIRD-PARTY.md`.
+   Open for the maintainer: `a4lib_13/a4proc.inc` has its own `UnLink` with
+   the same fault as the one fixed in `fiolib.inc`.
 6. Trial run with a fresh agent.
 
-PAsm 1.26 and the kit up to step 4 are committed, not pushed. The maintainer
+TPA does not find a main source whose name has 8 characters: it echoes the
+whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
+known; `a4build.py tp` refuses such names. Whether the original `TP.COM`
+behaves the same was not tried.
+
+PAsm 1.26 and the kit up to step 5a are committed, not pushed. The maintainer
 asks for commits.
 
 ## Decisions
@@ -60,7 +71,8 @@ asks for commits.
 `devkit/tools/a4build.py` does this for Turbo Pascal and PAsm and runs a built
 program (`tp`, `pasm`, `run`); it needs `A4ROM` and `EA4_EMULATOR`. All three
 commands were tried in the emulator, success and failure. `run-tests` covers
-only its verdicts, with no ROM. gas is not in it yet.
+only its verdicts, with no ROM. `gas` was added in step 5 and needs no ROM;
+`test_gas.py` covers it.
 
 The underlying recipe. Common form: `diag_probe.exe ROM FOLDER seq BUDGET TOKEN...`, started from WSL.
 

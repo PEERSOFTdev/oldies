@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Build and run Eureka A4 programs inside EurekaA4Emulator, without a window.
+"""Build Eureka A4 programs, and run them inside EurekaA4Emulator.
 
   a4build.py tp   SOURCE.pas [INCLUDE ...] --out DIR
   a4build.py pasm SOURCE.asm --out DIR
+  a4build.py gas  SOURCE.s [SOURCE.s ...] [-I DIR] --out DIR
   a4build.py run  PROGRAM.com --expect TEXT
 
-Environment:
+gas needs only GNU binutils for Z80.  The others run in the emulator:
   A4ROM         the Eureka A4 ROM image
   EA4_EMULATOR  an EurekaA4Emulator checkout with bin/diag_probe.exe built
 
 Exit status: 0 success, 1 the build or the run failed, 2 nothing was verified
-(something needed to run the emulator is missing).
+(something needed for it is missing).
 """
 
 import argparse
@@ -28,6 +29,9 @@ REPO = Path(__file__).resolve().parents[2]
 TPA = REPO / "a4lib_13" / "tpa.com"
 TURBO_MSG = REPO / "a4lib_13" / "turbo.msg"
 PASM = REPO / "comprog" / "pasm" / "pasm.com"
+INCLUDE = REPO / "devkit" / "include"
+BINUTILS = "z80-unknown-coff-"
+GAS_SUFFIXES = (".s", ".inc")
 
 # Upper limit of instructions the probe may spend on one wait.  A failed build
 # never prints the awaited message, so it may cost all of it.
@@ -76,6 +80,71 @@ def disk_text(data):
         return kam.encode(text)
     except kam.KamError as error:
         raise BuildFailed(str(error)) from None
+
+
+def gas_text(data):
+    """A source file as GNU as needs it, with strings in the Eureka's code.
+
+    gas copies the bytes of a string as they are, so UTF-8 text must become
+    Kamenický.  It does not take CR alone as a line end, nor the Ctrl-Z.
+    """
+    body = kam.split_tail(data)[0]
+    try:
+        body = kam.split_tail(kam.encode(body.decode("utf-8")))[0]
+    except UnicodeDecodeError:
+        pass  # already in the Eureka's code
+    except kam.KamError as error:
+        raise BuildFailed(str(error)) from None
+    return body.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _tool(cwd, name, *args):
+    try:
+        done = subprocess.run([BINUTILS + name, *map(str, args)], cwd=cwd,
+                              capture_output=True, text=True, errors="replace")
+    except FileNotFoundError:
+        raise NotVerified(f"{BINUTILS}{name} is not installed") from None
+    if done.returncode:
+        raise BuildFailed(done.stderr.strip())
+
+
+def build_gas(sources, out, includes=()):
+    """Assemble and link into OUT/name.com, named after the first source.
+
+    The first source comes first in memory, so execution starts in it.  Files
+    to .include are looked for beside the sources, in `includes`, and in
+    devkit/include.  Leaves a listing per source and a map file in OUT.
+    """
+    sources = [Path(source) for source in sources]
+    stem = disk_name(sources[0].with_suffix(".com")).partition(".")[0].lower()
+    if len({source.stem for source in sources}) != len(sources):
+        raise BuildFailed("two sources have the same name")
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="a4build-") as work:
+        work = Path(work)
+        search = []
+        folders = [*(source.parent for source in sources), *map(Path, includes)]
+        for number, folder in enumerate(dict.fromkeys(folders)):
+            copy = work / str(number)
+            copy.mkdir()
+            search += ["-I", copy.name]
+            for path in folder.iterdir():
+                if path.is_file() and path.suffix.lower() in GAS_SUFFIXES:
+                    (copy / path.name).write_bytes(gas_text(path.read_bytes()))
+        objects = []
+        for source in sources:
+            # short relative names keep the temporary folder out of listings
+            (work / source.name).write_bytes(gas_text(source.read_bytes()))
+            objects.append(f"{source.stem}.o")
+            # without -march=z180 gas accepts instructions the CPU traps
+            _tool(work, "as", "-march=z180", "--fatal-warnings", *search,
+                  "-I", INCLUDE, f"-al={out / (source.stem + '.lst')}",
+                  "-o", objects[-1], source.name)
+        _tool(work, "ld", "-Ttext=0x100", "--fatal-warnings",
+              f"-Map={out / (stem + '.map')}", "-o", "p.elf", *objects)
+        _tool(work, "objcopy", "-O", "binary", "p.elf", out / f"{stem}.com")
+    return out / f"{stem}.com"
 
 
 def answer(transcript, token):
@@ -199,6 +268,10 @@ class Emulator:
 def _build(emulator, args):
     source = Path(args.source)
     stem, _, _ = disk_name(source).partition(".")
+    if args.command == "tp" and len(stem) > 7:
+        # TPA echoes an eight letter name and then does not find the file
+        raise BuildFailed(f"{source.name}: Turbo Pascal finds only source "
+                          "names of at most 7 characters")
     if args.command == "tp":
         tools = {"TPA.COM": TPA, "TURBO.MSG": TURBO_MSG}
         product = f"{stem}.COM"
@@ -269,6 +342,11 @@ def main(argv=None, environ=os.environ):
                                  help="the PASM.COM to use")
         command.add_argument("--out", required=True)
         command.add_argument("--budget", type=int)
+    gas = commands.add_parser("gas")
+    gas.add_argument("sources", nargs="+")
+    gas.add_argument("-I", dest="includes", action="append", default=[],
+                     help="another folder with files to .include")
+    gas.add_argument("--out", required=True)
     run = commands.add_parser("run")
     run.add_argument("program")
     run.add_argument("--expect", required=True,
@@ -277,11 +355,13 @@ def main(argv=None, environ=os.environ):
     args = parser.parse_args(argv)
 
     try:
-        emulator = Emulator(environ)
-        if args.command == "run":
-            _run(emulator, args)
+        if args.command == "gas":
+            built = build_gas(args.sources, args.out, args.includes)
+            print(f"Built {built}, {built.stat().st_size} bytes")
+        elif args.command == "run":
+            _run(Emulator(environ), args)
         else:
-            _build(emulator, args)
+            _build(Emulator(environ), args)
     except NotVerified as error:
         print(f"a4build: NOT VERIFIED: {error}", file=sys.stderr)
         return 2

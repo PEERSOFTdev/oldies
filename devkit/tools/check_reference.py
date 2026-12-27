@@ -14,7 +14,6 @@ import contextlib
 import io
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -24,7 +23,6 @@ import a4build
 DEVKIT = Path(__file__).resolve().parent.parent
 PROBES = DEVKIT / "probes"
 INCLUDE = DEVKIT / "include"
-PREFIX = "z80-unknown-coff-"
 BUDGET = 60_000_000
 
 
@@ -130,17 +128,9 @@ def check_keyboard(transcript):
 
 
 def assemble_gas(source, target):
-    work = target.parent
-    for command in (
-        [PREFIX + "as", "-march=z180", "-I", INCLUDE, "-I", PROBES,
-         "-o", work / "p.o", source],
-        [PREFIX + "ld", "-Ttext=0x100", "-o", work / "p.elf", work / "p.o"],
-        [PREFIX + "objcopy", "-O", "binary", "-j", ".text", work / "p.elf",
-         target],
-    ):
-        done = subprocess.run(command, capture_output=True, text=True)
-        if done.returncode:
-            raise a4build.BuildFailed(f"{source.name}: {done.stderr.strip()}")
+    with tempfile.TemporaryDirectory() as out:
+        built = a4build.build_gas([source], out, includes=[PROBES])
+        target.write_bytes(built.read_bytes())
 
 
 def run(emulator, program, tokens, budget=BUDGET):
@@ -626,13 +616,58 @@ def check_formats(emulator, work):
     return failed + accepted
 
 
+def check_toolchains(emulator, work):
+    """The examples of devkit/toolchains/ and what the guides say was run."""
+    examples = DEVKIT / "examples"
+    out = work / "guides"
+    failed = []
+
+    def built(command, source):
+        args = argparse.Namespace(
+            command=command, source=str(source), includes=[],
+            compiler=str(a4build.PASM), out=str(out / command), budget=None)
+        with contextlib.redirect_stdout(io.StringIO()):
+            a4build._build(emulator, args)
+        return out / command / (source.stem + ".com")
+
+    def expect(claims, transcript):
+        found = check_claims(claims, transcript)
+        if found:
+            print(transcript)
+        failed.extend(found)
+
+    gas = a4build.build_gas(
+        [examples / "gas" / "main.s", examples / "gas" / "say.s"], out / "gas")
+    expect([("the gas example speaks",
+             "Hello from the Eureka 1 2 3")],
+           run(emulator, gas, ["."] * 20))
+    expect([("the Turbo Pascal example reads a key",
+             "Key code 120 Goodbye")],
+           run(emulator, built("tp", examples / "tp" / "hello.pas"),
+               ["?Press", ".", a4build.SPEECH_PAUSE, ".", "x", "."]))
+    expect([("the PAsm example speaks", "Hello from PAsm")],
+           run(emulator, built("pasm", examples / "pasm" / "hello.asm"),
+               ["."] * 20))
+    expect([("RunOff catches a division by zero", "caught 2")],
+           run(emulator, built("tp", PROBES / "runoff.pas"), ["."] * 20))
+
+    assemble_gas(PROBES / "trap.s", work / "trap.com")
+    said = run(emulator, work / "trap.com", ["."] * 20)
+    expect([("the program reaches the undocumented instruction", "before")],
+           said)
+    if "after" in spoken(said):
+        print(said)
+        failed.append("an undocumented instruction ends the program")
+    return failed
+
+
 def main():
     argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     try:
-        if not shutil.which(PREFIX + "as"):
-            raise a4build.NotVerified(f"{PREFIX}as is not installed")
+        if not shutil.which(a4build.BINUTILS + "as"):
+            raise a4build.NotVerified(f"{a4build.BINUTILS}as is not installed")
         emulator = a4build.Emulator()
         failed = []
         with tempfile.TemporaryDirectory(prefix="reference-") as work:
@@ -666,6 +701,8 @@ def main():
             failed += check_controls(emulator, work)
             print("running the data format probes", flush=True)
             failed += check_formats(emulator, work)
+            print("running the toolchain guide examples", flush=True)
+            failed += check_toolchains(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2

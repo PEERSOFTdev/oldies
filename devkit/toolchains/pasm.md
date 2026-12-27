@@ -1,0 +1,58 @@
+# PAsm: assembly on the Eureka
+
+PAsm is this collection's assembler (`comprog/pasm/pasm.com`, source
+`source/pasm/pasm.pas`, version 1.26). **It is the choice for writing on the
+Eureka itself**, or when the GNU binutils cannot be had. On a PC, prefer
+[GNU as](gnu-as.md). The Czech description is in `list.txt`.
+
+## Building
+
+On the Eureka: run `PASM` and give the name of the source, extension `.ASM`.
+It writes a `.COM` of the same name. With `/I` it writes a `.INC` file of
+`InLine` code for Turbo Pascal instead; a command line needs a command
+processor, such as `a4lib_13/ccpcs.com`.
+
+On a PC, in the emulator:
+
+```
+python3 devkit/tools/a4build.py pasm devkit/examples/pasm/hello.asm --out OUT
+python3 devkit/tools/a4build.py run OUT/hello.com --expect "Hello"
+```
+
+The messages name the line: `Error: jump too far by 73 bytes in line 1`. A
+failed run still leaves an empty `.COM`.
+
+## The language
+
+- Z80 and Z180 mnemonics, one instruction to a line, comments after `;`.
+- Constants are written `EQU name,value`.
+- Labels end with a colon.
+- Letter case is ignored in names, so `next` and `NEXT` are the same.
+- Names are up to 20 characters.
+- Numbers: decimal; `$1F` or `1FH` hexadecimal, the second form starting with
+  a digit (`0BH`); `101B` binary.
+- Strings and characters in apostrophes: `DB 'text',0`.
+- **Expressions run strictly left to right** and have no parentheses: `2+3*4`
+  is 20.
+- `$` is the address of the current instruction.
+- `DB` bytes, `DW` words, `DS count,fill` space, which **is stored in the
+  file**. For a large buffer use the memory after the program instead.
+- `ORG` sets the address; without it the program starts at 0100h.
+- `EX AF,AF` is written without the apostrophe.
+- In `LD`, `I` and `R` are registers, so they cannot be names there.
+
+There are no include files, macros or conditions. Paste what you need at the
+end of the source: `devkit/include/eureka-pasm.asm` (constants and BIOS calls)
+and `fileio-pasm.asm` (file functions), then delete what you do not use.
+
+## Beware: undocumented instructions
+
+PAsm also accepts the undocumented Z80 instructions, such as those with `IXH`.
+**Do not use them.** The Eureka's processor does not run them: reaching one
+ends the program.
+
+## The example
+
+`devkit/examples/pasm/hello.asm` says one sentence through BDOS and ends with
+`RET`. Note that a BDOS call keeps no registers, and that nothing is spoken
+until the carriage return.

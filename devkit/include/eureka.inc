@@ -4,6 +4,9 @@
 ; is said in devkit/reference/.
 ; Constants and the fileio macro: including this file produces no code.
 
+	.psize	0		; listings without page breaks
+	.nolist			; and without this file in them
+
 ; CP/M entry points
 .equ WBOOT_VECTOR,	0x0001		; word: address of the BIOS warm boot
 .equ BDOS,		0x0005
@@ -216,3 +219,5 @@ fio_\f:
 .equ SV_NUMMOD,		0xC838		; numbers: 0 digits, 1 auto, 2 math
 .equ SV_CECHO,		0xC839		; nonzero: cursor keys do not click
 .equ SV_ERRNO,		0xCAA5		; last FILEIO error
+
+	.list
