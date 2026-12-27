@@ -109,6 +109,12 @@ ended in zeros must be decoded with that version (the maintainer's choice);
 text files code to the same bytes as before. `check_password` in
 `check_reference.py` checks the round trip.
 
+**A4LIB after the second review (2026-12-27).** The disk functions of
+`a4proc.inc` shifted the name list by bytes instead of names after a delete,
+and FIOLIB's `EOF` field never changed because `Read` and `Close` took the file
+variable by value. Both fixed; `check_disk_functions` and the `tpfio` probe
+cover them.
+
 ## Decisions
 
 - Developer documentation and code comments are English; existing Czech files

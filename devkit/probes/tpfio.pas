@@ -6,7 +6,7 @@ program tpfio;
 var f, f2: FFile;
     b: boolean;
     buffer: array [1..128] of byte;
-    n, i: integer;
+    n, i, k: integer;
     size: real;
 
 procedure check(name, ext: strn; wild, setnew: boolean);
@@ -86,5 +86,38 @@ begin
   if FSize(f, size) then writeln('full size ', size:0:0);
   b := Close(f);
   b := UnLink('C.TMP');
-  writeln('done')
+  writeln('done');
+
+  { the EOF field: k stops a loop that would never end }
+  b := Creat('D.TMP', f);
+  for i := 1 to 3 do b := Write(f, buffer, 128, n);
+  b := Close(f);
+  b := Open('D.TMP', O_RdOnly, f);
+  k := 0;
+  while (not f.EOF) and (k < 9) do begin
+    b := Read(f, buffer, 128, n);
+    k := k + 1
+  end;
+  writeln('while ', k);
+  b := LSeek(f, RStart, 0.0);
+  k := 0;
+  repeat
+    b := Read(f, buffer, 128, n);
+    k := k + 1
+  until f.EOF or (k = 9);
+  writeln('repeat ', k);
+  b := Close(f);
+  b := UnLink('D.TMP');
+
+  b := Creat('E.TMP', f);
+  b := Close(f);
+  b := Open('E.TMP', O_RdOnly, f);
+  k := 0;
+  while (not f.EOF) and (k < 9) do begin
+    b := Read(f, buffer, 128, n);
+    k := k + 1
+  end;
+  writeln('empty ', k);
+  b := Close(f);
+  b := UnLink('E.TMP')
 end.

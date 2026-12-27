@@ -22,7 +22,10 @@ Po verzi 1.3:
 	 Stejn  chyba funkce UnLink je opravena i v souboru A4PROC.INC.
 	 UnLink tak‚ vr t¡ FALSE, kdy‘ soubor, kter˜ m  smazat, neexistuje.
 	 Opraveny jsou i p dy u souboru nebo pozice 32768 byt– a zkracov n¡
-	 cel‚ho jm‚na s ozna‡en¡m disku (A:JMENO123.TXT).
+	 cel‚ho jm‚na s ozna‡en¡m disku (A:JMENO123.TXT). Polo‘ka EOF se
+	 nyn¡ opravdu mˆn¡. Vlastn¡ promˆnn‚ pro jm‚no souboru deklarujte
+	 jako STRN. V diskov˜ch funkc¡ch A4PROC.INC u‘ maz n¡ souboru
+	 nepom¡ch  jm‚na ostatn¡ch.
        - PASSWRD 1.3 se p©ed p©eps n¡m souboru zept  a lze to je¨tˆ
 	 odm¡tnout. Opravena je i chyba, kdy se po zak¢dov n¡ a dek¢dov n¡
 	 mohly na konci souboru objevit nuly m¡sto p–vodn¡ch dat. Soubor

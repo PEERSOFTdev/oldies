@@ -221,6 +221,45 @@ def check_password(emulator, work):
     return failed
 
 
+def check_disk_functions(emulator, work):
+    """a4lib_13/a4proc.inc keeps its list of names right after a delete."""
+    library = a4build.REPO / "a4lib_13"
+    args = argparse.Namespace(
+        command="tp", source=str(library / "a4.pas"),
+        includes=[str(library / "a4proc.inc")], compiler=str(a4build.TPA),
+        out=str(work / "a4"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    program = (work / "a4" / "a4.com").read_bytes()
+    names = ["A.TXT", "BBBBBBB.DAT", "CC.PAS", "DDDD.BIN"]
+    failed = []
+    # The program itself, T.COM, is the last name of the list.  kC4 deletes,
+    # kA1 says the current name, k81 goes back and k82 forward.
+    for claim, files, keys, words in [
+        ("the next names are right after the first file is deleted", names,
+         ["kC4", "y", "kA1", "k82"], "bbbbbbb.dat cc.pas"),
+        ("the place stays in the list after the last file is deleted", names,
+         ["k81", "kC4", "y", "kA1", "k82"], "dddd.bin a.txt"),
+        ("the disk functions end when no file is left", ["ONLY.DAT"],
+         ["k81", "kC4", "y", "kA1", "kC4", "y", ".", ".", "."],
+         "disk je prázdný"),
+    ]:
+        with emulator.work_folder() as folder:
+            (Path(folder) / "T.COM").write_bytes(program)
+            for name in files:
+                (Path(folder) / name).write_bytes(b"x")
+            tokens = ["kD6", ".", "T~", ".", "spin:30000000", ".",
+                      "kD5", ".", "spin:10000000"]
+            for key in keys:
+                tokens += [key, ".", "spin:10000000"]
+            transcript = emulator.sequence(folder, BUDGET, tokens)
+        found = check_claims([(claim, words)], transcript)
+        if found:
+            print(transcript)
+        failed += found
+    return failed
+
+
 def check_claims(claims, transcript):
     said = compact(spoken(transcript))
     return [claim for claim, words in claims if compact(words) not in said]
@@ -371,6 +410,8 @@ FIOLIB_CLAIMS = [
      "at 5 at 64"),
     ("fiolib's FSize takes a file of exactly 32768 bytes",
      "full size 32768 done"),
+    ("fiolib's EOF field ends a loop of either shape, also on an empty file",
+     "while 4 repeat 4 empty 1"),
 ]
 CONTROL_CLAIMS = [
     ("speech control 5 sets and restores what control 4 reads",
@@ -934,6 +975,8 @@ def main():
             failed += check_leaving(emulator, work)
             print("coding and decoding with PASSWRD", flush=True)
             failed += check_password(emulator, work)
+            print("deleting files in the A4 demo", flush=True)
+            failed += check_disk_functions(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2

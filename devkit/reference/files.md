@@ -275,6 +275,8 @@ since (checked):
 - `CheckFn` refused valid names.
 - `FSize` stopped the program for a file of exactly 32768 bytes, and `LSeek`
   for a position such as 32768.
+- The `EOF` field of a file variable never changed. It is now FALSE after
+  `Open`, TRUE once `Read` gets nothing, and FALSE again after `LSeek`.
 - `STRN` held 13 characters, too few for a full name with a drive; it holds 15.
 - `FSize` was wrong, even negative, for files over 32767 bytes.
 - `LSeek` did not work with negative positions, and stopped the program with
