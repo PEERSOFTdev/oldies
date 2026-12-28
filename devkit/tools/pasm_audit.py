@@ -228,6 +228,9 @@ LABEL_PROGRAM = [
     # The longest name there is.
     ("ABCDEFGHIJKLMNOPQRST:", "ABCDEFGHIJKLMNOPQRST:"), ("nop", "NOP"),
     ("jp ABCDEFGHIJKLMNOPQRST", "JP ABCDEFGHIJKLMNOPQRST"),
+    # EQU may repeat a name, and the last value is the one that counts.
+    (".set TWICE,1", "EQU TWICE,1"), (".set TWICE,2", "EQU TWICE,2"),
+    ("ld a,TWICE", "LD A,TWICE"),
 ]
 
 

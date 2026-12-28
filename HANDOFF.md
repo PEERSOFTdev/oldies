@@ -101,7 +101,7 @@ the shipped one. Done that way in `source/pasm/asminst.inc`, as the first step
 of PAsm 1.30. The maintainer had suggested moving procedures or splitting
 includes.
 
-1.30 is that split and the fixes of 6.8. Opcodes computed from register
+1.30 is that split, the fixes of 6.8 and the packed label table below. Opcodes computed from register
 numbers, which the maintainer raised as a saving, are not part of it and were
 not measured.
 
@@ -111,10 +111,11 @@ Two other limits, also measured:
   that comes error 98 (memory overflow). Measured before the length check
   below was added; `pasm.com` 1.30 is now 33280 bytes.
 - The tightest one is label capacity, as labels live in what memory is left:
-  `pasm.com` 1.29 (32768 bytes) takes 362 labels when started directly, 1.30
-  takes 341. From the command processor (`/I`) was not measured. The next step,
-  agreed with the maintainer, packs the label table: length byte, name, value,
-  instead of 23 bytes each.
+  `pasm.com` 1.29 (32768 bytes) takes 362 labels when started directly, whatever
+  their length. 1.30 packs the table (length byte, name, two bytes of value,
+  instead of 23 bytes each) and takes 878 names of 6 characters, 526 of 12 on
+  average (4 to 20), 343 of 20. The values read back right up to the last label.
+  From the command processor (`/I`) was not measured.
 
 An earlier note here said PAsm is close to the `.com` size limit. The maintainer
 had said that of the Eureka program (`eureka.com`, 35712 bytes), not of PAsm.
@@ -248,10 +249,9 @@ builds the collection's `.asm` files to the same `.com` bytes as 1.29. The
 `source/ps/psinit.asm`, and `bios`, `pdemo` and `tb` in `comprog/pasm/`) is the
 same as 1.29's, as was 1.29's against 1.28. Each earlier version passed the
 forms the audit then had. The comparison, the audit and `check_reference.py`
-together took 49 minutes on 2026-12-28. 1.25
+together took 69 minutes on 2026-12-28. 1.25
 produced wrong bytes without a message, refused many real instructions and
-accepted impossible ones; `whatsnew.txt` and `list.txt` tell users what
-changed. Run the audit after any change of PAsm.
+accepted impossible ones; `whatsnew.txt` tells users what changed. Run the audit after any change of PAsm.
 
 One defect the form table could not show, found by looking at why
 `delete.asm` failed: 1.25 dropped a final `B` even from text that was not

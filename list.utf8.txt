@@ -328,7 +328,8 @@ vědět toto:
 1. implicitní relativní adresa je 100H, protože se předpokládá tvorba .COM
 souboru.
 2. assembler podporuje jak normální, tak i nedokumentované Z80 instrukce.
-Podpora pro 64180/Z180 instrukce je zde také.
+Podpora pro 64180/Z180 instrukce je zde také. Cíl instrukce RST se píše běžným
+způsobem (RST 38H nebo RST 56), platí i starý zápis RST 38.
 3. chcete-li mít v programu konstanty, jako obvykle se to dělá příkazem
 "EQU". Zde však tento příkaz má následující tvar: "EQU symbol,hodnota". Tuto
 formu jsem viděl v jednom assembleru, ale docela se mi líbí. Samozřejmě že
@@ -389,7 +390,8 @@ instrukce "LD HL,ADDR+100H" uloží do HL "5000+256" = 5256. Když už jsme u
 $F0), nebo jako řetězec zakončený písmenem 'H' (tedy např. 0FFFFH). Jak je
 vidět, šestnáctková čísla, před nimiž je dolar, mohou začínat i písmennou
 číslicí bez úvodních nul. Tato nejnovější verze PASMu umožňuje zadávat i
-binární čísla zakončená písmenem B (například 00111010B).
+binární čísla zakončená písmenem B (například 00111010B). Jako bajt lze zadat
+i záporné číslo od -128.
 Pozor: PASM vyhodnocuje výrazy striktně zleva doprava. Závorky nejsou
 povoleny. Tímto se možná liší od assemblerů vyšší kvality.
 No a konečně, PASM podporuje tyto operátory:
@@ -406,7 +408,8 @@ operandu
 všechny znaky jsou platné. Na velikost písmen symbolů (alespoň myslím), se
 nebere ohled. Symbol musí začínat písmenem a může obsahovat písmena A-Z,
 číslice 0-9 a speciální znaky '_' a '?'. Od verze 1.30 skončí delší symbol
-nebo číslo chybou; dřív se zbytek bez hlášení uřízl.
+nebo číslo chybou; dřív se zbytek bez hlášení uřízl. V instrukci LD znamenají
+I a R registry, takže symboly s těmito jmény v ní použít nelze.
 14. Pokud jste někdy používali jiné assemblery než PASM, asi jste si všimli,
 že mnohé z nich po vás chtěly, abyste udržovali jakousi strukturu kódu. Tedy:
 návěští začínají od začátku řádku, instrukce musí být odsazeny minimálně
@@ -419,7 +422,7 @@ Komentář platí pro jednu řádku.
 místě, kde má být hodnota typu byte. Například pro naplnění registru A
 písmenem 'x' (ASCII hodnota 120), zadejte: LD A,'x'.
 16. Překlad se dá kdykoli přerušit stiskem libovolné klávesy. PASM se potom
-zeptá, chcete-li skutečně přerušit překlad. Odpovíte-li písmenem 'Y§, program
+zeptá, chcete-li skutečně přerušit překlad. Odpovíte-li písmenem 'Y', program
 se ukončí.
 17. A teď jedna možná negativní zpráva: to, o čem zde není zmínka, PASM
 nezvládá. Například jsem neimplementoval žádné IF..ENDIF, MACRO..ENDM a tak
@@ -435,20 +438,6 @@ jednoznačně lepší, a to musí ještě k tomu zvládat i ty nejsložitější
 programové řádky. Assembler je tak jednoduchej, že by měl bejt přeloženej
 za chviličku, ale tak to prostě nevyšlo. No taky TP je psanej v assembleru,
 aspoň myslim.
-18. Verze 1.26 (rok 2026) opravuje instrukce HALT, LD (adresa),BC a
-OUT (C),r, ze kterých dřívější verze bez hlášení chyby vytvořily jiný kód.
-Opraveno je i písmeno B na konci: dřív se odtrhávalo, i když nešlo o dvojkové
-číslo, takže $1B dalo 1, symbol FCB se hledal jako FC a dvojková čísla delší
-než 12 číslic se zkracovala.
-Nově umí LD A,I, LD A,R, LD I,A, LD R,A, TSTIO, TST s číslem, JP (IX),
-JP (IY) a indexovou adresaci (IX+d) a (IY+d) také u aritmetických,
-logických, rotačních a bitových instrukcí. Neexistující instrukce, například
-LD (HL),(HL), LD A,(B) nebo ADD IX,HL, teď skončí chybou. Jako bajt lze
-zadat i záporné číslo od -128. Cíl instrukce RST se píše běžným způsobem
-(RST 38H nebo RST 56) a starý zápis RST 38 platí dál. Pozor: v instrukci LD
-znamenají I a R registry, takže symboly s těmito jmény v ní použít nelze.
-"EX AF,AF" se pořád píše bez apostrofu. Znaková konstanta si teď zachová
-velikost písmene: LD A,'x' dá 120, dřív dalo 88, tedy 'X'.
 
 PS - Peerův spreadsheet
 Ano, je tomu už tak. Ovšem nečekejte žádné zázraky. Jde vlastně o to, že

@@ -328,7 +328,8 @@ vˆdˆt toto:
 1. implicitn¡ relativn¡ adresa je 100H, proto‘e se p©edpokl d  tvorba .COM
 souboru.
 2. assembler podporuje jak norm ln¡, tak i nedokumentovan‚ Z80 instrukce.
-Podpora pro 64180/Z180 instrukce je zde tak‚.
+Podpora pro 64180/Z180 instrukce je zde tak‚. C¡l instrukce RST se p¡¨e bˆ‘n˜m
+zp–sobem (RST 38H nebo RST 56), plat¡ i star˜ z pis RST 38.
 3. chcete-li m¡t v programu konstanty, jako obvykle se to dˆl  p©¡kazem
 "EQU". Zde v¨ak tento p©¡kaz m  n sleduj¡c¡ tvar: "EQU symbol,hodnota". Tuto
 formu jsem vidˆl v jednom assembleru, ale docela se mi l¡b¡. Samoz©ejmˆ ‘e
@@ -389,7 +390,8 @@ instrukce "LD HL,ADDR+100H" ulo‘¡ do HL "5000+256" = 5256. Kdy‘ u‘ jsme u
 $F0), nebo jako ©etˆzec zakon‡en˜ p¡smenem 'H' (tedy nap©. 0FFFFH). Jak je
 vidˆt, ¨estn ctkov  ‡¡sla, p©ed nimi‘ je dolar, mohou za‡¡nat i p¡smennou
 ‡¡slic¡ bez £vodn¡ch nul. Tato nejnovˆj¨¡ verze PASMu umo‘¤uje zad vat i
-bin rn¡ ‡¡sla zakon‡en  p¡smenem B (nap©¡klad 00111010B).
+bin rn¡ ‡¡sla zakon‡en  p¡smenem B (nap©¡klad 00111010B). Jako bajt lze zadat
+i z porn‚ ‡¡slo od -128.
 Pozor: PASM vyhodnocuje v˜razy striktnˆ zleva doprava. Z vorky nejsou
 povoleny. T¡mto se mo‘n  li¨¡ od assembler– vy¨¨¡ kvality.
 No a kone‡nˆ, PASM podporuje tyto oper tory:
@@ -406,7 +408,8 @@ operandu
 v¨echny znaky jsou platn‚. Na velikost p¡smen symbol– (alespo¤ mysl¡m), se
 nebere ohled. Symbol mus¡ za‡¡nat p¡smenem a m–‘e obsahovat p¡smena A-Z,
 ‡¡slice 0-9 a speci ln¡ znaky '_' a '?'. Od verze 1.30 skon‡¡ del¨¡ symbol
-nebo ‡¡slo chybou; d©¡v se zbytek bez hl ¨en¡ u©¡zl.
+nebo ‡¡slo chybou; d©¡v se zbytek bez hl ¨en¡ u©¡zl. V instrukci LD znamenaj¡
+I a R registry, tak‘e symboly s tˆmito jm‚ny v n¡ pou‘¡t nelze.
 14. Pokud jste nˆkdy pou‘¡vali jin‚ assemblery ne‘ PASM, asi jste si v¨imli,
 ‘e mnoh‚ z nich po v s chtˆly, abyste udr‘ovali jakousi strukturu k¢du. Tedy:
 n vˆ¨t¡ za‡¡naj¡ od za‡ tku © dku, instrukce mus¡ b˜t odsazeny minim lnˆ
@@ -419,7 +422,7 @@ Koment © plat¡ pro jednu © dku.
 m¡stˆ, kde m  b˜t hodnota typu byte. Nap©¡klad pro naplnˆn¡ registru A
 p¡smenem 'x' (ASCII hodnota 120), zadejte: LD A,'x'.
 16. P©eklad se d  kdykoli p©eru¨it stiskem libovoln‚ kl vesy. PASM se potom
-zept , chcete-li skute‡nˆ p©eru¨it p©eklad. Odpov¡te-li p¡smenem 'Y­, program
+zept , chcete-li skute‡nˆ p©eru¨it p©eklad. Odpov¡te-li p¡smenem 'Y', program
 se ukon‡¡.
 17. A teƒ jedna mo‘n  negativn¡ zpr va: to, o ‡em zde nen¡ zm¡nka, PASM
 nezvl d . Nap©¡klad jsem neimplementoval ‘ dn‚ IF..ENDIF, MACRO..ENDM a tak
@@ -435,20 +438,6 @@ jednozna‡nˆ lep¨¡, a to mus¡ je¨tˆ k tomu zvl dat i ty nejslo‘itˆj¨¡
 programov‚ © dky. Assembler je tak jednoduchej, ‘e by mˆl bejt p©elo‘enej
 za chvili‡ku, ale tak to prostˆ nevy¨lo. No taky TP je psanej v assembleru,
 aspo¤ myslim.
-18. Verze 1.26 (rok 2026) opravuje instrukce HALT, LD (adresa),BC a
-OUT (C),r, ze kter˜ch d©¡vˆj¨¡ verze bez hl ¨en¡ chyby vytvo©ily jin˜ k¢d.
-Opraveno je i p¡smeno B na konci: d©¡v se odtrh valo, i kdy‘ ne¨lo o dvojkov‚
-‡¡slo, tak‘e $1B dalo 1, symbol FCB se hledal jako FC a dvojkov  ‡¡sla del¨¡
-ne‘ 12 ‡¡slic se zkracovala.
-Novˆ um¡ LD A,I, LD A,R, LD I,A, LD R,A, TSTIO, TST s ‡¡slem, JP (IX),
-JP (IY) a indexovou adresaci (IX+d) a (IY+d) tak‚ u aritmetick˜ch,
-logick˜ch, rota‡n¡ch a bitov˜ch instrukc¡. Neexistuj¡c¡ instrukce, nap©¡klad
-LD (HL),(HL), LD A,(B) nebo ADD IX,HL, teƒ skon‡¡ chybou. Jako bajt lze
-zadat i z porn‚ ‡¡slo od -128. C¡l instrukce RST se p¡¨e bˆ‘n˜m zp–sobem
-(RST 38H nebo RST 56) a star˜ z pis RST 38 plat¡ d l. Pozor: v instrukci LD
-znamenaj¡ I a R registry, tak‘e symboly s tˆmito jm‚ny v n¡ pou‘¡t nelze.
-"EX AF,AF" se po© d p¡¨e bez apostrofu. Znakov  konstanta si teƒ zachov 
-velikost p¡smene: LD A,'x' d  120, d©¡v dalo 88, tedy 'X'.
 
 PS - Peer–v spreadsheet
 Ano, je tomu u‘ tak. Ov¨em ne‡ekejte ‘ dn‚ z zraky. Jde vlastnˆ o to, ‘e

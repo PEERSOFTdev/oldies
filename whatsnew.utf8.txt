@@ -13,7 +13,8 @@ Po verzi 1.3:
 	 a DB s pascalským jménem místo tiché nuly ohlásí chybu.
 	 Jméno nebo číslo delší než 20 znaků (s /I i pascalský výraz)
 	 skončí chybou; dřív se zbytek uřízl, takže dvě dlouhá návěští
-	 mohla splynout v jedno.
+	 mohla splynout v jedno. Návěští se ukládají úsporněji: se
+	 šestiznakovými jmény se jich vejde asi 870 místo dřívějších 362.
        - PAsm 1.29: opraveny instrukce, ze kterých vznikal bez hlášení
 	 chyby špatný kód (HALT, LD (adresa),BC, OUT (C),r a některé
 	 instrukce s IX a IY), doplněny chybějící instrukce a tvary, hlavně
@@ -26,9 +27,7 @@ Po verzi 1.3:
 	 Lze napsat EX AF,AF' i s apostrofem a neuzavřený apostrof už
 	 PAsm nezasekne. JR $ se přeloží správně a instrukce bez operandu
 	 už za sebou nic navíc nepřijme. Totéž platí pro přebytečný operand,
-	 například LD A,5,6.
-	 Podrobnosti jsou v popisu PAsmu v souboru LIST.TXT.
-       - A4LIB, knihovna FIOLIB.INC: UnLink hlásil úspěch, i když soubor
+	 například LD A,5,6.       - A4LIB, knihovna FIOLIB.INC: UnLink hlásil úspěch, i když soubor
 	 nesmazal; CheckFn odmítal i správná jména; FSize vracel u souborů
 	 nad 32767 bytů špatnou (i zápornou) velikost; LSeek nefungoval se
 	 zápornou pozicí a při větších pozicích program havaroval.

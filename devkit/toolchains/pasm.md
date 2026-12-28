@@ -34,6 +34,8 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
 - Names and numbers are up to 20 characters. From 1.30 a longer one is an
   error, also a longer Pascal expression under `/I`; before, the rest was cut
   off, so two long labels could be one.
+- How many labels fit depends on their length, from 1.30: about 870 of 6
+  characters, about 340 of 20 (1.29: 362 of any length).
 - Numbers: decimal; `$1F` or `1FH` hexadecimal, the second form starting with
   a digit (`0BH`); `101B` binary.
 - Strings and characters in apostrophes: `DB 'text',0`.
