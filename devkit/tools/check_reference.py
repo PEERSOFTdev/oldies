@@ -304,6 +304,44 @@ def check_inline(emulator, work):
         transcript)
     if found:
         print(transcript)
+    return found + check_inline_data(emulator)
+
+
+def check_inline_data(emulator):
+    """pasm /I: a Pascal name in DW takes two bytes and only its own item."""
+    # The DJNZ distance shows how far DW of a name moved the address.
+    source = (b" LD HL,COUNT\r\n DW 5\r\n DW COUNT,5\r\n"
+              b"HERE: DW ABCDEF\r\n DJNZ HERE\r\n")
+    wanted = (b"InLine(\r$21/COUNT/\r$05/$00/\rCOUNT/\r$05/$00/\rABCDEF/\r"
+              b"$10/$FC/\r$00);\r")
+    found = []
+    for claim, text, expect, message in (
+            ("pasm /I writes each DW item once", source, wanted, None),
+            ("pasm /I refuses DB of a Pascal name", b" DB COUNT\r\n", None,
+             "unknown label in line"),
+            ("pasm /I refuses a Pascal expression it would cut",
+             b" LD HL,COUNT+100000000000000\r\n", None,
+             "name or number too long")):
+        with emulator.work_folder() as folder:
+            folder = Path(folder)
+            (folder / "PASM.COM").write_bytes(a4build.PASM.read_bytes())
+            (folder / "CCP.COM").write_bytes(a4build.CCP.read_bytes())
+            (folder / "DATA.ASM").write_bytes(text)
+            transcript = emulator.sequence(folder, BUDGET, a4build.run_tokens(
+                "PASM",
+                # "ram": written files reach the folder only then
+                ["?filename", a4build.SPEECH_PAUSE, "data~"] + ["."] * 40,
+                "/I") + ["ram"])
+            made = folder / "DATA.INC"
+            data = made.read_bytes() if made.is_file() else b""
+        if expect is None:
+            ok = not check_claims([(claim, message)], transcript)
+        else:
+            ok = data.rstrip(b"\x1a\x00") == expect
+        if not ok:
+            print(transcript)
+            print(f"DATA.INC: {data!r}")
+            found.append(claim)
     return found
 
 

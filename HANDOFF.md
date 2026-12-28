@@ -88,32 +88,33 @@ rule let a mistyped label become a jump of distance 0, that a missing comma
 could still hang on apostrophes, and that extra operands were still ignored.
 All fixed in the same version.
 
-**PAsm is at the limit of what `tpa.com` can compile.** Error 99 (compiler
-overflow) comes from the compiler's room for names: in the 1.29 layout one more
-global variable fits and two do not. The message and variable names in 1.29 are
-short for that reason.
+**PAsm's limits (measured 2026-12-28).** In the 1.29 layout the compiler was
+nearly full: error 99 (compiler overflow) comes from its room for names, where
+one more global variable fitted and two did not. The messages and variable
+names in 1.29 are short for that reason.
 
-**The way out, measured on scratch copies (2026-12-28).** `tpa.com` keeps the
-main file in memory and reads includes from disk, so a smaller main file leaves
-more room. With `twooperandinst`, `oneoperandinst` and `nooperandinst` moved
+`tpa.com` keeps the main file in memory and reads includes from disk, so a
+smaller main file leaves more room. With `twooperandinst`, `oneoperandinst` and `nooperandinst` moved
 from `pasm.pas` to an include, the main file shrinks from 16.4 to 4.8 KB, room
 for names grows from 1 extra variable to 391, and the `.com` is byte for byte
 the shipped one. Done that way in `source/pasm/asminst.inc`, as the first step
 of PAsm 1.30. The maintainer had suggested moving procedures or splitting
 includes.
 
-The plan for 1.30, approved 2026-12-28: that split; the fix for 6.8 with its two
-`/I` faults; new audit forms, the long comparison, `list.txt` and
-`whatsnew.txt`. Opcodes computed from register numbers, which the maintainer
-raised as a saving, are not part of it and were not measured.
+1.30 is that split and the fixes of 6.8. Opcodes computed from register
+numbers, which the maintainer raised as a saving, are not part of it and were
+not measured.
 
 Two other limits, also measured:
 
 - About 730 more simple statements compile (to a 41600-byte `.com`); beyond
-  that comes error 98 (memory overflow). `pasm.com` is 32768 bytes.
+  that comes error 98 (memory overflow). Measured before the length check
+  below was added; `pasm.com` 1.30 is now 33280 bytes.
 - The tightest one is label capacity, as labels live in what memory is left:
-  `pasm.com` 1.29 takes 362 labels when started directly, and 359 with 128
-  bytes more code. From the command processor (`/I`) was not measured.
+  `pasm.com` 1.29 (32768 bytes) takes 362 labels when started directly, 1.30
+  takes 341. From the command processor (`/I`) was not measured. The next step,
+  agreed with the maintainer, packs the label table: length byte, name, value,
+  instead of 23 bytes each.
 
 An earlier note here said PAsm is close to the `.com` size limit. The maintainer
 had said that of the Eureka program (`eureka.com`, 35712 bytes), not of PAsm.
@@ -240,11 +241,14 @@ PAsm, with `comprog/pasm/pasm.com`:
 
 ### PAsm 1.26 (2026-12-26)
 
-`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 775 valid forms, 68
-invalid ones and a program with labels. 1.29 passes all of them (exit 0), and
-builds the collection's sources, as `.com` and with `/I`, to the same bytes as
-1.28. Each earlier version passed the forms the audit then had. It takes about
-15 minutes. 1.25
+`devkit/tools/pasm_audit.py` compares PAsm with GNU as: 780 valid forms, 83
+invalid ones and a program with labels. 1.30 passes all of them (exit 0) and
+builds the collection's `.asm` files to the same `.com` bytes as 1.29. The
+`/I` output of the eleven `.asm` files compared (`source/`,
+`source/ps/psinit.asm`, and `bios`, `pdemo` and `tb` in `comprog/pasm/`) is the
+same as 1.29's, as was 1.29's against 1.28. Each earlier version passed the
+forms the audit then had. The comparison, the audit and `check_reference.py`
+together took 49 minutes on 2026-12-28. 1.25
 produced wrong bytes without a message, refused many real instructions and
 accepted impossible ones; `whatsnew.txt` and `list.txt` tell users what
 changed. Run the audit after any change of PAsm.
@@ -391,19 +395,15 @@ presses; use the membrane tokens (`+f1`, `-b`).
 - 6.7 Why did calls to the system jump table reset or hang the machine?
   Answered: the manual (ch. 11) requires the stack between C000h and CFFFh on
   the Standard model. With SP at CFA0h the probe's calls work.
-- 6.8 Open: fix `DB` and `DW` in PAsm, which drop a character after a value
-  (`DB 1 23` gives 1 and 3, the same in 1.28). The maintainer wants it, and
-  possibly other adjustments, later on 2026-12-28. Two causes: `writequoted`
-  takes the next character without checking it, and `getexpr` reads only the
-  first character of a one-character constant (`DB 'a''b'`, `DB 'a'5` and
-  `LD A,'a'5` give 61h). A trial fix for both, not in the repository, refuses
-  anything but a comma after a `DB` or `DW` item, and a constant longer than one
-  character (four apostrophes excepted). It compiles without making room (32896
-  bytes), and the collection's `.asm` files build as before (`scanpage.asm`,
-  for `/I` only, fails with both). See the note on PAsm's limits above.
-
-  Also found in the same code, with `/I`, not fixed: after `LD HL,COUNT` a
-  `DW 5` puts out `COUNT` again, as does the 5 in `DW COUNT,5` (`lbname` is
-  cleared only for instructions); `DB NAME` puts out 0 without a message. From
-  reading only: `DW NAME` advances the address by the length of the name, not
-  by 2.
+- 6.8 Did PAsm drop text without a message? Answered: yes, fixed in 1.30.
+  - `DB 1 23` gave 1 and 3, and `DB 'a''b'` or `LD A,'a'5` gave 61h. A `DB` or
+    `DW` item is now followed by a comma or nothing, and a constant holds one
+    character (four apostrophes are one quote).
+  - A character stuck to an instruction name was lost: `JR-5` jumped forward,
+    ` .DB 1` was skipped.
+  - With `/I`, a `DW` item after a Pascal name repeated the name, `DB` of a name
+    put out 0, and `DW` of a name moved the address by the name's length.
+    `check_inline` in `check_reference.py` covers these.
+  - Names, numbers and `/I` expressions were cut at 20 characters: two labels
+    differing after that were one, and the duplicate check missed even equal
+    ones (1.29 too). Longer ones are an error now.

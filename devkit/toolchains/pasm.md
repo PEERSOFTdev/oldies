@@ -1,7 +1,7 @@
 # PAsm: assembly on the Eureka
 
 PAsm is this collection's assembler (`comprog/pasm/pasm.com`, source
-`source/pasm/pasm.pas`, version 1.29). **It is the choice for writing on the
+`source/pasm/pasm.pas`, version 1.30). **It is the choice for writing on the
 Eureka itself**, or when the GNU binutils cannot be had. On a PC, prefer
 [GNU as](gnu-as.md). The Czech description is in `list.txt`.
 
@@ -31,7 +31,9 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
 - Constants are written `EQU name,value`.
 - Labels end with a colon.
 - Letter case is ignored in names, so `next` and `NEXT` are the same.
-- Names are up to 20 characters.
+- Names and numbers are up to 20 characters. From 1.30 a longer one is an
+  error, also a longer Pascal expression under `/I`; before, the rest was cut
+  off, so two long labels could be one.
 - Numbers: decimal; `$1F` or `1FH` hexadecimal, the second form starting with
   a digit (`0BH`); `101B` binary.
 - Strings and characters in apostrophes: `DB 'text',0`.
@@ -50,8 +52,16 @@ a Eureka, stop without a message on it and leave an empty `.COM`.
   distance (from 1.29; before, a number earlier in the source could confuse
   `JR $`). With `/I`, a relative jump cannot reach a Pascal name.
 - Anything left after an instruction's operands is an error. Up to 1.28 it
-  was ignored, so `LD A,5,6` gave `LD A,5`. `DB` and `DW` still do not check:
-  `DB 1 23` gives 1 and 3, so mind the commas.
+  was ignored, so `LD A,5,6` gave `LD A,5`.
+- The items of `DB` and `DW` need commas between them, from 1.30. Up to 1.29
+  `DB 1 23` gave 1 and 3, and `DB 'a''b'` only the `a`. A quote cannot be
+  doubled inside a string: write its code, 39. `''''` alone is one quote.
+- Put a blank after an instruction's name. From 1.30 anything else there is an
+  error; before, the character was lost and `JR-5` jumped forward. So is a
+  line that starts with such a character, such as `.DB 1` or a ruled line
+  without `;`, which used to be skipped.
+- With `/I`, a Pascal name in `DW` gives its address; `DB` cannot take one.
+  Up to 1.29 the items after it repeated the name, and `DB` put out 0.
 - In `LD`, `I` and `R` are registers, so they cannot be names there.
 
 There are no include files, macros or conditions. Paste what you need at the
@@ -74,7 +84,7 @@ Kamenický code page (read them with `tools/kam.py cat`):
   running the result will probably hang or reset the Eureka.
 - `tb.asm`: TB, a small but complete file viewer.
 
-All three assemble with PAsm 1.29; they were not run.
+All three assemble with PAsm 1.30; they were not run.
 
 ## The example
 

@@ -364,6 +364,9 @@ PASM n sleduj¡c¡ nejnutnˆj¨¡ pseudoinstrukce:
 DB (Define Byte) - definice bajt– nebo ©etˆzce: DB 'J  jsem PASM',13,10
 DW (Define Word) - to sam‚, ale ka‘d  hodnota se reprezentuje jako slovo.
 Pozor, i ©etˆzce lze takhle vkl dat!
+Hodnoty se mus¡ oddˆlovat ‡ rkou. Uvozovku nelze v ©etˆzci zdvojit, zapi¨te
+ji jej¡m k¢dem 39 (od verze 1.30 PAsm takov‚ © dky odm¡tne, d©¡v z nich ‡ st
+textu bez hl ¨en¡ vypadla).
 DS (Define Storage) - definuje (rezervuje) pamˆŸ. Tato oblast bude zahrnuta
 do v˜sledn‚ho souboru. Norm lnˆ, podporuje-li nˆjak˜ assembler tuto
 pseudoinstrukci, jako jedin˜ parametr se zad v  po‡et bajt–, kter‚ se maj¡
@@ -402,7 +405,8 @@ operandu
 13. PASM umo‘¤uje pou‘¡vat symboly o maxim ln¡ d‚lce 20 znak–, p©i‡em‘
 v¨echny znaky jsou platn‚. Na velikost p¡smen symbol– (alespo¤ mysl¡m), se
 nebere ohled. Symbol mus¡ za‡¡nat p¡smenem a m–‘e obsahovat p¡smena A-Z,
-‡¡slice 0-9 a speci ln¡ znaky '_' a '?'.
+‡¡slice 0-9 a speci ln¡ znaky '_' a '?'. Od verze 1.30 skon‡¡ del¨¡ symbol
+nebo ‡¡slo chybou; d©¡v se zbytek bez hl ¨en¡ u©¡zl.
 14. Pokud jste nˆkdy pou‘¡vali jin‚ assemblery ne‘ PASM, asi jste si v¨imli,
 ‘e mnoh‚ z nich po v s chtˆly, abyste udr‘ovali jakousi strukturu k¢du. Tedy:
 n vˆ¨t¡ za‡¡naj¡ od za‡ tku © dku, instrukce mus¡ b˜t odsazeny minim lnˆ

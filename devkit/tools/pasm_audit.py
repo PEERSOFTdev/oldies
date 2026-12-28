@@ -173,6 +173,10 @@ def valid_forms():
     pairs += [(".db 1,2,0x34", "DB 1,2,$34"), ('.ascii "Ab"', "DB 'Ab'"),
               (".dw 0x1234,5", "DW $1234,5"), (".ds 3", "DS 3"),
               (".ds 3,7", "DS 3,7")]
+    # What the refusal of text left over in DB and DW must not take with it.
+    pairs += [(".db 0x27", "DB ''''"), (".db 0x62", "DB 'a'+1"),
+              (".db 3", "DB 1 + 2"), (".db 1,2,3", "DB 1,2 ,3 ; note"),
+              (".db 0x61,0x62,0x63,0", "DB 'ab','c',0   ")]
     return list(dict.fromkeys(pairs))
 
 
@@ -195,6 +199,14 @@ INVALID = [
     "LDIR FOO", "NOP 1+", "EQU !NAME,5", "DB 13,10 'Hello'",
     "LD A,5,6", "LD A,B,C", "LD A,(HL) X", "INC (HL) 5", "INC A,",
     "RES 0,(IX+1),B",
+    # Up to 1.29 a character after a value was dropped without a word.
+    "DB 1 23", "DW 1 23", "DB 'a' 5", "DB 'a'5", "DB 'a''b'", "LD A,'a'5",
+    "LD A,'ab'",
+    # A character stuck to the instruction name was taken and forgotten.
+    "JR-5", "DB-1", "DB$41", "JP$100", ".DB 1",
+    # Only 20 characters were kept, so two longer names could be one.
+    "ABCDEFGHIJKLMNOPQRSTU:", "EQU ABCDEFGHIJKLMNOPQRSTU,5",
+    "LD A,000000000000000000001",
 ]
 
 # Symbolic jumps, which only make sense with their addresses.
@@ -213,6 +225,9 @@ LABEL_PROGRAM = [
     # A label ending in B beside one spelled the same without it.
     ("FC:", "FC:"), ("nop", "NOP"), ("FCB:", "FCB:"),
     ("ld de,FCB", "LD DE,FCB"), ("jp FCB", "JP FCB"),
+    # The longest name there is.
+    ("ABCDEFGHIJKLMNOPQRST:", "ABCDEFGHIJKLMNOPQRST:"), ("nop", "NOP"),
+    ("jp ABCDEFGHIJKLMNOPQRST", "JP ABCDEFGHIJKLMNOPQRST"),
 ]
 
 

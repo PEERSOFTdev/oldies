@@ -364,6 +364,9 @@ PASM následující nejnutnější pseudoinstrukce:
 DB (Define Byte) - definice bajtů nebo řetězce: DB 'Já jsem PASM',13,10
 DW (Define Word) - to samé, ale každá hodnota se reprezentuje jako slovo.
 Pozor, i řetězce lze takhle vkládat!
+Hodnoty se musí oddělovat čárkou. Uvozovku nelze v řetězci zdvojit, zapište
+ji jejím kódem 39 (od verze 1.30 PAsm takové řádky odmítne, dřív z nich část
+textu bez hlášení vypadla).
 DS (Define Storage) - definuje (rezervuje) paměť. Tato oblast bude zahrnuta
 do výsledného souboru. Normálně, podporuje-li nějaký assembler tuto
 pseudoinstrukci, jako jediný parametr se zadává počet bajtů, které se mají
@@ -402,7 +405,8 @@ operandu
 13. PASM umožňuje používat symboly o maximální délce 20 znaků, přičemž
 všechny znaky jsou platné. Na velikost písmen symbolů (alespoň myslím), se
 nebere ohled. Symbol musí začínat písmenem a může obsahovat písmena A-Z,
-číslice 0-9 a speciální znaky '_' a '?'.
+číslice 0-9 a speciální znaky '_' a '?'. Od verze 1.30 skončí delší symbol
+nebo číslo chybou; dřív se zbytek bez hlášení uřízl.
 14. Pokud jste někdy používali jiné assemblery než PASM, asi jste si všimli,
 že mnohé z nich po vás chtěly, abyste udržovali jakousi strukturu kódu. Tedy:
 návěští začínají od začátku řádku, instrukce musí být odsazeny minimálně
