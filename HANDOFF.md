@@ -133,8 +133,11 @@ before making the kit public (`devkit/probes/tpcon.pas`): `Con_Ctl_Wait`,
 number for an empty line, because TP3's `Val` reports no error for an empty
 string and sets nothing, and Escape could not leave it. It now asks again, and
 the new `AskNumber` returns false for both. `a4proc.inc` has the empty-line fix
-only. From reading, not run: the own versions of `readnumber` in `ed.pas`,
-`okiprn.pas` and `wfphigh.pas` look open to the same fault.
+only. The own versions in `ed.pas` and `okiprn.pas` had the same fault and got
+the same fix; in `wfphigh.pas` an empty line cancels, and now returns the value
+it was handed. All three built byte for byte to the shipped programs before the
+change. Their edited functions were run cut out of the sources; the programs
+themselves were not driven to those questions.
 
 TPA does not find a main source whose name has 8 characters: it echoes the
 whole name and says "Nelze najít" (7 work, includes may have 8). Why is not

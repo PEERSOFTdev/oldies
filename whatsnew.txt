@@ -6,6 +6,9 @@ Po verzi 1.3:
 	 v pamˆti; teƒ se zept  znovu. V CONLIB.INC p©ibyla funkce
 	 AskNumber, u kter‚ lze zad n¡ ‡¡sla odm¡tnout pr zdn˜m © dkem
 	 nebo kl vesou Escape.
+       - ED a OKIPRN po pr zdn‚m © dku m¡sto ‡¡sla pou‘ily to, kter‚
+	 zbylo v pamˆti; teƒ se zeptaj¡ znovu. WFPHIGH po pr zdn‚m © dku
+	 ponech  dosavadn¡ hodnotu, d©¡v dosadil n hodnou.
        - PAsm 1.30: chyb¡-li v DB nebo DW mezi hodnotami ‡ rka, p©eklad
 	 skon‡¡ chybou, stejnˆ jako u znakov‚ konstanty, za kterou je¨tˆ
 	 nˆco je. D©¡v se ‡ st textu bez hl ¨en¡ ztratila. Stejnˆ tak

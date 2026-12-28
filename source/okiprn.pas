@@ -349,7 +349,8 @@ write(prompt,' ',lb,' - ',ub,ps,': ');
 bdos(10,addr(buf));
 move(buf[2],st,succ(buf[2]));
 val(st,x,error);
-if(x<lb)or(x>ub)then error:=1;
+{ val reports no error for an empty string and leaves x as it was }
+if(st='')or(x<lb)or(x>ub)then error:=1;
 until error=0;
 readnumber:=x;
 end;
@@ -766,8 +767,4 @@ case Ch of
 end;
 end;
 bdos(0);
-end.uageSet;
-#$C5:SelectSpecialFunction;
-#$C6:EngageDefaults;
-#$C7:DoPrintTest;
-#27:working:=f
+end.

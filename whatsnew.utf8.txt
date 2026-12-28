@@ -6,6 +6,9 @@ Po verzi 1.3:
 	 v paměti; teď se zeptá znovu. V CONLIB.INC přibyla funkce
 	 AskNumber, u které lze zadání čísla odmítnout prázdným řádkem
 	 nebo klávesou Escape.
+       - ED a OKIPRN po prázdném řádku místo čísla použily to, které
+	 zbylo v paměti; teď se zeptají znovu. WFPHIGH po prázdném řádku
+	 ponechá dosavadní hodnotu, dřív dosadil náhodnou.
        - PAsm 1.30: chybí-li v DB nebo DW mezi hodnotami čárka, překlad
 	 skončí chybou, stejně jako u znakové konstanty, za kterou ještě
 	 něco je. Dřív se část textu bez hlášení ztratila. Stejně tak
