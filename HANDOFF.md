@@ -88,15 +88,38 @@ rule let a mistyped label become a jump of distance 0, that a missing comma
 could still hang on apostrophes, and that extra operands were still ignored.
 All fixed in the same version.
 
-**PAsm is at the limit of what `tpa.com` can compile.** A few statements and one
-message more gave error 99 (compiler overflow) near the end of `asmproc.inc`.
-Make room before adding to it: the message and variable names that went into
-this fix are as short as they are for that reason.
+**PAsm is at the limit of what `tpa.com` can compile.** Error 99 (compiler
+overflow) comes from the compiler's room for names: in the 1.29 layout one more
+global variable fits and two do not. The message and variable names in 1.29 are
+short for that reason.
 
-Two ways to make room, from the maintainer, not tried on PAsm yet: move some
-procedures between the larger `asmproc.inc` and `pasm.pas`, or split
-`asmproc.inc` into two files included one after the other. The second is how
-the program grew this large in the first place.
+**The way out, measured on scratch copies (2026-12-28).** `tpa.com` keeps the
+main file in memory and reads includes from disk, so a smaller main file leaves
+more room. With `twooperandinst`, `oneoperandinst` and `nooperandinst` moved
+from `pasm.pas` to an include, the main file shrinks from 16.4 to 4.8 KB, room
+for names grows from 1 extra variable to 391, and the `.com` is byte for byte
+the shipped one. Done that way in `source/pasm/asminst.inc`, as the first step
+of PAsm 1.30. The maintainer had suggested moving procedures or splitting
+includes.
+
+The plan for 1.30, approved 2026-12-28: that split; the fix for 6.8 with its two
+`/I` faults; new audit forms, the long comparison, `list.txt` and
+`whatsnew.txt`. Opcodes computed from register numbers, which the maintainer
+raised as a saving, are not part of it and were not measured.
+
+Two other limits, also measured:
+
+- About 730 more simple statements compile (to a 41600-byte `.com`); beyond
+  that comes error 98 (memory overflow). `pasm.com` is 32768 bytes.
+- The tightest one is label capacity, as labels live in what memory is left:
+  `pasm.com` 1.29 takes 362 labels when started directly, and 359 with 128
+  bytes more code. From the command processor (`/I`) was not measured.
+
+An earlier note here said PAsm is close to the `.com` size limit. The maintainer
+had said that of the Eureka program (`eureka.com`, 35712 bytes), not of PAsm.
+Their ways around that limit, should PAsm ever need them: messages in a file
+loaded into memory, further `.com` files that load the main one back, and
+overlays made of chains of procedures (Eur does this).
 
 After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
@@ -111,8 +134,8 @@ whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
 known; `a4build.py tp` refuses such names. Whether the original `TP.COM`
 behaves the same was not tried.
 
-PAsm, the library fixes and the kit are committed, not pushed. The maintainer
-asks for commits.
+PAsm 1.29, the library fixes and the kit are pushed to `origin` (`0ef948a`),
+and CI passed there. CI has no ROM, so it skips the emulator checks.
 
 The build tool was checked with an accented scratch folder (`Tomáš-řž`), which
 the probe opens. A name outside the Windows code page was not tried.
@@ -352,7 +375,8 @@ presses; use the membrane tokens (`+f1`, `-b`).
   Answered: yes, byte for byte (1.25 as it was, 29952 bytes), compiled in the
   emulator with
   `a4lib_13/tpa.com`:
-  `a4build.py tp source/pasm/pasm.pas source/pasm/asmproc.inc --out DIR`.
+  `a4build.py tp source/pasm/pasm.pas source/pasm/asmproc.inc
+  source/pasm/asminst.inc --out DIR`.
 - 6.3 Does the HD64180 trap the undocumented Z80 opcodes that PAsm accepts?
   Answered: yes. The emulator's `hardware-map.md` reports it confirmed on a
   real machine (`ED 77` ends the program as if it had exited). For the PAsm
@@ -367,3 +391,19 @@ presses; use the membrane tokens (`+f1`, `-b`).
 - 6.7 Why did calls to the system jump table reset or hang the machine?
   Answered: the manual (ch. 11) requires the stack between C000h and CFFFh on
   the Standard model. With SP at CFA0h the probe's calls work.
+- 6.8 Open: fix `DB` and `DW` in PAsm, which drop a character after a value
+  (`DB 1 23` gives 1 and 3, the same in 1.28). The maintainer wants it, and
+  possibly other adjustments, later on 2026-12-28. Two causes: `writequoted`
+  takes the next character without checking it, and `getexpr` reads only the
+  first character of a one-character constant (`DB 'a''b'`, `DB 'a'5` and
+  `LD A,'a'5` give 61h). A trial fix for both, not in the repository, refuses
+  anything but a comma after a `DB` or `DW` item, and a constant longer than one
+  character (four apostrophes excepted). It compiles without making room (32896
+  bytes), and the collection's `.asm` files build as before (`scanpage.asm`,
+  for `/I` only, fails with both). See the note on PAsm's limits above.
+
+  Also found in the same code, with `/I`, not fixed: after `LD HL,COUNT` a
+  `DW 5` puts out `COUNT` again, as does the 5 in `DW COUNT,5` (`lbname` is
+  cleared only for instructions); `DB NAME` puts out 0 without a message. From
+  reading only: `DW NAME` advances the address by the length of the name, not
+  by 2.
