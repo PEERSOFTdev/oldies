@@ -127,9 +127,14 @@ After step 5, at the maintainer's request: the examples and conventions follow
 the way of leaving (`ahoj` only after an expected end) and use the system's own
 routines (yes or no, cancel, line editor). `shop.pas` therefore builds with
 `a4lib_13/ldecl.inc` and `conlib.inc`, whose calls go to the Standard model's
-address C142h. Of the other `conlib` routines the conventions name,
-`Con_Ctl_Wait`, `Con_Ctl_Fn`, `Con_Ctl_GetUKey` and `ReadNumber` were not run
-from Pascal.
+address C142h. The other `conlib` routines the conventions name were tried
+before making the kit public (`devkit/probes/tpcon.pas`): `Con_Ctl_Wait`,
+`Con_Ctl_Fn` and `Con_Ctl_GetUKey` work. `ReadNumber` returned a leftover
+number for an empty line, because TP3's `Val` reports no error for an empty
+string and sets nothing, and Escape could not leave it. It now asks again, and
+the new `AskNumber` returns false for both. `a4proc.inc` has the empty-line fix
+only. From reading, not run: the own versions of `readnumber` in `ed.pas`,
+`okiprn.pas` and `wfphigh.pas` look open to the same fault.
 
 TPA does not find a main source whose name has 8 characters: it echoes the
 whole name and says "Nelze najít" (7 work, includes may have 8). Why is not
@@ -386,6 +391,10 @@ presses; use the membrane tokens (`+f1`, `-b`).
   real machine (`ED 77` ends the program as if it had exited). For the PAsm
   guide in step 5; not repeated here with PAsm's own instructions.
 - 6.4 Do `RunOff` and `GenError` in A4LIB depend on one compiler build?
+  Answered: it does not matter. `GenError` calls fixed addresses in the
+  runtime, but to the maintainer's knowledge there is no other version of the
+  compiler: `TPA.COM` is the `TP*.COM` of the Technical Manual, patched
+  (`source/tpa.diff`).
 - 6.5 What does byte 18h in text files mean? Answered: a soft line break.
 - 6.6 Why was the first character typed at PAsm's file name prompt lost?
   Answered: it was typed while the prompt was still being spoken. The probe's

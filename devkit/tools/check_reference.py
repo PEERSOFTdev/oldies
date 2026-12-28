@@ -345,6 +345,41 @@ def check_inline_data(emulator):
     return found
 
 
+def check_conlib(emulator, work):
+    """The conlib routines the conventions name and no example uses."""
+    args = argparse.Namespace(
+        command="tp", source=str(PROBES / "tpcon.pas"),
+        includes=[str(a4build.REPO / "a4lib_13" / name)
+                  for name in ("ldecl.inc", "conlib.inc")],
+        compiler=str(a4build.TPA), out=str(work / "tpcon"), budget=None)
+    with contextlib.redirect_stdout(io.StringIO()):
+        a4build._build(emulator, args)
+    wait = ["spin:10000000"]
+    tokens = ["?key", *wait, "a", "?key", *wait, "+f8", "-b", "?key", *wait,
+              "\x1b", "?pick", *wait]
+    # ReadNumber: two refused, 7; then an empty line and Escape before 5.
+    # AskNumber: an empty line, Escape, then one refused before 3.
+    for answer in ("99~", "x~", "7~", "~", "\x1b~", "5~",
+                   "~", "\x1b~", "99~", "3~"):
+        tokens += [answer, ".", ".", *wait]
+    transcript = run(emulator, work / "tpcon" / "tpcon.com",
+                     tokens + ["."] * 10, 1_500_000_000)
+    prompt = "pick 1 - 10 items: "
+    asked = "ask 1 - 10 items: "
+    found = check_claims([
+        ("Con_Ctl_Wait and Con_Ctl_Fn speak", "prosím počkej NOTES.TXT key"),
+        ("Con_Ctl_GetUKey returns A, F8 as 13 and Escape",
+         "got 65 key got 13 key got 27"),
+        ("ReadNumber asks again after an empty line and Escape",
+         "value 7 " + prompt * 3 + "value 5"),
+        ("AskNumber gives up on an empty line and Escape",
+         "left 0 " + asked + "left 0 " + asked * 2 + "took 3"),
+    ], transcript)
+    if found:
+        print(transcript)
+    return found
+
+
 def check_claims(claims, transcript):
     said = compact(spoken(transcript))
     return [claim for claim, words in claims if compact(words) not in said]
@@ -1070,6 +1105,8 @@ def main():
             failed += check_disk_functions(emulator, work)
             print("PAsm's inline output", flush=True)
             failed += check_inline(emulator, work)
+            print("conlib's questions and messages", flush=True)
+            failed += check_conlib(emulator, work)
     except a4build.NotVerified as error:
         print(f"check_reference: NOT VERIFIED: {error}", file=sys.stderr)
         return 2

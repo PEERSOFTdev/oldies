@@ -2,6 +2,10 @@ Co se změnilo v různých verzích instalace Peer's Oldies?
 
 
 Po verzi 1.3:
+       - A4LIB: ReadNumber po prázdném řádku vracel číslo, které zbylo
+	 v paměti; teď se zeptá znovu. V CONLIB.INC přibyla funkce
+	 AskNumber, u které lze zadání čísla odmítnout prázdným řádkem
+	 nebo klávesou Escape.
        - PAsm 1.30: chybí-li v DB nebo DW mezi hodnotami čárka, překlad
 	 skončí chybou, stejně jako u znakové konstanty, za kterou ještě
 	 něco je. Dřív se část textu bez hlášení ztratila. Stejně tak

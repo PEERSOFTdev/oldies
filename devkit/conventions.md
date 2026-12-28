@@ -38,8 +38,9 @@ them from `a4lib_13/conlib.inc` (after `ldecl.inc`).
 - A line of text: `GetLine`, or BDOS call 10. Escape gives a line holding only
   1Bh: treat it as cancelled.
 - One key, in upper case: `Con_Ctl_GetUKey`.
-- A number within limits: `ReadNumber`, which speaks your prompt and the
-  limits.
+- A number within limits: `AskNumber`, which speaks your prompt and the
+  limits and returns false on an empty line or Escape. `ReadNumber` is for a
+  number the program cannot go on without: it asks until it gets one.
 
 Write your own only when these do not do what you need, and say why.
 

@@ -191,8 +191,8 @@ seen.
   with a Where-Am-I string in DE
 - 11 is a key waiting
 - 12 say one character, 13 add one to the speech buffer
-- 14 "please wait", 15 say a file name, 16 and 17 switch number reading to
-  automatic and back
+- 14 "please wait", 15 say the file name at HL, ending with 0 (both checked)
+- 16 and 17 switch number reading to automatic and back
 
 ## Speech device
 
